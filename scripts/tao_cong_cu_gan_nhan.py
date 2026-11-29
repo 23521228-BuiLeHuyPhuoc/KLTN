@@ -1045,6 +1045,46 @@ def doan_nhung(d):
     return x
 
 
+def _gon(chu):
+    return " ".join(chu.split())
+
+
+def doan_nhung_mau(cac_doan):
+    """Mọi đoạn của một mẫu, đã nhúng (doan_nhung) và bổ sung chú thích ở đoạn khác của cùng trang (url hoặc bo_sung).
+    Từ điển số -> (mã đoạn, chỉ số chú thích, chữ) dựng từ các đoạn ghép được; số lặp ở nhiều đoạn lấy lần đầu theo thứ tự đoạn.
+    Đoạn không ghép được mà có dấu số (bỏ qua * † ‡): (a) chú thích có chữ trùng nguyên văn (sau khi gộp khoảng trắng) với chữ
+    của số N trong từ điển, N có trong dấu của đoạn, thì mang số N: dau_ct thành danh sách cùng độ dài chu_thich, phần tử số
+    hoặc null (null cả danh sách thì giữ null); (b) số N có trong dấu mà không chú thích nào của đoạn mang, N có trong từ điển:
+    dau_ngoai[N] = [mã đoạn, chỉ số chú thích] (chữ lấy từ đoạn kia khi hiển thị)."""
+    cac_x = [doan_nhung(d) for d in cac_doan]
+    tu_dien = {}
+    for d, x in zip(cac_doan, cac_x):
+        for i, n in enumerate(x.get("dau_ct") or []):
+            tu_dien.setdefault((d.get("trang"), n), (x["id"], i, x["chu_thich"][i]))
+    for d, x in zip(cac_doan, cac_x):
+        if "dau" not in x or x["dau_ct"]:
+            continue
+        trang = d.get("trang")
+        so = list(dict.fromkeys(n for _, c in x["dau"] for n in c.split(",") if n.isdigit()))
+        if not so:
+            continue
+        gan, da_dung = [None] * len(x["chu_thich"]), set()
+        for i, c in enumerate(x["chu_thich"]):
+            for n in so:
+                m = tu_dien.get((trang, n))
+                if m and n not in da_dung and _gon(m[2]) == _gon(c):
+                    gan[i] = n
+                    da_dung.add(n)
+                    break
+        if da_dung:
+            x["dau_ct"] = gan
+        ngoai = {n: [tu_dien[(trang, n)][0], tu_dien[(trang, n)][1]] for n in so
+                 if n not in da_dung and (trang, n) in tu_dien}
+        if ngoai:
+            x["dau_ngoai"] = ngoai
+    return cac_x
+
+
 def cau_hinh_chinh(ma_mau):
     """Đối chiếu trọn bộ mẫu với danh mục; khóa lưu không phụ thuộc thứ tự tham số."""
     ma = set(ma_mau or [])
@@ -1128,7 +1168,7 @@ def nap_du_lieu(luot=LUOT, ma_chon=None, seed_xao=SEED_XAO, *, bo="thu", tuyen_b
             if not duong.exists():
                 thieu.append(str(duong))
                 continue
-            doan[ma] = [doan_nhung(d) for d in doc_jsonl(duong)]
+            doan[ma] = doan_nhung_mau(doc_jsonl(duong))
         if thieu:
             sys.exit("thiếu tệp dữ liệu:\n  " + "\n  ".join(thieu))
         return {"tuyen_bo": tuyen_bo, "bai": {}, "doan": doan, "huong_dan": dung_huong_dan(doc_huong_dan()),
@@ -1169,7 +1209,7 @@ def nap_du_lieu(luot=LUOT, ma_chon=None, seed_xao=SEED_XAO, *, bo="thu", tuyen_b
         if not duong.exists():
             thieu.append(str(duong))
             continue
-        doan[ma_mau] = [doan_nhung(d) for d in doc_jsonl(duong)]
+        doan[ma_mau] = doan_nhung_mau(doc_jsonl(duong))
     if thieu:
         sys.exit("thiếu tệp dữ liệu:\n  " + "\n  ".join(thieu))
     du_lieu = {"tuyen_bo": tuyen_bo, "bai": bai, "doan": doan, "huong_dan": dung_huong_dan(doc_huong_dan()),
@@ -1548,6 +1588,11 @@ details.hd[open] > summary { border-bottom: 1px solid var(--vien); border-radius
 .dau-ct { font-size: 0.7em; line-height: 0; color: var(--nhan); font-weight: 600; cursor: help; }
 .dau-ct.noi-bat { background: var(--canh-bao-nen); }
 .so-ct { font-weight: 600; margin-right: 4px; }
+.dau-ct.co-ngoai { text-decoration: underline dotted; }
+.o-ct { position: fixed; z-index: 30; max-width: 340px; padding: 6px 8px; font-size: 0.85em; background: var(--khung); color: var(--chu);
+        border: 1px solid var(--nhan); border-radius: 4px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); user-select: none; -webkit-user-select: none; }
+.o-ct .o-ct-chu { margin: 2px 0; }
+.o-ct .o-ct-chi { color: var(--phu); }
 
 /* Khung phủ bên phải: toàn văn hướng dẫn */
 #huong-dan { position: fixed; top: 0; right: 0; bottom: 0; width: min(780px, 94vw); z-index: 50; display: flex; flex-direction: column;
@@ -1956,7 +2001,7 @@ function chiaTheoDau(nd, dau) {
 }
 // Chữ của một phần bôi đen (DocumentFragment từ Range.cloneContents) mà không có số chú thích (sup.dau-ct, span.so-ct), mã đoạn,
 // nút và phần tử ẩn. Chỉ dùng nodeType, nodeValue, tagName, className, hidden, childNodes nên chạy được trên DOM giả.
-const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'ma'];
+const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'o-ct', 'ma'];
 const KHOI_BOI_DEN = ['DIV', 'ARTICLE', 'P', 'LI', 'SECTION', 'BR'];
 function chuBoiDen(nut) {
   if (nut.nodeType === 3) return nut.nodeValue;
@@ -2702,6 +2747,7 @@ let mauHT = null;
 let doanEls = [];
 function dungDoan() {
   const tb = TB[state.idx];
+  anOCt();
   if (mauHT !== tb.ma_mau) {
     mauHT = tb.ma_mau;
     const goc = $('doan');
@@ -2719,16 +2765,21 @@ function dungDoan() {
         if (m.chu !== undefined) { nd.append(m.chu); continue; }
         const s = el('sup', 'dau-ct', m.dau);
         if (d.dau_ct && d.dau_ct.includes(m.dau)) s.dataset.so = m.dau;
+        // Số có chú thích nằm ở đoạn khác của cùng trang: rê chuột hoặc bấm thì hiện ô chú thích (xem hienOCt).
+        const ngoai = m.dau.split(',').filter((n) => d.dau_ngoai && d.dau_ngoai[n]);
+        if (ngoai.length) { s.classList.add('co-ngoai'); s.dataset.ngoai = ngoai.join(','); s.dataset.doan = d.id; }
         nd.append(s);
       }
       a.append(dau, nd);
-      // Nhãn số của chú thích: số của trang hãng nếu ghép được; không thì chỉ thứ tự trong đoạn ("*1"), không nói là số nào.
+      // Nhãn số của chú thích: số của trang hãng nếu ghép được (cả đoạn, hoặc từng chú thích khi ghép bằng chữ); không thì chỉ
+      // thứ tự trong đoạn ("*1"), không nói là số nào.
       const co = d.dau && d.dau.length;
       (d.chu_thich || []).forEach((c, i) => {
         const ct = el('div', co ? 'chu-thich co-so' : 'chu-thich');
         if (co) {
-          const so = el('span', 'so-ct', d.dau_ct ? d.dau_ct[i] : '*' + (i + 1));
-          if (d.dau_ct) ct.dataset.so = d.dau_ct[i];
+          const n = d.dau_ct ? d.dau_ct[i] : null;
+          const so = el('span', 'so-ct', n != null ? n : '*' + (i + 1));
+          if (n != null) ct.dataset.so = n;
           else so.title = 'Thứ tự chú thích trong đoạn; chưa ghép được với số trong nội dung';
           ct.append(so);
         }
@@ -2984,6 +3035,77 @@ function noiBatCt(e, bat) {
 }
 $('doan').addEventListener('mouseover', (e) => noiBatCt(e, true));
 $('doan').addEventListener('mouseout', (e) => noiBatCt(e, false));
+// Số có chú thích ở đoạn khác của cùng trang (dau_ngoai): rê chuột hoặc bấm vào số thì hiện ô nhỏ gồm chữ chú thích, mã đoạn
+// chứa nó và nút nhảy tới đoạn đó. Ô gắn vào body (ngoài #doan, không chen vào chữ của đoạn), user-select none, và lớp o-ct bị
+// chuBoiDen bỏ nên không lọt vào câu trích.
+var oCt = null, oCtHen = null;
+function anOCt() {
+  clearTimeout(oCtHen);
+  if (oCt) { oCt.remove(); oCt = null; }
+}
+function henAnOCt() {
+  clearTimeout(oCtHen);
+  oCtHen = setTimeout(anOCt, 300);
+}
+function hienOCt(s) {
+  anOCt();
+  const dl = DOAN_MAP[TB[state.idx].ma_mau] || {};
+  const d = dl[s.dataset.doan];
+  if (!d || !d.dau_ngoai) return;
+  const o = el('div', 'o-ct');
+  o.setAttribute('role', 'tooltip');
+  for (const n of s.dataset.ngoai.split(',')) {
+    const tro = d.dau_ngoai[n];
+    const nguon = tro && dl[tro[0]];
+    const chu = nguon && nguon.chu_thich[tro[1]];
+    if (chu === undefined || chu === null) continue;
+    o.append(el('div', 'o-ct-chu', n + '. ' + chu));
+    const chi = el('div', 'o-ct-chi');
+    const b = el('button', 'nho', 'Đến đoạn đó');
+    b.type = 'button'; b.dataset.den = tro[0]; b.dataset.stt = tro[1];
+    chi.append('Chú thích này nằm ở đoạn ', el('code', '', tro[0]), ' · ', b);
+    o.append(chi);
+  }
+  if (!o.children.length) return;
+  o.addEventListener('mouseenter', () => clearTimeout(oCtHen));
+  o.addEventListener('mouseleave', henAnOCt);
+  o.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-den]');
+    if (!b) return;
+    const ma = b.dataset.den, stt = Number(b.dataset.stt);
+    anOCt();
+    cuonToiDoan(ma);
+    const d2 = doanEls.find((x) => x.id === ma);
+    const ct = d2 && d2.el.querySelectorAll('.chu-thich')[stt];
+    if (ct) { ct.classList.add('noi-bat'); setTimeout(() => ct.classList.remove('noi-bat'), 2000); }
+  });
+  document.body.append(o);
+  const r = s.getBoundingClientRect();
+  o.style.left = Math.max(8, Math.min(r.left, window.innerWidth - o.offsetWidth - 8)) + 'px';
+  const duoi = r.bottom + 4;
+  o.style.top = (duoi + o.offsetHeight > window.innerHeight - 8 ? Math.max(8, r.top - o.offsetHeight - 4) : duoi) + 'px';
+  oCt = o;
+}
+$('doan').addEventListener('mouseover', (e) => {
+  const s = e.target.closest && e.target.closest('sup.dau-ct.co-ngoai');
+  if (!s) return;
+  clearTimeout(oCtHen);
+  if (!oCt || oCt.dataset.cua !== s.dataset.doan + '|' + s.dataset.ngoai + '|' + [...s.parentNode.children].indexOf(s)) {
+    hienOCt(s);
+    if (oCt) oCt.dataset.cua = s.dataset.doan + '|' + s.dataset.ngoai + '|' + [...s.parentNode.children].indexOf(s);
+  }
+});
+$('doan').addEventListener('mouseout', (e) => {
+  if (e.target.closest && e.target.closest('sup.dau-ct.co-ngoai')) henAnOCt();
+});
+$('doan').addEventListener('click', (e) => {
+  const s = e.target.closest && e.target.closest('sup.dau-ct.co-ngoai');
+  if (s) { hienOCt(s); return; }
+  anOCt();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') anOCt(); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.o-ct, sup.dau-ct.co-ngoai')) anOCt(); });
+$('cot-phai').addEventListener('scroll', anOCt, { passive: true });
 $('doan').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-id]');
   if (!b || b.disabled) return;

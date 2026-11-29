@@ -1276,6 +1276,85 @@ def test_ghep_dau_chu_thich():
     assert tc.ghep_dau_chu_thich([[1, "5"]], 0) is None
 
 
+def doan_gia(ma, so, trang, noi_dung, dau, chu_thich):
+    """Đoạn thô giả: noi_dung_goc là noi_dung chèn dấu (một chuỗi dấu sau noi_dung)."""
+    return {"id": f"{ma}#{so}", "ma_mau": ma, "trang": trang, "noi_dung": noi_dung, "noi_dung_goc": noi_dung + dau,
+            "chu_thich": chu_thich, "dong": [1, 1]}
+
+
+def test_doan_nhung_mau_du_lieu_gia():
+    ds = [
+        doan_gia("m", "001", "url", "Pin 20 giờ", "1", ["Chữ  một "]),                     # ghép được, số 1
+        doan_gia("m", "002", "url", "Sạc 40W", "1,2", ["Khác", "Chữ một", "Thêm"]),           # 2 số, 3 chú thích: ghép bằng chữ
+        doan_gia("m", "003", "bo_sung", "Màn hình", "1", []),                                 # trang khác: không tra được
+        doan_gia("m", "004", "url", "Camera", "1", []),                                       # không chú thích: dau_ngoai
+        doan_gia("m", "005", "url", "Loa", "*", ["Chữ một"]),                                 # dấu sao: không bao giờ
+        doan_gia("m", "006", "url", "Vỏ máy", "1,9", ["Khác"]),                               # 9 không có trong từ điển
+        doan_gia("m", "007", "url", "Nút", "1", ["Chữ một"]),                                 # số đã tra trong chữ: không dau_ngoai
+    ]
+    x = {d["id"]: d for d in tc.doan_nhung_mau(ds)}
+    assert x["m#001"]["dau_ct"] == ["1"] and "dau_ngoai" not in x["m#001"]
+    assert x["m#002"]["dau_ct"] == [None, "1", None] and "dau_ngoai" not in x["m#002"]    # số 2 không có trong từ điển
+    assert x["m#003"]["dau_ct"] is None and "dau_ngoai" not in x["m#003"]
+    assert x["m#004"]["dau_ct"] is None and x["m#004"]["dau_ngoai"] == {"1": ["m#001", 0]}
+    assert x["m#005"]["dau_ct"] is None and "dau_ngoai" not in x["m#005"]
+    assert x["m#006"]["dau_ct"] is None and x["m#006"]["dau_ngoai"] == {"1": ["m#001", 0]}
+    assert x["m#007"]["dau_ct"] == ["1"] and "dau_ngoai" not in x["m#007"]
+
+
+def test_doan_nhung_mau_so_lap_lay_lan_dau():
+    ds = [doan_gia("m", "001", "url", "A", "3", ["Một"]), doan_gia("m", "002", "url", "B", "3", ["Hai"]),
+          doan_gia("m", "003", "url", "C", "3", [])]
+    x = {d["id"]: d for d in tc.doan_nhung_mau(ds)}
+    assert x["m#003"]["dau_ngoai"] == {"3": ["m#001", 0]}
+
+
+def nap_mau(ma):
+    ds = tc.doc_jsonl(tc.THU_MUC_NGUON / ma / "doan.jsonl")
+    return ds, tc.doan_nhung_mau(ds)
+
+
+def test_dau_ngoai_cua_doan_samsung_that():
+    ds, cac_x = nap_mau("dt-samsung-galaxys25ultra")
+    x = {d["id"]: d for d in cac_x}
+    trang = {d["id"]: d["trang"] for d in ds}
+    ma = "dt-samsung-galaxys25ultra#035"          # dấu 4, chú thích của số 4 nằm ở đoạn 147
+    assert x[ma]["dau_ct"] is None and x[ma]["chu_thich"] == []
+    assert x[ma]["dau_ngoai"] == {"4": ["dt-samsung-galaxys25ultra#147", 0]}
+    dich = x["dt-samsung-galaxys25ultra#147"]
+    assert dich["dau_ct"][0] == "4" and dich["chu_thich"][0].startswith("Dựa trên các điều kiện kiểm tra")
+    assert trang[ma] == trang[dich["id"]]
+    # Mọi dau_ngoai của mẫu: khóa là số (không phải * † ‡) có trong dấu của đoạn, đích cùng trang mang đúng số đó.
+    dem = 0
+    for d in cac_x:
+        for n, (id_dich, i) in d.get("dau_ngoai", {}).items():
+            dem += 1
+            assert n.isdigit() and n in [k for _, c in d["dau"] for k in c.split(",")]
+            assert n not in (d["dau_ct"] or []) and id_dich != d["id"] and trang[id_dich] == trang[d["id"]]
+            assert x[id_dich]["dau_ct"][i] == n and x[id_dich]["chu_thich"][i]
+    assert dem >= 5
+
+
+def test_ghep_tung_phan_bang_chu_o_doan_that():
+    _, cac_x = nap_mau("dh-samsung-galaxywatch8")
+    x = {d["id"]: d for d in cac_x}
+    d = x["dh-samsung-galaxywatch8#061"]           # dấu 2,18,19; sáu chú thích: chỉ chú thích đầu trùng chữ với số 2 ở đoạn khác
+    assert d["dau"] and d["dau_ct"] == ["2"] + [None] * 5
+    assert x["dh-samsung-galaxywatch8#038"]["dau_ct"] == ["2"]    # dấu 2,12; 12 không có trong từ điển
+    assert "dau_ngoai" not in x["dh-samsung-galaxywatch8#038"]
+    for ma in ("dh-samsung-galaxywatch8", "dt-samsung-galaxys25ultra", "dh-apple-watchse3", "tn-apple-airpodspro3"):
+        for e in nap_mau(ma)[1]:
+            ct = e.get("dau_ct")
+            if ct is not None:
+                assert len(ct) == len(e["chu_thich"]) and any(n is not None for n in ct)
+
+
+def test_dau_sao_khong_bao_gio_co_dau_ngoai():
+    _, cac_x = nap_mau("dh-xiaomi-watchs4")
+    d = {e["id"]: e for e in cac_x}["dh-xiaomi-watchs4#015"]
+    assert [c for _, c in d["dau"]] == ["*"] * 6 and d["dau_ct"] is None and "dau_ngoai" not in d
+
+
 def test_du_lieu_nhung_co_dau(trang):
     html, du_lieu = trang
     co = [d for ds in du_lieu["doan"].values() for d in ds if "dau" in d]
@@ -1290,6 +1369,8 @@ def test_du_lieu_nhung_co_dau(trang):
 def test_trang_khong_dua_so_chu_thich_vao_cau_trich(trang):
     html, _ = trang
     assert ".dau-ct, .so-ct { user-select: none;" in html
+    assert ".o-ct { position: fixed;" in html and "user-select: none; -webkit-user-select: none; }" in html.split(".o-ct {",1)[1].split("}",1)[0] + "}"
+    assert "'ma']" in html and "'o-ct'" in html.split("const BO_QUA_BOI_DEN",1)[1].split("]",1)[0]
     assert "sel.toString().replace" not in html and "chuBoiDen(sel.getRangeAt(i).cloneContents())" in html
     assert html.count("/* >>> DAU_CT") == 1 and html.count("/* <<< DAU_CT */") == 1
 
@@ -1335,6 +1416,8 @@ assert.equal(gon(chuBoiDen(F([doan]))), gon(ND) + ' Cần có iOS');
 // Phần bôi đen có sup hoặc nhãn chú thích ở giữa hay ở đầu: số nhỏ bị bỏ, chữ còn nguyên.
 assert.equal(chuBoiDen(F([T('ứng dụng Tìm'), E('SUP', 'dau-ct', [T('12')]), T(' và')])), 'ứng dụng Tìm và');
 assert.equal(chuBoiDen(F([E('SPAN', 'so-ct', [T('*1')]), T('Chú thích')])), 'Chú thích');
+// Ô chú thích của số có chú thích ở đoạn khác (lớp o-ct, gồm nút): không vào phần bôi đen dù nằm giữa vùng chọn.
+assert.equal(chuBoiDen(F([T('a'), E('DIV', 'o-ct', [T('1. Chữ chú thích'), E('BUTTON', 'nho', [T('Đến đoạn đó')])]), T('b')])), 'ab');
 // Đoạn đang bị lọc ẩn không vào phần bôi đen; hai khối liền nhau không dính chữ.
 assert.equal(gon(chuBoiDen(F([E('ARTICLE', 'doan', [T('a')], true), E('DIV', '', [T('b')]), E('DIV', '', [T('c')])]))), 'b c');
 """

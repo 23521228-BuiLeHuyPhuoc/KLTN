@@ -17,8 +17,9 @@ spec.loader.exec_module(tc)
 MA_PHAT_TRIEN = ["dh-apple-watchse3", "dt-xiaomi-15t"]
 # Dấu vân tay mẫu HTML trước khi thêm tập chính, chuẩn hóa xuống dòng như Python đọc mã nguồn. Đã đo lại một lần vì thêm hiện
 # số chú thích của trang hãng (CSS, JS hiện số, hàm lấy phần bôi đen); dữ liệu nhúng thêm dau/dau_ct nên html_theo_ma_cu dùng
-# tc.nap_du_lieu hiện tại, vẫn khớp từng byte.
-SHA_MAU_CU = "8f1d640f35a0afc79b46111c8c982d4e26c4dce9b07b593c9a1f4a727ff3bc97"
+# tc.nap_du_lieu hiện tại, vẫn khớp từng byte. Đo lại lần hai vì thêm ô chú thích của số có chú thích ở đoạn khác (CSS .o-ct,
+# JS ô chú thích, chuBoiDen bỏ lớp o-ct; dữ liệu thêm dau_ngoai).
+SHA_MAU_CU = "fdea6b7b9c64901676a43d9105e3a034d6f0209a055c0abaff65ac49e32fe12b"
 
 
 def du_lieu_nhung(html):
@@ -74,7 +75,7 @@ def test_trang_chinh_chi_nhung_du_lieu_da_loc(trang_chinh):
     assert set(du_lieu["bai"]) == {t["ma_qc"] for t in ds}
     assert set(du_lieu["doan"]) == set(MA_PHAT_TRIEN)
     for ma in MA_PHAT_TRIEN:
-        assert du_lieu["doan"][ma] == [tc.doan_nhung(d) for d in tc.doc_jsonl(tc.THU_MUC_NGUON / ma / "doan.jsonl")]
+        assert du_lieu["doan"][ma] == tc.doan_nhung_mau(tc.doc_jsonl(tc.THU_MUC_NGUON / ma / "doan.jsonl"))
     assert not set(ma_kiem_tra()) & {t["ma_mau"] for t in du_lieu["tuyen_bo"]}
     assert not set(ma_kiem_tra()) & set(du_lieu["doan"])
     assert all(set(t) == set(tc.TRUONG_TUYEN_BO) for t in du_lieu["tuyen_bo"])
