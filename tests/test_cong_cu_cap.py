@@ -21,9 +21,11 @@ SO_GOC, SO_LOAI, SO_MOI_GOC_LOAI = 4, 6, 1
 # thuộc nội dung data/huong_dan_gan_nhan.md, vốn đang được sửa). Đổi mẫu HTML hay dữ liệu bộ thử thì phải đo lại có chủ ý.
 # Đã đo lại một lần vì thêm hiện số chú thích của trang hãng: so với trang cũ, dữ liệu nhúng chỉ thêm trường dau và dau_ct
 # của các đoạn có số chú thích, mẫu chỉ thêm CSS, JS hiện số và sửa hàm lấy phần bôi đen (đã đối chiếu bằng diff bỏ phần dữ liệu).
-SHA_THU_LUOT2 = "a56696105df8f7ebe04730efa517696e0c5ccaf210d445d85a1d4ba5b7eb6f08"
-SHA_THU_LUOT3 = "2120104dce764a9d1289e72f052650c64b356bf520919c5acb1f31a3e0c35ca3"
-SHA_CHINH = "fbd5cf3f8d72f1370e7c5daf5b1067482a9be209ba155ceaa100da36f6e532ae"
+# Đo lại lần hai vì thêm ô chú thích của số có chú thích ở đoạn khác: dữ liệu chỉ thêm dau_ngoai và dau_ct ghép từng phần (bỏ hai
+# trường này thì JSON nhúng bằng trang trước, kiểm bằng cách sinh trang bằng mã cũ), mẫu chỉ thêm CSS .o-ct, JS ô chú thích.
+SHA_THU_LUOT2 = "9b8f269c84af7c01b76ba5d0d2ca464ee50734dba21cba4e3b0d88153da9571e"
+SHA_THU_LUOT3 = "812db1badf82cc8db902757dd00e6c0c65c4ab79f04146e5721a3dcf7669fd7d"
+SHA_CHINH = "f052b950ffabba24f8c9fe82d07a3af8790cc97079fb91e5bda75bf779f562d1"
 
 
 def du_lieu_nhung(html):
@@ -95,7 +97,7 @@ def test_du_lieu_nhung_khong_lo_goi_y_nhan(trang_cap):
     assert du_lieu["bai"] == {}
     assert set(du_lieu["doan"]) == set(MA_MAU)
     for ma in MA_MAU:
-        assert du_lieu["doan"][ma] == [tc.doan_nhung(d) for d in tc.doc_jsonl(tc.THU_MUC_NGUON / ma / "doan.jsonl")]
+        assert du_lieu["doan"][ma] == tc.doan_nhung_mau(tc.doc_jsonl(tc.THU_MUC_NGUON / ma / "doan.jsonl"))
 
 
 def test_giao_dien_khong_hien_id(trang_cap):
