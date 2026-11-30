@@ -1236,7 +1236,7 @@ def chen_dau(noi_dung, dau):
 @pytest.mark.parametrize("ma, so, dau, dau_ct", [
     ("tn-apple-airpodspro3", "007", ["12", "13", "14", "15"], ["12", "13", "14", "15"]),
     ("dt-oppo-findx8", "054", ["7", "8", "9", "9"], ["7", "8", "9"]),            # số 9 lặp hai lần: bỏ lặp khi ghép
-    ("dh-xiaomi-watchs4", "015", ["*"] * 6, None),                                  # dấu sao: không ghép với số nào
+    ("dh-xiaomi-watchs4", "015", ["*"] * 6, None),                                  # doan_nhung riêng lẻ không ghép dấu sao
     ("dt-samsung-galaxys25ultra", "038", ["5", "7", "8", "34"], None),              # 4 số khác nhau, chỉ 3 chú thích
 ])
 def test_vi_tri_va_ghep_dau_cua_bon_doan_that(ma, so, dau, dau_ct):
@@ -1349,10 +1349,58 @@ def test_ghep_tung_phan_bang_chu_o_doan_that():
                 assert len(ct) == len(e["chu_thich"]) and any(n is not None for n in ct)
 
 
-def test_dau_sao_khong_bao_gio_co_dau_ngoai():
+def test_dau_sao_ghep_theo_thu_tu_o_doan_that():
     _, cac_x = nap_mau("dh-xiaomi-watchs4")
     d = {e["id"]: e for e in cac_x}["dh-xiaomi-watchs4#015"]
-    assert [c for _, c in d["dau"]] == ["*"] * 6 and d["dau_ct"] is None and "dau_ngoai" not in d
+    assert [c for _, c in d["dau"]] == ["*"] * 6 and "dau_ngoai" not in d       # dau gốc vẫn là *
+    assert d["ghep"] == "thu_tu"
+    assert d["dau_so"] == ["*1", "*2", "*2", "*2", "*2", "*3"] and d["dau_ct"] == ["*1", "*2", "*3"]
+    for ma in ("dh-xiaomi-watchs4", "dt-xiaomi-15t", "dt-xiaomi-redminote14proplus5g", "tn-xiaomi-redmibuds6pro"):
+        for e in nap_mau(ma)[1]:
+            if e.get("ghep"):
+                assert len(e["dau_ct"]) == len(e["chu_thich"]) and None not in e["dau_ct"]
+                assert not e.get("dau_ngoai") and all(n is None or n[0] == "*" for n in e.get("dau_so", [None]))
+
+
+def sau(nd, cum):
+    return nd.index(cum) + len(cum)
+
+
+def test_dau_sao_khong_don_dieu_o_doan_that():
+    _, cac_x = nap_mau("tn-xiaomi-redmibuds6pro")
+    d = {e["id"]: e for e in cac_x}["tn-xiaomi-redmibuds6pro#025"]
+    # Thứ tự trang: pin *1, sạc nhanh *2, rồi "sử dụng cùng với hộp sạc" (36 giờ) quay về *1.
+    assert d["dau_so"] == ["*1", "*2", "*1"] and d["dau_ct"] == ["*1", "*2"] and d["ghep"] == "thu_tu"
+
+
+def test_ghep_thu_tu_du_lieu_gia():
+    ct = ["Tốc độ làm mới màn hình", "Độ sáng tối đa nit", "Pin dùng được ngày"]
+    nd = "Màn hình 60Hz\nĐộ sáng 1.500 nit\nXxx yyy\nĐộ sáng 2.200 nit\nPin 15 ngày"
+    # 5 dấu, 3 chú thích; "yyy" không có điểm nhưng kẹp giữa hai dấu cùng chú thích nên vẫn nhận.
+    dau = [[sau(nd, c), "*"] for c in ("60Hz", "1.500 nit", "yyy", "2.200 nit", "15 ngày")]
+    assert tc.ghep_thu_tu(nd, dau, ct) == (["*1", "*2", "*2", "*2", "*3"], ["*1", "*2", "*3"])
+    assert tc.ghep_thu_tu(nd, dau[:2], ct) is None                              # ít dấu hơn chú thích
+    assert tc.ghep_thu_tu(nd, [[5, "*"], [9, "3"], [12, "*"]], ct) is None      # lẫn sao và số
+    assert tc.ghep_thu_tu(nd, dau[:3] + dau[4:], ct) is None                    # "yyy" ở biên hai chú thích: không chắc
+    # Không bắt đơn điệu: dấu cuối quay lại chú thích đầu.
+    nd4 = "Pin 36 giờ\nSạc nhanh 5 phút\nPin hộp sạc"
+    assert tc.ghep_thu_tu(nd4, [[sau(nd4, c), "*"] for c in ("36 giờ", "5 phút", "hộp sạc")], ["Pin 36 giờ hộp sạc", "Sạc nhanh phút"])         == (["*1", "*2", "*1"], ["*1", "*2"])
+    nd2 = "Aaa bbb\nCcc ddd\nEee fff"                                         # không từ khóa nào: không ghép
+    assert tc.ghep_thu_tu(nd2, [[7, "*"], [15, "*"], [len(nd2), "*"]], ["Xxx", "Yyy", "Zzz"]) is None
+    # Đoạn có số không bao giờ ghép kiểu này: số thật mà không khớp là thiếu chú thích.
+    nd3 = "Màn hình 60Hz\nPin 15 ngày\nSạc 30W"
+    dau3 = [[sau(nd3, "60Hz"), "5"], [sau(nd3, "ngày"), "7"], [len(nd3), "8"]]
+    assert tc.ghep_thu_tu(nd3, dau3, ["Tốc độ làm mới màn hình 60Hz", "Pin ngày sạc 30W công suất"]) is None
+
+
+def test_doan_so_khong_bao_gio_ghep_thu_tu():
+    for ma in ("dt-xiaomi-15t", "dh-samsung-galaxywatch8", "dt-samsung-galaxys25ultra", "dh-apple-watchse3", "tn-apple-airpodspro3"):
+        for e in nap_mau(ma)[1]:
+            if "ghep" in e:
+                assert e["ghep"] == "thu_tu" and all(c.strip("*†‡") == "" for _, c in e["dau"])
+    x = {e["id"]: e for e in nap_mau("dt-xiaomi-15t")[1]}["dt-xiaomi-15t#035"]    # dấu 3, 4, 5; số 5 không có chú thích
+    assert [c for _, c in x["dau"]] == ["3", "4", "5"] and "ghep" not in x and not x["dau_ct"]
+    assert "ghep" not in {e["id"]: e for e in nap_mau("dh-samsung-galaxywatch8")[1]}["dh-samsung-galaxywatch8#091"]
 
 
 def test_du_lieu_nhung_co_dau(trang):

@@ -1049,13 +1049,68 @@ def _gon(chu):
     return " ".join(chu.split())
 
 
+TU_DUNG = frozenset("của và là có được các những trong với cho khi theo đến lên này".split())
+# Số có đơn vị trong cửa sổ -> từ khóa liên quan trong chú thích (cộng thêm điểm).
+TU_KHOA_DON_VI = {"nit": {"sáng", "nit", "hbm"}, "hz": {"hz", "làm", "mới", "tần"}, "ngày": {"pin", "thời", "lượng", "ngày"},
+                  "giờ": {"pin", "thời", "lượng", "giờ"}, "mah": {"pin", "mah", "dung", "lượng"},
+                  "w": {"sạc", "w", "công", "suất"}, "atm": {"atm", "chống", "nước"}, "m": {"chống", "nước", "sâu", "mét"}}
+RE_SO_DON_VI = re.compile(r"\d[\d.,]*\s*(nit|hz|ngày|giờ|mah|atm|w|m)(?!\w)")
+CUA_SO_DAI = 60
+
+
+def _tu(chu):
+    return {t for t in re.findall(r"\w+", chu.lower()) if t not in TU_DUNG and not (t.isdigit() and len(t) < 2)}
+
+
+def _cua_so(noi_dung, vt):
+    """Chữ cùng dòng, tối đa CUA_SO_DAI ký tự ngay trước dấu ở vị trí vt (đơn vị UTF-16)."""
+    p = len(noi_dung.encode("utf-16-le")[:vt * 2].decode("utf-16-le", "ignore"))
+    dau_dong = noi_dung.rfind("\n", 0, p) + 1
+    return noi_dung[max(dau_dong, p - CUA_SO_DAI):p]
+
+
+def _diem(cua_so, chu_thich):
+    tu_ct = _tu(chu_thich)
+    diem = len(_tu(cua_so) & tu_ct)
+    for m in RE_SO_DON_VI.finditer(cua_so.lower()):
+        if TU_KHOA_DON_VI[m.group(1)] & tu_ct:
+            diem += 1
+    return diem
+
+
+def ghep_thu_tu(noi_dung, dau, chu_thich):
+    """Ghép dấu * † ‡ (mỗi dấu một đơn vị) với chú thích bằng từ khóa. Không áp cho đoạn có số: số thật mà không khớp là thiếu
+    chú thích, đoán bằng chữ dễ sai. Không bắt thứ tự đơn điệu (trang hãng có thể quay lại chú thích trước). (1) Dấu gán chú
+    thích có điểm cao nhất nếu điểm đó > 0 và hơn hẳn điểm thứ nhì (điểm nguyên: hơn ít nhất 1). (2) Dấu điểm 0 hoặc hòa chỉ
+    được gán khi hai dấu liền kề đã gán (ở bước 1) cùng một chú thích. (3) Chỉ nhận cả đoạn khi mọi dấu được gán và mọi chú
+    thích được dùng. Trả (dau_so, dau_ct) hoặc None: dau_so song song với dau, nhãn hiện ra (*1, *2...); dau_ct song song với
+    chu_thich, nhãn của từng chú thích."""
+    m = len(chu_thich)
+    if not m or len(dau) < m or not all(re.fullmatch(r"[*†‡]+", c) for _, c in dau):
+        return None
+    ten = [c[0] for _, c in dau]  # "**" (Xiaomi) hiện như "*"
+    gan = []
+    for vt, _ in dau:
+        d = sorted(((_diem(_cua_so(noi_dung, vt), ct), i) for i, ct in enumerate(chu_thich)), reverse=True)
+        gan.append(d[0][1] if d[0][0] > 0 and (len(d) == 1 or d[0][0] > d[1][0]) else None)
+    buoc1 = list(gan)
+    for u in range(1, len(gan) - 1):
+        if gan[u] is None and buoc1[u - 1] is not None and buoc1[u - 1] == buoc1[u + 1]:
+            gan[u] = buoc1[u - 1]
+    if None in gan or set(gan) != set(range(m)):
+        return None
+    nhan = [f"{ten[u]}{gan[u] + 1}" for u in range(len(gan))]
+    return nhan, [nhan[gan.index(c)] for c in range(m)]
+
+
 def doan_nhung_mau(cac_doan):
     """Mọi đoạn của một mẫu, đã nhúng (doan_nhung) và bổ sung chú thích ở đoạn khác của cùng trang (url hoặc bo_sung).
     Từ điển số -> (mã đoạn, chỉ số chú thích, chữ) dựng từ các đoạn ghép được; số lặp ở nhiều đoạn lấy lần đầu theo thứ tự đoạn.
     Đoạn không ghép được mà có dấu số (bỏ qua * † ‡): (a) chú thích có chữ trùng nguyên văn (sau khi gộp khoảng trắng) với chữ
     của số N trong từ điển, N có trong dấu của đoạn, thì mang số N: dau_ct thành danh sách cùng độ dài chu_thich, phần tử số
     hoặc null (null cả danh sách thì giữ null); (b) số N có trong dấu mà không chú thích nào của đoạn mang, N có trong từ điển:
-    dau_ngoai[N] = [mã đoạn, chỉ số chú thích] (chữ lấy từ đoạn kia khi hiển thị)."""
+    dau_ngoai[N] = [mã đoạn, chỉ số chú thích] (chữ lấy từ đoạn kia khi hiển thị). Đoạn toàn dấu * † ‡ thử ghep_thu_tu: ghép
+    được thì có thêm ghep = "thu_tu", dau_so (nhãn hiện của từng dấu) và dau_ct. Đoạn có số không bao giờ ghép kiểu này."""
     cac_x = [doan_nhung(d) for d in cac_doan]
     tu_dien = {}
     for d, x in zip(cac_doan, cac_x):
@@ -1082,6 +1137,13 @@ def doan_nhung_mau(cac_doan):
                  if n not in da_dung and (trang, n) in tu_dien}
         if ngoai:
             x["dau_ngoai"] = ngoai
+    for x in cac_x:
+        if "dau" not in x or x["dau_ct"] or x.get("dau_ngoai") or not x["chu_thich"]:
+            continue
+        kq = ghep_thu_tu(x["noi_dung"], x["dau"], x["chu_thich"])
+        if kq:
+            x["dau_so"], x["dau_ct"] = kq
+            x["ghep"] = "thu_tu"
     return cac_x
 
 
@@ -1584,6 +1646,7 @@ details.hd[open] > summary { border-bottom: 1px solid var(--vien); border-radius
 .chu-thich.co-so { border-top: 0; border-left: 3px solid var(--vien); background: var(--nen); padding: 2px 6px; margin-top: 3px; }
 .chu-thich.noi-bat { border-left-color: var(--nhan); background: var(--canh-bao-nen); color: inherit; }
 /* Số chú thích (chữ nhỏ trên đầu dòng và số đầu chú thích) chỉ để đọc: không bôi đen, không vào câu trích. */
+.ghi-chu-ct { font-size: 11px; font-style: italic; color: var(--phu); margin-top: 3px; user-select: none; -webkit-user-select: none; }
 .dau-ct, .so-ct { user-select: none; -webkit-user-select: none; }
 .dau-ct { font-size: 0.7em; line-height: 0; color: var(--nhan); font-weight: 600; cursor: help; }
 .dau-ct.noi-bat { background: var(--canh-bao-nen); }
@@ -2001,7 +2064,7 @@ function chiaTheoDau(nd, dau) {
 }
 // Chữ của một phần bôi đen (DocumentFragment từ Range.cloneContents) mà không có số chú thích (sup.dau-ct, span.so-ct), mã đoạn,
 // nút và phần tử ẩn. Chỉ dùng nodeType, nodeValue, tagName, className, hidden, childNodes nên chạy được trên DOM giả.
-const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'o-ct', 'ma'];
+const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'o-ct', 'ghi-chu-ct', 'ma'];
 const KHOI_BOI_DEN = ['DIV', 'ARTICLE', 'P', 'LI', 'SECTION', 'BR'];
 function chuBoiDen(nut) {
   if (nut.nodeType === 3) return nut.nodeValue;
@@ -2761,10 +2824,12 @@ function dungDoan() {
       nut.type = 'button'; nut.dataset.id = d.id;
       dau.append(el('span', 'ma', d.id), nut);
       const nd = el('div', 'noi-dung');
-      for (const m of chiaTheoDau(d.noi_dung, d.dau)) {
+      // dau_so (ghép theo thứ tự): dấu * hiện thành *1, *2... theo chú thích được gán.
+      const dauHien = (d.dau || []).map((p, i) => [p[0], d.dau_so ? d.dau_so[i] : p[1]]);
+      for (const m of chiaTheoDau(d.noi_dung, dauHien)) {
         if (m.chu !== undefined) { nd.append(m.chu); continue; }
         const s = el('sup', 'dau-ct', m.dau);
-        if (d.dau_ct && d.dau_ct.includes(m.dau)) s.dataset.so = m.dau;
+        if (d.dau_ct && d.dau_ct.some((c) => c && c.split(',').includes(m.dau))) s.dataset.so = m.dau;
         // Số có chú thích nằm ở đoạn khác của cùng trang: rê chuột hoặc bấm thì hiện ô chú thích (xem hienOCt).
         const ngoai = m.dau.split(',').filter((n) => d.dau_ngoai && d.dau_ngoai[n]);
         if (ngoai.length) { s.classList.add('co-ngoai'); s.dataset.ngoai = ngoai.join(','); s.dataset.doan = d.id; }
@@ -2786,6 +2851,9 @@ function dungDoan() {
         ct.append(c);
         a.append(ct);
       });
+      if (d.ghep === 'thu_tu') {
+        a.append(el('div', 'ghi-chu-ct', 'Dấu * ghép theo từ khóa (suy ra, không phải trang hãng ghi rõ).'));
+      }
       goc.append(a);
       doanEls.push({ el: a, nut: nut, id: d.id, kho: chuanHoa(d.noi_dung + ' ' + (d.chu_thich || []).join(' ')).toLowerCase() });
     }
@@ -3030,7 +3098,7 @@ function noiBatCt(e, bat) {
   const s = e.target.closest && e.target.closest('sup.dau-ct');
   if (!s || !s.dataset.so) return;
   for (const x of s.closest('article').querySelectorAll('[data-so]')) {
-    if (x.dataset.so === s.dataset.so) x.classList.toggle('noi-bat', bat);
+    if (x.dataset.so.split(',').includes(s.dataset.so)) x.classList.toggle('noi-bat', bat);
   }
 }
 $('doan').addEventListener('mouseover', (e) => noiBatCt(e, true));

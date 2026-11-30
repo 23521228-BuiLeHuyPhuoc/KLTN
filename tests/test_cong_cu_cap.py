@@ -21,11 +21,11 @@ SO_GOC, SO_LOAI, SO_MOI_GOC_LOAI = 4, 6, 1
 # thuộc nội dung data/huong_dan_gan_nhan.md, vốn đang được sửa). Đổi mẫu HTML hay dữ liệu bộ thử thì phải đo lại có chủ ý.
 # Đã đo lại một lần vì thêm hiện số chú thích của trang hãng: so với trang cũ, dữ liệu nhúng chỉ thêm trường dau và dau_ct
 # của các đoạn có số chú thích, mẫu chỉ thêm CSS, JS hiện số và sửa hàm lấy phần bôi đen (đã đối chiếu bằng diff bỏ phần dữ liệu).
-# Đo lại lần hai vì thêm ô chú thích của số có chú thích ở đoạn khác: dữ liệu chỉ thêm dau_ngoai và dau_ct ghép từng phần (bỏ hai
+# Đo lại lần ba vì ghép dấu * và số theo thứ tự + từ khóa (dữ liệu chỉ thêm dau_so, ghep, dau_ct ở đoạn Xiaomi; mẫu thêm .ghi-chu-ct, JS nhãn). Lần hai: dữ liệu chỉ thêm dau_ngoai và dau_ct ghép từng phần (bỏ hai
 # trường này thì JSON nhúng bằng trang trước, kiểm bằng cách sinh trang bằng mã cũ), mẫu chỉ thêm CSS .o-ct, JS ô chú thích.
-SHA_THU_LUOT2 = "9b8f269c84af7c01b76ba5d0d2ca464ee50734dba21cba4e3b0d88153da9571e"
-SHA_THU_LUOT3 = "812db1badf82cc8db902757dd00e6c0c65c4ab79f04146e5721a3dcf7669fd7d"
-SHA_CHINH = "f052b950ffabba24f8c9fe82d07a3af8790cc97079fb91e5bda75bf779f562d1"
+SHA_THU_LUOT2 = "ba13546471680d7634fab2b5b45fff750f4bdde555d03f5af24a155ae303845a"
+SHA_THU_LUOT3 = "82757f6e56859999013aab9e55131e8e0ead0ca0dcf92e8cd665db3f7b9fa413"
+SHA_CHINH = "e607b805368126e884869705aa2d191ef030dbea4a06695c5e80d0c29df36932"
 
 
 def du_lieu_nhung(html):
