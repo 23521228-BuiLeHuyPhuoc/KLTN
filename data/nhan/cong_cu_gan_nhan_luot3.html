@@ -142,6 +142,7 @@ details.hd[open] > summary { border-bottom: 1px solid var(--vien); border-radius
 .chu-thich.co-so { border-top: 0; border-left: 3px solid var(--vien); background: var(--nen); padding: 2px 6px; margin-top: 3px; }
 .chu-thich.noi-bat { border-left-color: var(--nhan); background: var(--canh-bao-nen); color: inherit; }
 /* Số chú thích (chữ nhỏ trên đầu dòng và số đầu chú thích) chỉ để đọc: không bôi đen, không vào câu trích. */
+.ghi-chu-ct { font-size: 11px; font-style: italic; color: var(--phu); margin-top: 3px; user-select: none; -webkit-user-select: none; }
 .dau-ct, .so-ct { user-select: none; -webkit-user-select: none; }
 .dau-ct { font-size: 0.7em; line-height: 0; color: var(--nhan); font-weight: 600; cursor: help; }
 .dau-ct.noi-bat { background: var(--canh-bao-nen); }
@@ -559,7 +560,7 @@ function chiaTheoDau(nd, dau) {
 }
 // Chữ của một phần bôi đen (DocumentFragment từ Range.cloneContents) mà không có số chú thích (sup.dau-ct, span.so-ct), mã đoạn,
 // nút và phần tử ẩn. Chỉ dùng nodeType, nodeValue, tagName, className, hidden, childNodes nên chạy được trên DOM giả.
-const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'o-ct', 'ma'];
+const BO_QUA_BOI_DEN = ['dau-ct', 'so-ct', 'o-ct', 'ghi-chu-ct', 'ma'];
 const KHOI_BOI_DEN = ['DIV', 'ARTICLE', 'P', 'LI', 'SECTION', 'BR'];
 function chuBoiDen(nut) {
   if (nut.nodeType === 3) return nut.nodeValue;
@@ -1319,10 +1320,12 @@ function dungDoan() {
       nut.type = 'button'; nut.dataset.id = d.id;
       dau.append(el('span', 'ma', d.id), nut);
       const nd = el('div', 'noi-dung');
-      for (const m of chiaTheoDau(d.noi_dung, d.dau)) {
+      // dau_so (ghép theo thứ tự): dấu * hiện thành *1, *2... theo chú thích được gán.
+      const dauHien = (d.dau || []).map((p, i) => [p[0], d.dau_so ? d.dau_so[i] : p[1]]);
+      for (const m of chiaTheoDau(d.noi_dung, dauHien)) {
         if (m.chu !== undefined) { nd.append(m.chu); continue; }
         const s = el('sup', 'dau-ct', m.dau);
-        if (d.dau_ct && d.dau_ct.includes(m.dau)) s.dataset.so = m.dau;
+        if (d.dau_ct && d.dau_ct.some((c) => c && c.split(',').includes(m.dau))) s.dataset.so = m.dau;
         // Số có chú thích nằm ở đoạn khác của cùng trang: rê chuột hoặc bấm thì hiện ô chú thích (xem hienOCt).
         const ngoai = m.dau.split(',').filter((n) => d.dau_ngoai && d.dau_ngoai[n]);
         if (ngoai.length) { s.classList.add('co-ngoai'); s.dataset.ngoai = ngoai.join(','); s.dataset.doan = d.id; }
@@ -1344,6 +1347,9 @@ function dungDoan() {
         ct.append(c);
         a.append(ct);
       });
+      if (d.ghep === 'thu_tu') {
+        a.append(el('div', 'ghi-chu-ct', 'Dấu * ghép theo từ khóa (suy ra, không phải trang hãng ghi rõ).'));
+      }
       goc.append(a);
       doanEls.push({ el: a, nut: nut, id: d.id, kho: chuanHoa(d.noi_dung + ' ' + (d.chu_thich || []).join(' ')).toLowerCase() });
     }
@@ -1588,7 +1594,7 @@ function noiBatCt(e, bat) {
   const s = e.target.closest && e.target.closest('sup.dau-ct');
   if (!s || !s.dataset.so) return;
   for (const x of s.closest('article').querySelectorAll('[data-so]')) {
-    if (x.dataset.so === s.dataset.so) x.classList.toggle('noi-bat', bat);
+    if (x.dataset.so.split(',').includes(s.dataset.so)) x.classList.toggle('noi-bat', bat);
   }
 }
 $('doan').addEventListener('mouseover', (e) => noiBatCt(e, true));

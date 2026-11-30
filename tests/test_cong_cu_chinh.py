@@ -19,7 +19,7 @@ MA_PHAT_TRIEN = ["dh-apple-watchse3", "dt-xiaomi-15t"]
 # số chú thích của trang hãng (CSS, JS hiện số, hàm lấy phần bôi đen); dữ liệu nhúng thêm dau/dau_ct nên html_theo_ma_cu dùng
 # tc.nap_du_lieu hiện tại, vẫn khớp từng byte. Đo lại lần hai vì thêm ô chú thích của số có chú thích ở đoạn khác (CSS .o-ct,
 # JS ô chú thích, chuBoiDen bỏ lớp o-ct; dữ liệu thêm dau_ngoai).
-SHA_MAU_CU = "fdea6b7b9c64901676a43d9105e3a034d6f0209a055c0abaff65ac49e32fe12b"
+SHA_MAU_CU = "c44c79bcf7978f82a34b4239580c2687cccaa8551c2c951ed1bf335f53f837fa"
 
 
 def du_lieu_nhung(html):
