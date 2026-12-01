@@ -1,7 +1,7 @@
 # KLTN – Khóa luận tốt nghiệp
 
 **Đề tài:** Phương pháp kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo
-(*A method for condition-aware verification of technical specification claims in advertising*)
+(*A method for verifying conditionally constrained technical specification claims in advertising*)
 
 **Sinh viên:** Bùi Lê Huy Phước (23521228, MMTT2023.2) · **CBHD:** ThS Trần Hồng Nghi · **Thời gian:** 15/09/2026 – 31/12/2026
 

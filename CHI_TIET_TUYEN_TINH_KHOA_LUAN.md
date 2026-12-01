@@ -1270,7 +1270,7 @@ Phần này không phải việc cần làm. Các bước ở trên dẫn tới 
 | | |
 |---|---|
 | **Tên đề tài** | Phương pháp kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo |
-| **Tên tiếng Anh** | A method for condition-aware verification of technical specification claims in advertising |
+| **Tên tiếng Anh** | A method for verifying conditionally constrained technical specification claims in advertising |
 | **Sinh viên** | Bùi Lê Huy Phước – 23521228 – MMTT2023.2 |
 | **Cán bộ hướng dẫn (CBHD)** | ThS Trần Hồng Nghi |
 | **Thời gian** | 15/09/2026 – 31/12/2026; bảo vệ theo lịch của Khoa |
