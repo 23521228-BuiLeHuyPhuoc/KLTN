@@ -115,6 +115,12 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 01/12/2026 — Đổi tên tiếng Anh của đề tài theo yêu cầu của Khoa
+
+- Khoa yêu cầu tên đề tài: "Phương pháp kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo" (A method for verifying conditionally constrained technical specification claims in advertising). Tên tiếng Việt trong đề cương đã nộp (bản 11/10/2026) đã đúng; chỉ tên tiếng Anh đổi từ "A method for condition-aware verification of technical specification claims in advertising".
+- Claude so các bản đề cương trong máy, repo và Google Drive: bản PDF đã nộp có cùng nội dung với bản mới nhất trong repo (`de_cuong/..._ban_cuoi.docx`, commit `ce306c2` ngày 11/10), chỉ khác cách xuống dòng; hai bản Google Docs trên Drive sửa lần cuối 02/10, cũ hơn.
+- Sửa tên tiếng Anh trong `de_cuong/23521228_BuiLeHuyPhuoc_DeCuongKLTN_ban_cuoi.docx`, xuất lại `de_cuong/23521228_BuiLeHuyPhuoc_DeCuongKLTN.pdf` bằng Word (bản trước xuất bằng LibreOffice trên máy cloud, máy này không có): vẫn 19 trang, nội dung chỉ khác tên tiếng Anh, vị trí ngắt trang khác ở vài chỗ. Bản sao ra Desktop với hậu tố `_moi`, giữ nguyên bản đã nộp. Sửa tên tiếng Anh ở `README.md`, kế hoạch (mục tên đề tài) và `ra_soat/_brief/00_boi_canh_chung.md`.
+
 ## 27/11/2026 — Bước 25 (viết biến thể, trang gán mù)
 
 - Nguồn: 158 tuyên bố Đúng của tập chính (phát triển 24, kiểm tra 134) sau khi trừ 52 câu gán lại ở Bước 32; không lấy bộ thử. Claude (Opus) đọc lại tài liệu của 10 mẫu và viết 108 biến thể từ 94 gốc, mỗi biến thể khác gốc ở một chỗ: bỏ điều kiện 19, đổi điều kiện 23, đổi bộ phận 9, đổi kiểu giá trị 21, đổi giá trị 36, đổi phiên bản 0. Phát triển 19, kiểm tra 89. Trước khi viết, Claude dò để mọi con số đổi giá trị không trùng số nào của đúng sản phẩm, và xác nhận các hoạt động bị cấm khi dùng làm điều kiện (Watch8 `#598` cấm lặn với bình dưỡng khí; Watch S4 `#005` không dùng khi lặn; Redmi Note 14 Pro+ và Xiaomi 15T khuyên không đi biển, đi bơi hay hồ bơi).

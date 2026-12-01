@@ -4,7 +4,7 @@ Bạn là người phản biện độc lập, khó tính, cho một khóa luậ
 
 ## 1. Khóa luận là gì
 
-- **Đề tài:** Phương pháp kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo (tiếng Anh: A method for condition-aware verification of technical specification claims in advertising).
+- **Đề tài:** Phương pháp kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo (tiếng Anh: A method for verifying conditionally constrained technical specification claims in advertising).
 - **Sinh viên** làm một mình, Khoa Mạng máy tính và Truyền thông. Có một cán bộ hướng dẫn (CBHD). **Hạn nộp 31/12/2026**, sau đó **bảo vệ trước hội đồng** theo lịch của Khoa. **Hôm nay là 18/11/2026.**
 - **Vấn đề cần giải quyết:** LLM viết quảng cáo có thể giữ đúng con số nhưng bỏ hoặc đổi điều kiện đi kèm (ví dụ "sạc 50% trong 20 phút" mà bỏ "với bộ tiếp hợp 40W trở lên"), làm người mua hiểu sai.
 - **Phương pháp P:** tách tuyên bố (LLM) → lọc theo tệp cấu hình → truy hồi BM25 trong tài liệu chính hãng của đúng mẫu sản phẩm → LLM trích bộ thông số 7 trường có neo nguồn (Python kiểm câu gốc và con số) → chuẩn hóa → bộ quyết định quy tắc A–D đối chiếu 6 loại điều kiện → 4 nhãn (Đúng, Sai, Lệch điều kiện, Chưa đủ thông tin) kèm đoạn nguồn và lý do. Tích hợp thành tính năng trong CopyPro (website tạo quảng cáo bằng LLM, đồ án trước của sinh viên).
