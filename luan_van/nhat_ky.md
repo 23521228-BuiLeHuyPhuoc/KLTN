@@ -115,6 +115,13 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 04/12/2026 — Lượt 3 bộ thử (gán lại mù, đo độ nhất quán)
+
+- Người thực hiện tự gán lại mù 30 tuyên bố của bộ thử trên `cong_cu_gan_nhan_luot3.html` (trang sinh lại 29–30/11 có số chú thích, giữ câu và thứ tự): `nguoi_gan: "phuoc"`, tổng 56 phút làm thật (thêm 42 phút đồng hồ đứng), trung vị 89 giây mỗi câu. `kiem_nhan.py --chon --luot 3`: không lỗi. Lưu `data/nhan/thu_luot3.jsonl`.
+- `scripts/do_nhat_quan.py` (so với lượt 2, vốn là Claude gán nháp, người thực hiện duyệt): đồng ý bốn nhãn 15/30 (50%), kappa 0,271; riêng Lệch so với không Lệch 18/30, kappa 0,268; số Lệch lượt 2: 18, lượt 3: 8. Kết quả ở `ket_qua/bo_thu/nhat_quan_luot3.md`.
+- **Tiêu chí 2 của điểm dừng Bước 16 (kappa riêng Lệch ≥ 0,6) không đạt.** Claude xếp 15 câu khác nhãn theo luật quyết định: phần lớn là những câu nhãn phụ thuộc luật cụ thể của hướng dẫn mà lượt 3 không áp: cách hiểu mặc định khi không nêu hoạt động hay bộ phận (pin iPhone "30 giờ"; Buds3 Pro "26 giờ bật ANC" không nêu hộp sạc), từ khẳng định "hơn" (D2), ngoại lệ QĐ13 khi số khớp cả hai giá trị mâu thuẫn, cụm phủ và QĐ11, không trừ số ở mục 6.9. Ít câu là chỗ hướng dẫn mơ hồ thật. Số đo là độ nhất quán của một người với nhãn có AI hỗ trợ, không phải kappa giữa hai người (ghi ở báo cáo).
+- Theo kế hoạch, không đạt thì sửa hướng dẫn rồi gán lại; vẫn không đạt thì xét phương án lùi (ba nhãn cộng cờ điều kiện). Quyết định này chờ người thực hiện và CBHD; Claude đề nghị chưa đổi phương án ngay, mà ôn lại các luật trên trước Bước 32 rồi xét cùng kết quả 52 câu của Bước 32.
+
 ## 04/12/2026 — Bước 25 (nhãn tập cặp tối thiểu)
 
 - Người thực hiện nhờ Gemini (Antigravity) gán nhãn 108 biến thể trên trang `cong_cu_gan_nhan_cap.html`. Gemini đọc `data/cap_toi_thieu.jsonl` (có trường `loai`, tức loại biến đổi) và ghi `data/nhan/cap_toi_thieu_nhan_ai.jsonl`, `data/nhan/ly_giai_cap_toi_thieu_ai.md`. Người thực hiện duyệt, hỏi lại biến thể 26, 59, 70, 86 và cho sửa hai câu thành Đúng (`cap_toi_thieu_sua_bt70.jsonl`, `cap_toi_thieu_sua_bt86.jsonl`). Tệp xuất 16:11 ghi `nguoi_gan: "ai"`, `giay` 1 giây mỗi câu (trang không ghi được lượt duyệt câu nhập sẵn, như Bước 24).
