@@ -46,7 +46,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [x] [Bước 23](#b23) · 11/11 · Tách tuyên bố của tập kiểm tra
 - [x] [Bước 24](#b24) · 12/11 – 13/11 · Gán nhãn tập kiểm tra
 - [ ] [Bước 25](#b25) · 14/11 – 15/11 · Tạo tập cặp tối thiểu *(làm sau phần chọn mẫu của Bước 26)*
-- [ ] [Bước 26](#b26) · 16/11 · Ghi chính thức cách chia tập, gửi việc cho người gán thứ hai
+- [x] [Bước 26](#b26) · 16/11 · Ghi chính thức cách chia tập, gửi việc cho người gán thứ hai
 - [x] [Bước 27](#b27) · 17/11 – 19/11 · Cài bộ quyết định A–D, sinh lý do, kiểm thử
 - [ ] [Bước 28](#b28) · 20/11 · Ghép phương pháp P, đo độ đúng trích xuất
 - [ ] [Bước 29](#b29) · 21/11 · Tách và lọc tuyên bố tự động
@@ -715,10 +715,10 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 **Việc cần làm**
 
 - [x] Ghi `data/chia_tap.json` theo cách chia ở Bước 4; biến thể cặp tối thiểu đi theo tập của tuyên bố gốc. *(08/11: 4 mẫu phát triển, 8 mẫu kiểm tra (đủ ba nhóm, bốn hãng), kèm mã băm `mau_san_pham.csv` và quy tắc; `tests/test_chia_tap.py` kiểm khớp. Danh sách mã tuyên bố theo tập thêm khi tách xong hai tập.)*
-- [ ] Chọn ngẫu nhiên, phân tầng theo nhóm sản phẩm và theo tập: 20% số tuyên bố để tự gán lại ở Bước 32, và khoảng 60 tuyên bố cho người gán thứ hai. Lưu danh sách mã tuyên bố vào `data/nhan/danh_sach_mau.json`, không mở nhãn. *(26/11: phần 20% làm trước Bước 25 bằng `scripts/chon_mau_gan_lai.py`, quần thể là 258 tuyên bố tập chính; bộ thử không chọn vì đã có lượt 3. Phần 60 tuyên bố cho người thứ hai chờ CBHD.)*
-- [ ] Gửi người gán thứ hai: hướng dẫn bản 2; 10 ví dụ của tập phát triển để gán thử có phản hồi; bảng khoảng 60 tuyên bố (không trùng 10 ví dụ gán thử) kèm đoạn nguồn nhưng **không kèm nhãn**. Hẹn trả kết quả trước 23/11.
-- [ ] Nếu không tìm được người gán thứ hai thì ghi vào nhật ký và theo phương án ở [T9.1](#t9-1).
-- [ ] Commit và đẩy lên GitHub.
+- [ ] Chọn ngẫu nhiên, phân tầng theo nhóm sản phẩm và theo tập: 20% số tuyên bố để tự gán lại ở Bước 32, và khoảng 60 tuyên bố cho người gán thứ hai. Lưu danh sách mã tuyên bố vào `data/nhan/danh_sach_mau.json`, không mở nhãn. *(26/11: phần 20% làm trước Bước 25 bằng `scripts/chon_mau_gan_lai.py`, quần thể là 258 tuyên bố tập chính; bộ thử không chọn vì đã có lượt 3. 04/12: CBHD đồng ý không cần người gán thứ hai, nên không chọn 60 tuyên bố.)*
+- [x] ~~Gửi người gán thứ hai: hướng dẫn bản 2; 10 ví dụ của tập phát triển để gán thử có phản hồi; bảng khoảng 60 tuyên bố (không trùng 10 ví dụ gán thử) kèm đoạn nguồn nhưng **không kèm nhãn**. Hẹn trả kết quả trước 23/11.~~ *(Bỏ: không có người thứ hai, CBHD đồng ý ngày 04/12.)*
+- [x] Nếu không tìm được người gán thứ hai thì ghi vào nhật ký và theo phương án ở [T9.1](#t9-1). *(04/12: theo T9.1, chỉ báo độ nhất quán khi người thực hiện tự gán lại (lượt 3 bộ thử và Bước 32), ghi rõ giới hạn; nhật ký 04/12.)*
+- [x] Commit và đẩy lên GitHub. *(PR #39, PR #47.)*
 
 **Làm ra:** `data/chia_tap.json`, `data/nhan/danh_sach_mau.json`.
 
@@ -848,8 +848,8 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 **Việc cần làm**
 
 - [ ] **Gán lại mù** 20% số tuyên bố đã chọn ở Bước 26, ẩn nhãn cũ. Lần gán đầu xong muộn nhất ngày 13/11 (tập kiểm tra), nên từ 24/11 mọi tuyên bố đã cách lần gán đầu ít nhất 10 ngày. *(26/11: nhãn tập kiểm tra chốt ngày 26/11, nên phần tập kiểm tra chỉ gán lại từ 06/12. Nhãn này đi từ bản nháp Gemini do người thực hiện duyệt, nên kappa trong một người ở phần tập kiểm tra đo mức người thực hiện, khi gán mù, đồng ý với bộ nhãn có AI hỗ trợ; báo riêng với phần tập phát triển.)*
-- [ ] Nhận kết quả của người gán thứ hai.
-- [ ] Tính kappa của Cohen (mức đồng thuận giữa hai lần gán, đã trừ phần trùng do ngẫu nhiên) trong một người và giữa hai người, **trước** khi thảo luận thống nhất.
+- [x] ~~Nhận kết quả của người gán thứ hai.~~ *(Bỏ: CBHD đồng ý không cần người thứ hai, 04/12.)*
+- [ ] Tính kappa của Cohen (mức đồng thuận giữa hai lần gán, đã trừ phần trùng do ngẫu nhiên) trong một người, **trước** khi thảo luận thống nhất. *(04/12: chỉ còn kappa trong một người, gộp lượt 3 bộ thử (đã có: kappa riêng Lệch 0,268, `ket_qua/bo_thu/nhat_quan_luot3.md`) với 52 câu của Bước 32; báo riêng phần có nhãn AI hỗ trợ.)*
 - [ ] Nhãn chuẩn sai rõ ràng thì sửa và ghi vào `ket_qua/sua_nhan.md`. Mọi lần sửa phải xong ở bước này, trước khi niêm phong, và không dựa trên đầu ra của bất kỳ hệ thống nào. *(04/12: xem lại `tb-00304` (Lệch D4 `doi_bo_phan`, "hộp sạc … cho 24 giờ năng lượng") cho thống nhất với hai biến thể ct-00271, ct-00299 mà người thực hiện chốt Đúng; xem `data/nhan/cau_hoi_nhan_cap.md`.)*
 
 **Làm ra:** `ket_qua/do_tin_cay_nhan.md`, `data/nhan/gan_lai.jsonl`, `data/nhan/nguoi_2.jsonl`.
