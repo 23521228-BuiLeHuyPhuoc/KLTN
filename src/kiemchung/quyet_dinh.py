@@ -213,6 +213,11 @@ def cung_thuoc_tinh(ban_ghi, bc):
           and (isinstance(u["gia_tri"], (str, dict, bool)) or don_vi_tuong_thich(u.get("don_vi"), bc.tt["don_vi"]))]
     if bc.dang is not None:
         ds = [u for u in ds if dang_sac_nhanh(u) == bc.dang]
+    if bc.ten_tt == "thoi_luong_pin" and "sac_nhanh" in bc.cau_hinh["thuoc_tinh"]:
+        # Bước 28 (HD mục 5): "sạc 15 phút cho dùng đến 8 giờ" (sạc nhanh dạng 2) là giá trị của sac_nhanh dù LLM ghi thuoc_tinh là thời
+        # lượng pin; điều kiện số phút sạc nằm ở dieu_kien hoặc ở dieu_kien_phu (thời lượng pin không có điều kiện này). Bỏ khỏi thời lượng pin.
+        ds = [u for u in ds if "so_phut_sac" not in (u.get("dieu_kien") or {}) and "so_phut_sac" not in (u.get("dieu_kien_phu") or {})
+              and "so_phut_sac" not in (u.get("xung_dot") or {})]
     return ds
 
 
@@ -507,6 +512,26 @@ def _dieu_kien_duoc_phu(mau, chu_khop, bc):
     return None, None, None
 
 
+def cum_phu_tu_xung_dot(c, gia_tri, cung_tt, dk, bc):
+    """Bước 28: điều kiện c của tuyên bố có nhiều giá trị (xung_dot) vì cụm phủ "cho cả A và B" / "dù A hay B" giải được thành hai
+    hoạt động (HD 6.8: "cho cả nhạc và cuộc gọi"). Cụm phủ phải nằm trong chữ tuyên bố và các giá trị của xung_dot nằm trong tập được phủ.
+    Trả None nếu không phải cụm phủ; ngược lại {"mau", "dieu_kien", "gia_tri", "bo_qua"} như cum_phu (bo_qua: c đã nêu rõ, thắng)."""
+    chu = chuan_hoa_chu(bc.chu)
+    for mau in ("dù A hay B", "cho cả A và B"):
+        m = re.search(r"(?<!\w)" + CUM_PHU[mau], chu, re.IGNORECASE)
+        if not m:
+            continue
+        c2, phu, _ = _dieu_kien_duoc_phu(mau, m.group(0), bc)
+        if c2 != c or not phu or not {str(v) for v in gia_tri} <= phu:
+            continue
+        if c in dk:
+            return {"mau": mau, "dieu_kien": c, "gia_tri": None, "bo_qua": True}
+        v = kem_thuan_loi_nhat(c, cung_tt, dk, bc, phu)
+        if v is not None:
+            return {"mau": mau, "dieu_kien": c, "gia_tri": v, "bo_qua": False}
+    return None
+
+
 def cum_phu(muc_khac, cung_tt, dk, bc):
     """Đặc tả mục 3 B4, HD 6.8 "Cụm phủ nhiều giá trị". Trả None nếu không phải cụm phủ hoặc không xác định được điều kiện
     được phủ (khi đó vẫn là điều kiện lạ); ngược lại {"mau", "dieu_kien", "gia_tri", "bo_qua"}. Điều kiện trực tiếp cùng loại đã có
@@ -571,13 +596,25 @@ def dieu_kien_tuyen_bo(cung_tt, bc):
         elif not p["bo_qua"]:
             dk.dat(p["dieu_kien"], p["gia_tri"], "cum_phu")
             phu_ghi.append(p)
-    xd = [f"{c}={'/'.join(map(str, vs))}" for c, vs in (tb.get("xung_dot") or {}).items()]
+    xung_dot = dict(tb.get("xung_dot") or {})
+    for c, vs in list(xung_dot.items()):   # B4: cụm phủ đã bị đọc thành nhiều giá trị của cùng một điều kiện
+        p = cum_phu_tu_xung_dot(c, vs, cung_tt, dk, bc)
+        if p is not None:
+            del xung_dot[c]
+            if not p["bo_qua"]:
+                dk.dat(p["dieu_kien"], p["gia_tri"], "cum_phu")
+                phu_ghi.append(p)
     cn = chep_nhan(cung_tt, dk, bc)   # B2
     chep = None
     if cn and cn["dk"]:
         for c, v in cn["dk"].items():
             dk.dat(c, v, "chep_nhan")
+            # Bước 28: chữ chung ("xem video") và chữ thừa ("liên tục") mà cấu hình đọc thành các giá trị chua_ro_* của cùng điều kiện
+            # không phải điều kiện nêu rõ (HD 6.8 QĐ15); nhãn trùng của tài liệu quyết định. Có giá trị nêu rõ trong xung_dot thì giữ.
+            if c in xung_dot and all(str(x).startswith("chua_ro") for x in xung_dot[c]):
+                del xung_dot[c]
         chep = cn["nhan"]
+    xd = [f"{c}={'/'.join(map(str, vs))}" for c, vs in xung_dot.items()]
     nhieu_che_do, da_xet = None, set()
     gm = goi_muc_cao(cung_tt, dk, bc)   # B5
     if gm:
