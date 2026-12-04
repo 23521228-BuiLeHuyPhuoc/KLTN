@@ -163,7 +163,7 @@ def test_cum_phu_theo_kieu():
     assert kq["cụm phủ"] == ["dù nghe nhạc hay gọi điện", "bất kể thời gian"]
     assert kq["hoat_dong=nghe_nhac"] == ["nghe nhạc"] and kq["hoat_dong=dam_thoai"] == ["gọi điện"]  # cụm điều kiện bên trong cụm phủ
     assert tach("tn-samsung-buds3pro", "thoi_luong_pin", "26 giờ cho cả nhạc và cuộc gọi", "26 giờ") == \
-        {"cụm phủ": ["cho cả nhạc và cuộc gọi"]}
+        {"cụm phủ": ["cho cả nhạc và cuộc gọi"], "hoat_dong=nghe_nhac": ["nhạc"], "hoat_dong=dam_thoai": ["cuộc gọi"]}   # Bước 28: cấu hình có "nhạc", "cuộc gọi"
     assert tach("dh-apple-watchse3", "thoi_luong_pin", "32 giờ ở mọi chế độ", "32 giờ") == {"cụm phủ": ["mọi chế độ"]}
     assert tach("dh-apple-watchse3", "khang_nuoc", "50 m cho mọi hoạt động dưới nước", "50 m") == \
         {"cụm phủ": ["mọi hoạt động dưới nước"]}

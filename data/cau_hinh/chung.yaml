@@ -176,4 +176,7 @@ ngu_canh_khong_quyet_dinh:
 # chỉ chứa mục này, như "chỉ dùng mạng di động"). Cách nói thường gặp, chép từ hướng dẫn.
 cum_khong_phai_dieu_kien: ["cả ngày", "suốt ngày dài", "suốt cả ngày", "suốt cả ngày dài", "không lo hết pin", "không lo ngắt quãng",
                            "siêu bền", "bền bỉ", "vượt trội", "tuyệt đối", "trọn vẹn", "không giới hạn", "chỉ", "chỉ cần", "chỉ trong",
-                           "ngay cả"]
+                           "ngay cả",
+                           # Bước 28: tiêu đề mục trên trang Xiaomi 15T (#004) LLM ghi làm điều kiện; có con số kích thước nên không qua
+                           # dieu_kien_la.tieu_de, và chỉ khớp đúng cụm này (không phải cụm điều kiện thật).
+                           "Màn hình 6.83\" bảo vệ mắt"]

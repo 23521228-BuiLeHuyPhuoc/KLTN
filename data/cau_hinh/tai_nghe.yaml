@@ -106,10 +106,10 @@ cach_dien_dat:
   hoat_dong:
     nghe_nhac:
       tu_tai_lieu: ["phát nhạc", "Thời gian phát"]
-      hieu_biet_chung: ["nghe nhạc"]
+      hieu_biet_chung: ["nghe nhạc", "âm nhạc", "nhạc"]   # Bước 28: "kết nối âm nhạc" (tb-00041), "cho cả nhạc và cuộc gọi" (tb-00058, 59)
     dam_thoai:
       tu_tai_lieu: ["đàm thoại"]
-      hieu_biet_chung: ["gọi điện", "nghe gọi", "thời gian thoại"]
+      hieu_biet_chung: ["gọi điện", "nghe gọi", "thời gian thoại", "cuộc gọi"]
     # Hướng dẫn mục 6.8 ý 3 và QĐ12 (Bước 16, 02/11): phía tuyên bố, cụm chỉ sự liên tục hay mức dùng chung không nêu hoạt động cụ
     # thể; coi như chưa nêu, áp hieu_thong_thuong (nghe_nhac). Như dien_thoai.yaml.
     chua_ro_hoat_dong:

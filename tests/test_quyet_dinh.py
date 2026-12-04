@@ -747,3 +747,87 @@ def test_lan_dieu_kien_khac():
 def test_p_tru_dk_khong_lan():
     r = next(v for v in VI_DU if v["id"] == "V27")
     assert "lan" not in chay_vi_du(r, doi_chieu=False)["vet"]
+
+
+# --- Sửa P Bước 28 (đợt 2): QĐ15 trước chua_ro_*, cụm phủ "cho cả A và B" bị đọc thành hai giá trị, sạc nhanh dạng 2, tiêu đề mục ---
+
+def dt_pin(gt, dk=None, **kw):
+    return muc("thoi_luong_pin", gt, "gio", dk, mau="dt-b", **kw)
+
+
+def test_chep_nhan_thang_cac_gia_tri_chua_ro_cua_xung_dot():
+    """"xem video" (chua_ro_loai_video) và "liên tục" (chua_ro_hoat_dong) cùng đọc ra hai giá trị chua_ro_* của hoat_dong; nhãn
+    "Thời gian xem video" của tài liệu trùng chữ tuyên bố nên QĐ15 quyết định: Đúng, không D1a. HD 6.8: "liên tục" không phải điều kiện."""
+    tb = dt_pin(30.0, ma=None, ck="lên đến", kieu="toi_da", xd={"hoat_dong": ["chua_ro_loai_video", "chua_ro_hoat_dong"]})
+    tl = [dt_pin(30.0, {"hoat_dong": "xem_video"}, ma="dt-b#016", ck="Lên đến", kieu="toi_da", trich="Thời gian xem video: lên đến 30 giờ")]
+    k = chay("dien_thoai", "Điện thoại có thời gian xem video liên tục lên đến 30 giờ", tb, tl, mau="dt-b")
+    assert ket(k) == ("DUNG", "D3", None)
+    # Không có nhãn trùng thì "xem video liên tục" vẫn là điều kiện chưa xác định
+    k = chay("dien_thoai", "Điện thoại có thời gian xem video liên tục lên đến 30 giờ", tb,
+             [dt_pin(30.0, {"hoat_dong": "xem_video"}, ma="dt-b#016", ck="Lên đến", kieu="toi_da", trich="Lên đến 30 giờ")], mau="dt-b")
+    assert ket(k) == ("CHUA_DU", "D1a", None)
+    # Giá trị nêu rõ trong xung_dot thì nhãn trùng không xóa xung đột
+    tb2 = dt_pin(30.0, ma=None, ck="lên đến", kieu="toi_da", xd={"hoat_dong": ["xem_video", "chua_ro_hoat_dong"]})
+    k = chay("dien_thoai", "Điện thoại có thời gian xem video liên tục lên đến 30 giờ", tb2, tl, mau="dt-b")
+    assert ket(k) == ("CHUA_DU", "D1a", None)
+
+
+def test_cum_phu_cho_ca_hai_hoat_dong_dung_gia_tri_kem_nhat():
+    """"cho cả nhạc và cuộc gọi" thành hoat_dong=nghe_nhac/dam_thoai (xung_dot): đọc là cụm phủ, điều kiện là hoạt động kém thuận lợi
+    nhất (đàm thoại). Tuyên bố đúng ở đàm thoại thì Đúng; số ở nghe nhạc mà đàm thoại kém hơn là Lệch doi_dieu_kien."""
+    tl = [pin(30.0, tn_dk("bat", "tai_nghe", "nghe_nhac"), ma="tn-b#001", ck="lên đến", kieu="toi_da"),
+          pin(6.0, tn_dk("bat", "tai_nghe", "dam_thoai"), ma="tn-b#002", ck="lên đến", kieu="toi_da")]
+    for gt, mong in ((6.0, ("DUNG", "D3", None)), (30.0, ("LECH", "D4", "doi_dieu_kien"))):
+        tb = pin_tb(gt, {"che_do_chong_on": "bat"}, ck="lên đến", kieu="toi_da", xd={"hoat_dong": ["nghe_nhac", "dam_thoai"]})
+        k = chay("tai_nghe", f"Tai nghe có thời lượng pin lên đến {gt:g} giờ (bật ANC) cho cả nhạc và cuộc gọi", tb, tl)
+        assert ket(k) == mong
+    # Không có cụm phủ trong chữ tuyên bố thì hai giá trị vẫn là xung đột
+    tb = pin_tb(6.0, {"che_do_chong_on": "bat"}, ck="lên đến", kieu="toi_da", xd={"hoat_dong": ["nghe_nhac", "dam_thoai"]})
+    assert ket(chay("tai_nghe", "Tai nghe có thời lượng pin lên đến 6 giờ (bật ANC) khi nghe nhạc và gọi", tb, tl)) == ("CHUA_DU", "D1a", None)
+
+
+def test_cau_hinh_tai_nghe_nhac_va_cuoc_goi():
+    from kiemchung import trich_xuat as tx
+    cf = CF["tai_nghe"]
+
+    def hieu(cum):
+        return tx.hieu_dieu_kien([{"i": 0, "loai": "che_do_hoat_dong", "cum": cum, "trich": cum}], "thoi_luong_pin", "tuyen_bo", cf)
+
+    assert hieu("kết nối âm nhạc")["dieu_kien"] == {"hoat_dong": "nghe_nhac"}
+    assert hieu("âm nhạc")["dieu_kien"] == {"hoat_dong": "nghe_nhac"} and hieu("phát nhạc")["dieu_kien"] == {"hoat_dong": "nghe_nhac"}
+    assert hieu("cuộc gọi")["dieu_kien"] == {"hoat_dong": "dam_thoai"}
+    ra = hieu("nhạc và cuộc gọi")   # hai giá trị của một điều kiện; quyet_dinh đọc là cụm phủ khi chữ tuyên bố có "cho cả A và B"
+    assert ra["xung_dot"] == {"hoat_dong": ["nghe_nhac", "dam_thoai"]} and not ra["dieu_kien_khac"]
+    assert "hoat_dong" not in hieu("nhạcxyz")["dieu_kien"]   # ranh giới chữ: "nhạc" không bắt trong từ dài hơn
+
+
+def test_so_phut_sac_la_sac_nhanh_khong_phai_thoi_luong_pin():
+    """HD mục 5: mục có điều kiện số phút sạc (dieu_kien hoặc dieu_kien_phu) không là giá trị thời lượng pin của đồng hồ."""
+    nho = {"chu_tuyen_bo": "Đồng hồ có thời lượng pin lên tới 18 giờ", "ma_mau": "dh-b", "loi": None}
+
+    def dh(gt, ma, dk=None, phu=None):
+        m = muc("thoi_luong_pin", gt, "gio", dk, ma=ma, ck="lên đến", kieu="toi_da", mau="dh-b")
+        m["dieu_kien_phu"] = phu or {}
+        return m
+
+    tb = dh(18.0, None)
+    ban_ghi = {**nho, "tuyen_bo": tb}
+    for kieu_ghi in ({"phu": {"so_phut_sac": "gia_tri_so"}}, {"dk": {"so_phut_sac": {"so": 15.0, "don_vi": "phut"}}}):
+        ban_ghi["bang_chung"] = [dh(18.0, "dh-b#008"), dh(8.0, "dh-b#009", **kieu_ghi)]
+        k = qd.quyet_dinh(copy.deepcopy(ban_ghi), CF["dong_ho"])
+        assert ket(k) == ("DUNG", "D3", None), kieu_ghi
+    ban_ghi["bang_chung"] = [dh(18.0, "dh-b#008"), dh(8.0, "dh-b#009")]   # không có điều kiện số phút sạc: vẫn hai giá trị khác nhau
+    assert qd.quyet_dinh(copy.deepcopy(ban_ghi), CF["dong_ho"])["dong_d"] == "D1b"
+
+
+def test_tieu_de_muc_man_hinh_khong_phai_dieu_kien_la():
+    from kiemchung import trich_xuat as tx
+    cf = CF["dien_thoai"]
+
+    def hieu(cum):
+        return tx.hieu_dieu_kien([{"i": 0, "loai": "che_do_hoat_dong", "cum": cum, "trich": f"{cum} cùng tần số quét 120Hz"}], "tan_so_quet",
+                                 "tuyen_bo", cf)
+
+    ra = hieu('Màn hình 6.83" bảo vệ mắt')
+    assert ra["dieu_kien_khac"] == [] and ra["bo_qua"] == ['Màn hình 6.83" bảo vệ mắt']
+    assert hieu('Màn hình 6.83" chế độ chơi game')["dieu_kien_khac"]   # cụm điều kiện thật vẫn là điều kiện lạ

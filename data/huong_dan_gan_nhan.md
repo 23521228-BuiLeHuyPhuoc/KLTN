@@ -912,8 +912,8 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 | `bo_phan` | `tai_nghe` | "tai nghe" | "riêng tai nghe", "mỗi lần sạc" |
 |  | `hop_sac` | "hộp sạc" | "case" |
 |  | `kem_hop_sac` (chỉ `thoi_luong_pin`) | "Tổng thời gian", "tai nghe và hộp tai nghe" | "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc" |
-| `hoat_dong` | `nghe_nhac` | "phát nhạc", "Thời gian phát" | "nghe nhạc" |
-|  | `dam_thoai` | "đàm thoại" | "gọi điện", "nghe gọi", "thời gian thoại" |
+| `hoat_dong` | `nghe_nhac` | "phát nhạc", "Thời gian phát" | "nghe nhạc", "âm nhạc", "nhạc" |
+|  | `dam_thoai` | "đàm thoại" | "gọi điện", "nghe gọi", "thời gian thoại", "cuộc gọi" |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
 | `so_phut_sac` | `gia_tri_so` | – | "sạc nhanh", "phút sạc" |
 | `do_sau` | `gia_tri_so` | "1 mét" | "ngâm", "dưới nước" |
