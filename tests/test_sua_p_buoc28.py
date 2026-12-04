@@ -445,9 +445,53 @@ def test_cum_llm_rut_gon_khop_cum_cau_hinh_trong_cau_trich():
     ("chế độ chơi game", "chế độ chơi game", False), ("khi bơi", "chống nước khi bơi", False), ("Chơi Game", "Thời gian phát khi Chơi Game", False),
     ("Màn hình 6.83\" bảo vệ mắt", "Màn hình 6.83\" bảo vệ mắt", False),   # có con số
     ("Bộ sạc không bao gồm trong hộp", "Bộ sạc không bao gồm trong hộp.", False),
+    # Bước 28: chữ khen (cum_khong_phai_dieu_kien) và động từ chung (tu_chung) là từ phủ yếu, không mở ngoại lệ tên riêng
+    ("Pin dùng cả ngày", "Pin dùng cả ngày, lên đến 18 giờ", True), ("Màn hình hỗ trợ tần số quét", "Màn hình hỗ trợ tần số quét tối đa 120Hz", True),
+    ("dùng ANC", "dùng ANC", False), ("sử dụng GPS", "sử dụng GPS", False), ("chỉ GPS", "chỉ GPS", False),
+    ("khi sử dụng bình thường", "khi sử dụng bình thường", False), ("chỉ dùng mạng di động", "chỉ dùng mạng di động", False),
 ])
 def test_tieu_de_khong_la_dieu_kien_la(cum, trich, la_tieu_de):
     assert tx._la_tieu_de(cum, trich, CF["dien_thoai"]["chung"]) is la_tieu_de
+
+
+def test_cum_rut_gon_mo_dau_bang_gioi_tu_khop_cum_cau_hinh_trong_cau_trich():
+    # Bước 28: "khi lặn" (LLM tách từ câu trích "khi lặn với bình dưỡng khí") nằm trọn trong cụm cấu hình sau khi bỏ chữ dẫn "khi"
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "bình dưỡng khí", "khi lặn với bình dưỡng khí"), dk("hoat_dong", "khi lặn", "khi lặn với bình dưỡng khí")],
+                          "khang_nuoc", "tuyen_bo", CF["dong_ho"])
+    assert r["dieu_kien"] == {"hoat_dong_cho_phep": "bi_cam"} and r["dieu_kien_khac"] == []
+    # chỉ chữ dẫn thì không có phần còn lại; phần còn lại không nằm trong cụm cấu hình thì vẫn là cụm lạ
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "khi", "khi lặn với bình dưỡng khí"), dk("hoat_dong", "khi chơi", "khi lặn với bình dưỡng khí")],
+                          "khang_nuoc", "tuyen_bo", CF["dong_ho"])
+    assert r["dieu_kien"] == {} and len(r["dieu_kien_khac"]) == 2
+
+
+def _bo_sung_chu_thich(thuoc_tinh, nhom, dong, doan_van, phia="tai_lieu", co_doan=True):
+    muc = {"dieu_kien": {}, "xung_dot": {}, "nguon_dieu_kien": {}}
+    bo_sung, mo_ho = [], []
+    vung = tx._Vung(dong, 0, len(dong))
+    tx._bo_sung_dieu_kien(muc, vung, phia, 0, CF[nhom], thuoc_tinh, bo_sung, mo_ho, None, doan_van if co_doan else None)
+    return muc, bo_sung, mo_ho
+
+
+def test_bo_sung_dieu_kien_do_khong_phai_so_do_chu_thich_cua_doan():
+    # Bước 28: loai_nuoc ghi ở chú thích của đoạn (IP68 của Xiaomi 15T) áp cho dòng IP68; điều kiện loại dieu_kien_do không phải dạng số
+    dong = "Chống nước và bụi IP68"
+    doan_van = dong + "\n* Ngâm trong nước ngọt tĩnh lặng ở độ sâu 3 mét; tối đa 30 phút"
+    muc, bo_sung, mo_ho = _bo_sung_chu_thich("khang_nuoc", "dien_thoai", dong, doan_van)
+    assert muc["dieu_kien"]["loai_nuoc"] == "nuoc_ngot" and muc["nguon_dieu_kien"]["loai_nuoc"] == "bo_sung" and mo_ho == []
+    assert [b["dieu_kien"] for b in bo_sung] == ["loai_nuoc"]
+    # chỉ phía tài liệu, và chỉ khi có văn bản đoạn
+    assert _bo_sung_chu_thich("khang_nuoc", "dien_thoai", dong, doan_van, phia="tuyen_bo")[0]["dieu_kien"] == {}
+    assert _bo_sung_chu_thich("khang_nuoc", "dien_thoai", dong, doan_van, co_doan=False)[0]["dieu_kien"] == {}
+    # hai giá trị khác nhau trong đoạn: không điền, ghi bo_sung_mo_ho
+    muc, bo_sung, mo_ho = _bo_sung_chu_thich("khang_nuoc", "dien_thoai", dong, doan_van + "; nước biển")
+    assert "loai_nuoc" not in muc["dieu_kien"] and [m["dieu_kien"] for m in mo_ho] == ["loai_nuoc"]
+    # hoạt động cho phép/bị cấm không phải một điều kiện thử: không dò ở văn bản đoạn
+    muc, _, mo_ho = _bo_sung_chu_thich("khang_nuoc", "dong_ho", "Chống nước 50m", "Chống nước 50m\n* không dùng khi lặn với bình dưỡng khí")
+    assert "hoat_dong_cho_phep" not in muc["dieu_kien"] and mo_ho == []
+    # chỉ kháng nước (HD 6.6): dai_luong của zoom là đại lượng của từng dòng, không lấy từ dòng khác trong đoạn
+    muc, _, mo_ho = _bo_sung_chu_thich("zoom", "dien_thoai", "Zoom quang học 5x", "Zoom quang học 5x\nphạm vi thu phóng 0.6x-100x")
+    assert "dai_luong" not in muc["dieu_kien"] and mo_ho == []
 
 
 def test_tieu_de_vao_bo_qua_khong_vao_dieu_kien_khac():

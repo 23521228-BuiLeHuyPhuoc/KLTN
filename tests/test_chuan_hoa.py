@@ -487,6 +487,25 @@ def test_tu_khang_dinh_khong_gan_voi_con_so(kieu, cau):
     assert kieu(cau, -1)[1].kieu == "khong_neu"
 
 
+def test_tu_khang_dinh_qua_con_so_dieu_kien_chi_o_chu_tuyen_bo(chung):
+    # Bước 28: HD mục 2, con số khác trong chữ tuyên bố là con số điều kiện nên không cắt gắn kết; chữ tài liệu (mặc định) giữ nguyên
+    def kieu(cau, don_vi, bat):
+        g = next(g for g in h.tim_gia_tri(cau, chung) if g.chu.endswith(don_vi))
+        return h.tim_kieu_gia_tri(cau, g, chung, cho_so_dieu_kien=bat)
+    cau = "Xiaomi 15T luôn sạc đầy 100% pin chỉ trong 50 phút (với sạc nhanh HyperCharge 67W)"
+    k = kieu(cau, "phút", True)
+    assert (k.kieu, k.cum) == ("khang_dinh", "luôn")
+    assert kieu(cau, "phút", False).kieu == "khong_neu"
+    # dấu phẩy ngắt gắn kết; số thập phân "4,5" không phải dấu ngắt
+    assert kieu("Xiaomi 15T luôn kết nối, sạc 50 phút", "phút", True).kieu == "khong_neu"
+    assert kieu("Xiaomi 15T luôn dùng 4,5 triệu điểm, sạc 50 phút", "phút", True).kieu == "khong_neu"
+    assert kieu("Xiaomi 15T luôn dùng 4,5 GB, sạc 50 phút", "phút", True).kieu == "khong_neu"
+    assert kieu("Xiaomi 15T luôn sạc 4,5 lần, mất 50 phút", "phút", True).kieu == "khong_neu"
+    assert kieu("Xiaomi 15T luôn sạc 4,5% pin trong 50 phút", "phút", True).kieu == "khang_dinh"
+    # tên tính năng chứa từ khẳng định vẫn bị bỏ
+    assert kieu("Màn hình Luôn Bật hỗ trợ 100 mức sáng và tần số quét 120Hz", "Hz", True).kieu == "khong_neu"
+
+
 def test_tu_khang_dinh_dung_sau_con_so_khong_tinh(kieu):
     # qc-dt-xiaomi-15t-gptoss-social-ten-1: "luôn luôn" đứng sau 15 phút
     cau = that("xiaomi_luon_sau")

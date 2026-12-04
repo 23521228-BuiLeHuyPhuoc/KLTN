@@ -54,6 +54,10 @@ dieu_kien_la:
                    "dung lượng pin", "độ sáng", "hiển thị", "nguồn điện", "công nghệ", "tính năng", "camera", "zoom",
                    "hàng đầu", "nâng tầm", "khả năng"]
     tu_noi: ["và", "với", "&", "của", "cho"]
+    # Bước 28 (HD 6.8 ý 3: "sử dụng", "dùng" đứng riêng là mức dùng chung, coi như chưa nêu; "hỗ trợ" là động từ chung đứng trước tên thuộc
+    # tính). Cùng các mục của cum_khong_phai_dieu_kien, đây là từ "phủ yếu" của _la_tieu_de: giúp cụm "Pin dùng cả ngày", "Màn hình hỗ
+    # trợ tần số quét" thành tiêu đề, nhưng không mở ngoại lệ tên riêng ("dùng ANC", "sử dụng GPS" vẫn là điều kiện).
+    tu_chung: ["dùng", "sử dụng", "hỗ trợ"]
 
 # Điều kiện dạng số (thêm 27/10): điều kiện là một con số kèm quan hệ, không so được bằng chữ.
 # Mỗi điều kiện dạng số khai báo ở thuộc tính (dieu_kien_so: {don_vi, thoa_khi}); cach_dien_dat của nó có khóa gia_tri_so.
