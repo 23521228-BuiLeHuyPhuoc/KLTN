@@ -294,20 +294,27 @@ def _khoang_bo_qua(c, chung):
             for m in re.finditer(_mau_cum(chuan_hoa_chu(cum)), c)]
 
 
-def _khang_dinh(c, dau, cuoi, chung):
+def _khang_dinh(c, dau, cuoi, chung, cho_so_dieu_kien=False):
     """Cụm khẳng định gắn với con số ở [dau, cuoi), hoặc None.
     Quy ước: nhóm chắc chắn (tu_khang_dinh.tu) chỉ cần đứng trước số, cho phép tối đa SO_TOI_DA_TU_GIUA từ
     chỉ gồm chữ giữa từ và số ("luôn đạt 120Hz"); giữa chúng không được có chữ số hay dấu câu nên con số khác
     cắt đứt sự gắn kết. Nhóm mức sàn đứng liền số (khoảng trắng hoặc ':'): "hơn 16 giờ" ở trước,
     "18 giờ trở lên" ở sau. Cụm nằm trong bo_qua_khi_co ("không đảm bảo") hay trong tên tính năng ten_tinh_nang ("Màn hình Luôn Bật") bị bỏ qua. Lưu ý: "40W trở lên" của
-    bộ tiếp hợp cũng ra khang_dinh ở đây; bộ quyết định chỉ hỏi con số của giá trị, không hỏi con số điều kiện."""
+    bộ tiếp hợp cũng ra khang_dinh ở đây; bộ quyết định chỉ hỏi con số của giá trị, không hỏi con số điều kiện.
+
+    cho_so_dieu_kien=True (Bước 28, chỉ cho chữ tuyên bố): từ giữa từ khẳng định nhóm chắc chắn và con số được phép là token có chữ số ("100%",
+    "67W", "4,5"). Căn cứ HD mục 2: tuyên bố là câu đơn có đúng một thuộc tính và một giá trị, nên con số khác trong chữ tuyên bố là con số
+    điều kiện, không phải giá trị cạnh tranh; HD 6.2: từ khẳng định gắn với con số khi bổ nghĩa cho con số hoặc cho động từ có con số
+    ("luôn sạc đầy 100% pin chỉ trong 50 phút"). Vẫn tối đa SO_TOI_DA_TU_GIUA token, vẫn không có dấu câu ngắt giữa chúng (dấu chấm, phẩy
+    giữa hai chữ số của một số thì không tính), vẫn giữ TU_NOI_MENH_DE, bo_qua_khi_co và ten_tinh_nang. Mặc định False cho chữ tài liệu."""
     truoc, sau = c[:dau], c[cuoi:]
     bo_qua = _khoang_bo_qua(c, chung)
 
     def hop_le(dau_cum, cuoi_cum):
         return not any(a <= dau_cum and cuoi_cum <= b for a, b in bo_qua)
 
-    tu_gia = rf"(?:\s+[^\W\d_]+){{0,{SO_TOI_DA_TU_GIUA}}}"
+    token = r"(?:[^\W\d_]+|\d+(?:[.,]\d+)*[^\W\d_]*%?)" if cho_so_dieu_kien else r"[^\W\d_]+"
+    tu_gia = rf"(?:\s+{token}){{0,{SO_TOI_DA_TU_GIUA}}}"
     for cum in chung["tu_khang_dinh"].get("tu") or []:
         cum = chuan_hoa_chu(cum)
         m = re.search(_mau_cum(cum) + tu_gia + r"[\s:]*\Z", truoc)
@@ -325,7 +332,7 @@ def _khang_dinh(c, dau, cuoi, chung):
     return None
 
 
-def tim_kieu_gia_tri(cau, gia_tri, chung, cum_them=None):
+def tim_kieu_gia_tri(cau, gia_tri, chung, cum_them=None, cho_so_dieu_kien=False):
     """Kiểu giá trị của một giá trị trong câu theo T5.4: khang_dinh, toi_da, dien_hinh, dinh_muc, thich_ung
     hoặc khong_neu. Chỉ xét cụm đứng liền con số của chính giá trị (không xét cụm gắn với con số khác).
     Cụm phía trước: khoảng trắng hoặc ':' giữa cụm và số. Cụm phía sau (ngay sau số + đơn vị): trong ngoặc
@@ -334,12 +341,12 @@ def tim_kieu_gia_tri(cau, gia_tri, chung, cum_them=None):
     cụm của kieu_gia_tri và cum_them, chữ gọi mức cao, rồi khong_neu. goi_muc_cao=True khi cụm thuộc
     tu_goi_muc_cao; chữ chỉ thuộc tu_goi_muc_cao ("đỉnh") cho kiểu tu_goi_muc_cao.mot_gia_tri (toi_da).
     cum_them: cụm riêng của nhóm, nhận mục YAML {kieu: {tu_tai_lieu, hieu_biet_chung}} như
-    cach_dien_dat.kieu_dung_luong hoặc {kieu: [cụm]}."""
+    cach_dien_dat.kieu_dung_luong hoặc {kieu: [cụm]}. cho_so_dieu_kien: xem _khang_dinh (Bước 28, chỉ bật cho chữ tuyên bố)."""
     c = _nfc(cau).lower()
     # "a / b <đơn vị>": cụm đứng liền trước a áp cho cả b ("Đến 7 / 30 giờ"), nên b lấy vị trí đầu của a.
     dau = gia_tri.dau if gia_tri.dau_nhom is None else gia_tri.dau_nhom
     cuoi = gia_tri.cuoi
-    cum = _khang_dinh(c, dau, cuoi, chung)
+    cum = _khang_dinh(c, dau, cuoi, chung, cho_so_dieu_kien)
     if cum:
         return KieuGiaTri("khang_dinh", cum, False)
 

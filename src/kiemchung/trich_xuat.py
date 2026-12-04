@@ -278,12 +278,23 @@ def _tim_khop(chu, ung_vien):
     return sorted(chon)
 
 
+TU_DAN_DIEU_KIEN = {"khi", "lúc", "trong", "ở", "với", "dưới", "để"}   # giới từ, liên từ dẫn điều kiện đứng đầu cụm LLM rút gọn
+
+
 def _khop_trong_trich(c, trich, ung_vien):
     """T-01 b: LLM hay rút gọn cụm ("phát" cho "Thời gian phát", "ANC Tắt" cho "(Tính năng ANC Tắt)"). Cụm c (đã chuẩn hóa) không khớp
     cụm cấu hình nào thì thử trong câu trích: nếu c nằm trọn trong chỗ một cụm cấu hình khớp ở câu trích thì đó là cụm cấu hình ấy.
-    Trả như _tim_khop (tối đa một khớp) hoặc []."""
+    Trả như _tim_khop (tối đa một khớp) hoặc [].
+
+    Bước 28: cụm c mở bằng giới từ hay liên từ dẫn điều kiện (TU_DAN_DIEU_KIEN: "khi lặn" cho cụm cấu hình "lặn với bình dưỡng khí") thì
+    chữ dẫn không nằm trong cụm cấu hình, nên thử thêm phép nằm trọn với phần còn lại sau khi bỏ các từ dẫn ở đầu (T-01 b: LLM rút gọn cụm)."""
     t = _bo_ngoac(chuan_hoa_chu(trich))
     cho_c = [m.span() for m in re.finditer(_mau_cum(c), t)]
+    tu = c.split()
+    while tu and tu[0] in TU_DAN_DIEU_KIEN:
+        tu = tu[1:]
+        if tu:
+            cho_c += [m.span() for m in re.finditer(_mau_cum(" ".join(tu)), t)]
     if not cho_c:
         return []
     for dau, cuoi, ten, gt, cum_cfg in _tim_khop(t, ung_vien):
@@ -298,29 +309,44 @@ def _la_tieu_de(cum, trich, chung):
     phải điều kiện lạ. Cụm không có con số mà mọi từ hoặc thuộc dieu_kien_la.tieu_de.tu_ten_chung (tên gọi chung, chữ khen), tên tính năng
     của tu_khang_dinh.ten_tinh_nang, từ nối; hoặc là tên riêng (từ viết hoa giữa chữ hay viết liền kiểu HyperCharge) đi cùng ít nhất
     một từ tên gọi chung, hoặc viết liền kiểu HyperCharge, hoặc đứng một mình thành cả dòng (cụm trùng câu trích). Cụm có chữ báo điều kiện ("chế độ chơi game", "khi
-    bơi") không thuộc loại này vì có từ không phải tên gọi hay tên riêng."""
+    bơi") không thuộc loại này vì có từ không phải tên gọi hay tên riêng.
+
+    Bước 28: hai loại từ phủ. Phủ mạnh là cụm_ten ở trên (tên gọi chung, từ nối, tên tính năng); phủ yếu là chữ khen của
+    chung.cum_khong_phai_dieu_kien ("cả ngày", HD 6.8 cuối) và động từ chung dieu_kien_la.tieu_de.tu_chung ("dùng", "sử dụng", "hỗ trợ"; HD 6.8 ý 3: "dùng"
+    đứng riêng là mức dùng chung, coi như chưa nêu), nên "Pin dùng cả ngày", "Màn hình hỗ trợ tần số quét" không phải điều kiện. Từ phủ yếu
+    chỉ giúp mọi từ được phủ; KHÔNG mở ngoại lệ tên riêng đi cùng tên gọi chung (nhánh any(phu)), vì "dùng ANC", "sử dụng GPS", "chỉ GPS" là
+    điều kiện thật: tên riêng ở cụm có từ phủ yếu phải đi cùng ít nhất một từ phủ mạnh."""
     cau_hinh_tieu_de = (chung.get("dieu_kien_la") or {}).get("tieu_de") or {}
     cum_ten = [chuan_hoa_chu(x).split() for x in [*(cau_hinh_tieu_de.get("tu_ten_chung") or []), *(cau_hinh_tieu_de.get("tu_noi") or []),
                                                     *((chung.get("tu_khang_dinh") or {}).get("ten_tinh_nang") or [])]]
+    cum_yeu = [chuan_hoa_chu(x).split() for x in [*(chung.get("cum_khong_phai_dieu_kien") or []), *(cau_hinh_tieu_de.get("tu_chung") or [])]]
     goc = [t.strip(",.;:!?\"'()[]") for t in cum.split()]
     goc = [t for t in goc if t]
     if not goc or any(ch.isdigit() for t in goc for ch in t):
         return False
     thap = [chuan_hoa_chu(t) for t in goc]
-    phu = [False] * len(thap)
-    for ten in sorted(cum_ten, key=len, reverse=True):
-        for i in range(len(thap) - len(ten) + 1):
-            if thap[i:i + len(ten)] == ten:
-                for j in range(i, i + len(ten)):
-                    phu[j] = True
+
+    def phu_boi(cac_cum):
+        ra = [False] * len(thap)
+        for ten in sorted(cac_cum, key=len, reverse=True):
+            for i in range(len(thap) - len(ten) + 1):
+                if thap[i:i + len(ten)] == ten:
+                    for j in range(i, i + len(ten)):
+                        ra[j] = True
+        return ra
+
+    phu = phu_boi(cum_ten)
+    phu_yeu = [y and not p for y, p in zip(phu_boi(cum_yeu), phu)]
     tat_ca_hoa = all(t[0].isupper() or not t[0].isalpha() for t in goc)
 
     def ten_rieng(t, i):
         return (len(t) > 1 and (t.isupper() or any(ch.isupper() for ch in t[1:]))) or (t[0].isupper() and (i > 0 or tat_ca_hoa))
 
-    chua = [i for i, p in enumerate(phu) if not p]
+    chua = [i for i, p in enumerate(phu) if not p and not phu_yeu[i]]
     if any(not ten_rieng(goc[i], i) for i in chua):
         return False
+    if chua and any(phu_yeu) and not any(phu):
+        return False   # tên riêng đi cùng từ phủ yếu mà không có từ phủ mạnh: "dùng ANC", "sử dụng GPS", "chỉ GPS"
     viet_lien = all(re.search(r"[a-zà-ỹ][A-Z]", goc[i]) for i in chua)   # tên riêng viết liền kiểu HyperCharge, ProMotion đứng một mình
     return not chua or any(phu) or viet_lien or chuan_hoa_chu(_bo_ngoac(cum)).split() == chuan_hoa_chu(_bo_ngoac(trich)).split()
 
@@ -618,7 +644,14 @@ def _bo_sung_dieu_kien(muc, vung, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung, m
     Phụ kiện dạng số ghi ở chú thích (Bước 28; HD mục 4: chú thích có giá trị như nội dung chính, bộ tiếp hợp 20W của Apple Watch SE 3 chỉ
     nằm trong chú thích; V34): điều kiện loại phu_kien dạng số mà vẫn chưa có sau khi dò vùng dò, ở mục tài liệu, thì dò cụm của nó (cụm
     cấu hình kèm con số, như "Bộ Tiếp Hợp Nguồn USB-C 20W") trong cả văn bản đoạn (van_ban_doan), vì chú thích của đoạn áp cho mọi dòng
-    của đoạn. Thấy đúng một số thì điền, nhiều số khác nhau thì bo_sung_mo_ho (không đoán dòng nào dùng bộ nào)."""
+    của đoạn. Thấy đúng một số thì điền, nhiều số khác nhau thì bo_sung_mo_ho (không đoán dòng nào dùng bộ nào).
+
+    Điều kiện thử ghi ở chú thích, không phải dạng số (Bước 28; HD mục 4 và 6.6: điều kiện thử là độ sâu, thời gian, loại nước; "ngâm trong nước
+    ngọt tĩnh lặng ở độ sâu 3 mét; tối đa 30 phút" của chú thích IP68): chỉ thuộc tính khang_nuoc (HD 6.6 chỉ định nghĩa điều kiện thử cho
+    kháng nước; dai_luong của zoom là đại lượng của từng dòng, không áp cho cả đoạn). Điều kiện loại dieu_kien_do không phải dạng số, tên không bắt đầu bằng
+    hoat_dong (hoạt động cho phép hay bị cấm là danh sách hoạt động, không phải một điều kiện thử), vẫn chưa có sau khi dò vùng dò, ở mục tài
+    liệu, thì dò cụm của nó trong cả văn bản đoạn như nhánh phụ kiện. Đúng một giá trị thì điền (nguon_dieu_kien "bo_sung"), từ hai giá trị
+    khác nhau thì bo_sung_mo_ho, không điền."""
     chung = cau_hinh["chung"]
     tt_yaml = cau_hinh["thuoc_tinh"][thuoc_tinh]
     dieu_kien_so = tt_yaml.get("dieu_kien_so") or {}
@@ -664,6 +697,12 @@ def _bo_sung_dieu_kien(muc, vung, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung, m
                     so_dk = {"so": so, "don_vi": dieu_kien_so[ten]["don_vi"]}
                     gia.setdefault(_khoa_so(so_dk), so_dk)
                     cum_thay.append(text[dau:cuoi])
+        if (not gia and not mo_ho_so and van_ban_doan and phia == "tai_lieu" and thuoc_tinh == "khang_nuoc" and ten not in dieu_kien_so
+                and not ten.startswith("hoat_dong") and (tt_yaml.get("dieu_kien_bat_buoc") or {}).get(ten) == "dieu_kien_do"):
+            text = _gop(van_ban_doan)
+            for dau, cuoi, _, gt, _ in (x for x in _tim_khop(chuan_hoa_chu(text), _ung_vien(cau_hinh, phia, thuoc_tinh, giu_ngoac=True)) if x[2] == ten):
+                gia.setdefault(_khoa_so(gt), gt)
+                cum_thay.append(text[dau:cuoi])
         if mo_ho_so or len(gia) > 1:
             mo_ho.append({"phia": phia, "chi_so": chi_so, "dieu_kien": ten, "gia_tri": list(gia.values()), "cum": cum_thay})
         elif gia:
@@ -780,7 +819,7 @@ def _xay_muc(muc_tho, nguon, phia, chi_so, ma_doan, thuoc_tinh, ma_mau, cau_hinh
             if la_so:
                 _cap_gach_cheo(muc, vung, gt, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung)
                 g = _chon_gia_tri(vung, gt, chung)
-                ket_qua_kieu = tim_kieu_gia_tri(vung.text, g, chung, cum_them) if g else KieuGiaTri("khong_neu", None, False)
+                ket_qua_kieu = tim_kieu_gia_tri(vung.text, g, chung, cum_them, cho_so_dieu_kien=ma_doan is None) if g else KieuGiaTri("khong_neu", None, False)
                 if ket_qua_kieu.kieu == "khong_neu":
                     for i, _ in hieu["cum_kieu"]:
                         _loai(bi_loai, phia, chi_so, f"dieu_kien[{i}]", "kieu_khong_gan_so")
