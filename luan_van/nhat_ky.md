@@ -115,6 +115,11 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 04/12/2026 — Bước 26 (xong): không có người gán thứ hai
+
+- Người thực hiện hỏi CBHD; CBHD đồng ý không cần người gán thứ hai. Theo phương án ở T9.1: chỉ báo độ nhất quán khi người thực hiện tự gán lại (lượt 3 bộ thử, 52 câu của Bước 32) và ghi rõ giới hạn này trong khóa luận. Bước 26 đạt "Xong khi" (đã commit, đã ghi rõ không có người thứ hai). Kế hoạch: bỏ việc gửi người thứ hai ở Bước 26 và việc nhận kết quả người thứ hai ở Bước 32; Bước 32 chỉ còn kappa trong một người.
+- Tiêu chí 2 của điểm dừng Bước 16 (vốn đo bằng người thứ hai) thay bằng kappa trong một người; kết quả lượt 3 (0,268) chưa đạt, chờ xét cùng Bước 32.
+
 ## 04/12/2026 — Lượt 3 bộ thử (gán lại mù, đo độ nhất quán)
 
 - Người thực hiện tự gán lại mù 30 tuyên bố của bộ thử trên `cong_cu_gan_nhan_luot3.html` (trang sinh lại 29–30/11 có số chú thích, giữ câu và thứ tự): `nguoi_gan: "phuoc"`, tổng 56 phút làm thật (thêm 42 phút đồng hồ đứng), trung vị 89 giây mỗi câu. `kiem_nhan.py --chon --luot 3`: không lỗi. Lưu `data/nhan/thu_luot3.jsonl`.
