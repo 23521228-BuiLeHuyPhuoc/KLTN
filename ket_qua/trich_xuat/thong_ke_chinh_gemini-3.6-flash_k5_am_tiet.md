@@ -1,4 +1,5 @@
 # Thống kê trích xuất có neo nguồn (Bước 22)
+- Gộp từ: ket_qua/trich_xuat/chinh_gemini-3.6-flash_k5_am_tiet.jsonl (43 tuyên bố).
 
 ## Thiết lập
 
@@ -7,8 +8,8 @@
 
 ## Số lượng
 
-- Số tuyên bố: 42; số lỗi LLM hay lỗi đọc đầu ra: 0.
-- Số mục tài liệu: 109 (giữ 106, bị loại 3).
+- Số tuyên bố: 43; số lỗi LLM hay lỗi đọc đầu ra: 0.
+- Số mục tài liệu: 112 (giữ 109, bị loại 3).
 
 ## Trường bị loại (theo lý do và theo phía)
 
@@ -22,7 +23,6 @@
 | Điều kiện | Tuyên bố | Tài liệu | Tổng |
 | --- | --- | --- | --- |
 | bo_tiep_hop | 0 | 9 | 9 |
-| che_do_nguon | 1 | 0 | 1 |
 | chuan_do_sau | 2 | 3 | 5 |
 | kieu_tan_so | 0 | 21 | 21 |
 
@@ -30,8 +30,8 @@
 
 ## Điều kiện lạ (dieu_kien_khac)
 
-- Số tuyên bố có dieu_kien_khac: 0/42.
-- Số mục tài liệu giữ có dieu_kien_khac: 11/106.
+- Số tuyên bố có dieu_kien_khac: 0/43.
+- Số mục tài liệu giữ có dieu_kien_khac: 11/109.
 
 Cụm ở phía tuyên bố: (không có)
 
@@ -46,4 +46,4 @@ Cụm ở phía tài liệu:
 
 ## Thuộc tính so với tách tay (tham khảo, đo chính thức ở Bước 28)
 
-- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 100,0% (42/42).
+- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 100,0% (43/43).

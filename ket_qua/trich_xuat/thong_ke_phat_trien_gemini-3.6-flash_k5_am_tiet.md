@@ -1,5 +1,5 @@
 # Thống kê trích xuất có neo nguồn (Bước 22)
-- Gộp từ: ket_qua/trich_xuat/thu_gemini-3.6-flash_k5_am_tiet.jsonl (66 tuyên bố), ket_qua/trich_xuat/chinh_gemini-3.6-flash_k5_am_tiet.jsonl (42 tuyên bố).
+- Gộp từ: ket_qua/trich_xuat/thu_gemini-3.6-flash_k5_am_tiet.jsonl (66 tuyên bố), ket_qua/trich_xuat/chinh_gemini-3.6-flash_k5_am_tiet.jsonl (43 tuyên bố).
 
 ## Thiết lập
 
@@ -8,8 +8,8 @@
 
 ## Số lượng
 
-- Số tuyên bố: 108; số lỗi LLM hay lỗi đọc đầu ra: 2 (tb-00050: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00066: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response).
-- Số mục tài liệu: 509 (giữ 497, bị loại 12).
+- Số tuyên bố: 109; số lỗi LLM hay lỗi đọc đầu ra: 2 (tb-00050: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00066: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response).
+- Số mục tài liệu: 512 (giữ 500, bị loại 12).
 
 ## Trường bị loại (theo lý do và theo phía)
 
@@ -26,7 +26,6 @@
 | --- | --- | --- | --- |
 | bo_phan | 0 | 132 | 132 |
 | bo_tiep_hop | 0 | 9 | 9 |
-| che_do_nguon | 1 | 0 | 1 |
 | chuan_do_sau | 2 | 3 | 5 |
 | dai_luong | 0 | 2 | 2 |
 | hoat_dong | 1 | 16 | 17 |
@@ -38,8 +37,8 @@
 
 ## Điều kiện lạ (dieu_kien_khac)
 
-- Số tuyên bố có dieu_kien_khac: 7/108.
-- Số mục tài liệu giữ có dieu_kien_khac: 45/497.
+- Số tuyên bố có dieu_kien_khac: 7/109.
+- Số mục tài liệu giữ có dieu_kien_khac: 45/500.
 
 Cụm ở phía tuyên bố:
 
@@ -67,4 +66,4 @@ Cụm ở phía tài liệu:
 
 ## Thuộc tính so với tách tay (tham khảo, đo chính thức ở Bước 28)
 
-- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 98,1% (106/108).
+- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 98,2% (107/109).

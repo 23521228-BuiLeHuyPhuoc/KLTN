@@ -188,4 +188,4 @@ def test_du_lieu_that(tmp_path):
     thu = {json.loads(d)["id"] for d in (ROOT / "data/tuyen_bo/thu.jsonl").read_text(encoding="utf-8-sig").splitlines() if d.strip()}
     assert not thu & set(kq["gan_lai_buoc32"])
     chinh = {json.loads(d)["id"] for d in (ROOT / "data/tuyen_bo/chinh.jsonl").read_text(encoding="utf-8-sig").splitlines() if d.strip()}
-    assert set(kq["gan_lai_buoc32"]) <= chinh and len(chinh) == 258
+    assert set(kq["gan_lai_buoc32"]) <= chinh - cm.THEM_SAU and len(chinh - cm.THEM_SAU) == 258

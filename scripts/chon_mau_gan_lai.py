@@ -25,6 +25,8 @@ TEP_RA = GOC / "data" / "nhan" / "danh_sach_mau.json"
 SEED = 20261126
 TY_LE = 0.2
 QUAN_THE = "258 tuyên bố tập chính (tb-00067–tb-00325); không gồm bộ thử, đã có lượt 3"
+# Tuyên bố thêm sau khi đã chọn mẫu (tb-00326 tách từ tb-00071, 07/12/2026): để ngoài quần thể, chạy lại vẫn ra đúng mẫu cũ.
+THEM_SAU = {"tb-00326"}
 GHI_CHU_NGUOI_THU_HAI = "Chưa có người gán thứ hai; chờ CBHD"
 QUY_TAC = ("Chọn ngẫu nhiên phân tầng theo (tập, nhóm): tổng round(ty_le × N), chia cho các tầng theo tỉ lệ bằng phương pháp "
            "phần dư lớn nhất, mỗi tầng không rỗng có ít nhất 1. Trong mỗi tầng xếp mã tăng dần rồi random.Random(seed).sample, "
@@ -124,7 +126,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        ket_qua = tao_ket_qua(doc_jsonl(args.tuyen_bo), doc_json(args.chia_tap), args.ty_le, args.seed)
+        tuyen_bo = [t for t in doc_jsonl(args.tuyen_bo) if t["id"] not in THEM_SAU]
+        ket_qua = tao_ket_qua(tuyen_bo, doc_json(args.chia_tap), args.ty_le, args.seed)
     except ValueError as e:
         sys.exit(str(e))
     if args.chi_in:

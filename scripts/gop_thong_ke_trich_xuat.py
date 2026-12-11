@@ -1,4 +1,4 @@
-"""Bước 22: gộp thống kê trích xuất của nhiều tệp tuyên bố thành một bảng cho cả tập phát triển (thu + chinh = 108 tuyên bố).
+"""Bước 22: gộp thống kê trích xuất của nhiều tệp tuyên bố thành một bảng cho cả tập phát triển (thu + chinh = 109 tuyên bố).
 
 scripts/chay_trich_xuat.py chạy từng tệp tuyên bố và ghi <thư mục>/<stem>_<mô hình>_k<k>_<cách tách>.jsonl. Script này không gọi
 LLM: đọc các tệp kết quả đó, kiểm tập id khớp từng tệp tuyên bố (thiếu, thừa hay trùng id giữa các tệp đều báo lỗi), gộp bản ghi
