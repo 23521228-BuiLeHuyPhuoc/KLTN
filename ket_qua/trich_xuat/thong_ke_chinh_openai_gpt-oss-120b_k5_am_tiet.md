@@ -1,4 +1,5 @@
 # Thống kê trích xuất có neo nguồn (Bước 22)
+- Gộp từ: ket_qua/trich_xuat/chinh_openai_gpt-oss-120b_k5_am_tiet.jsonl (43 tuyên bố).
 
 ## Thiết lập
 
@@ -7,8 +8,8 @@
 
 ## Số lượng
 
-- Số tuyên bố: 42; số lỗi LLM hay lỗi đọc đầu ra: 0.
-- Số mục tài liệu: 123 (giữ 123, bị loại 0).
+- Số tuyên bố: 43; số lỗi LLM hay lỗi đọc đầu ra: 0.
+- Số mục tài liệu: 126 (giữ 126, bị loại 0).
 
 ## Trường bị loại (theo lý do và theo phía)
 
@@ -16,17 +17,16 @@
 | --- | --- | --- | --- |
 | cum_khong_trong_trich | 0 | 4 | 4 |
 | kieu_khong_gan_so | 2 | 15 | 17 |
-| trich_khong_co_trong_nguon | 7 | 0 | 7 |
+| trich_khong_co_trong_nguon | 6 | 0 | 6 |
 
 ## Điều kiện bổ sung (kiểm tra đầy đủ)
 
 | Điều kiện | Tuyên bố | Tài liệu | Tổng |
 | --- | --- | --- | --- |
-| che_do_nguon | 1 | 0 | 1 |
 | chenh_lech_nhiet_do | 0 | 2 | 2 |
 | chuan_do_sau | 2 | 4 | 6 |
 | do_sau | 0 | 1 | 1 |
-| hoat_dong | 1 | 2 | 3 |
+| hoat_dong | 0 | 2 | 2 |
 | kieu_dung_luong | 0 | 11 | 11 |
 | kieu_tan_so | 0 | 21 | 21 |
 | so_phut_sac | 0 | 6 | 6 |
@@ -36,8 +36,8 @@
 
 ## Điều kiện lạ (dieu_kien_khac)
 
-- Số tuyên bố có dieu_kien_khac: 6/42.
-- Số mục tài liệu giữ có dieu_kien_khac: 75/123.
+- Số tuyên bố có dieu_kien_khac: 6/43.
+- Số mục tài liệu giữ có dieu_kien_khac: 75/126.
 
 Cụm ở phía tuyên bố:
 
@@ -83,4 +83,4 @@ Cụm ở phía tài liệu:
 
 ## Thuộc tính so với tách tay (tham khảo, đo chính thức ở Bước 28)
 
-- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 100,0% (42/42).
+- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 100,0% (43/43).

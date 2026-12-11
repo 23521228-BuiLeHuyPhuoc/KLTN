@@ -77,7 +77,8 @@ def main(argv=None):
         print(f"== {he}")
         for t in TAP:
             in_bang(t, kq[t][0][he], kq[t][1])
-        in_bang("gop 108", gop(kq[t][0][he] for t in TAP), gop(kq[t][1] for t in TAP))
+        chuan_gop = gop(kq[t][1] for t in TAP)
+        in_bang(f"gop {len(chuan_gop)}", gop(kq[t][0][he] for t in TAP), chuan_gop)
     if args.chi_tiet_chinh:
         ket, chuan = kq["chinh"]
         for i, k in ket["P"].items():

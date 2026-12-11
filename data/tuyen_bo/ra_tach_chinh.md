@@ -5,7 +5,7 @@ Sinh bằng `scripts/ra_tach.py` từ `data/tuyen_bo/chinh.jsonl` và `data/cau_
 - Cụm thấy ở đây có thể thuộc con số khác của cùng câu gốc hoặc là tên tính năng (tiêu chí 3); không thấy cụm nào không có nghĩa tuyên bố đủ điều kiện, vì cụm ngoài cấu hình không được dò.
 - Chỉ xét các điều kiện của thuộc tính ghi trên tuyên bố.
 - Đã lọc theo mẫu: dh-apple-watchse3, dt-xiaomi-15t.
-- 13 / 42 tuyên bố có cụm được liệt kê.
+- 15 / 43 tuyên bố có cụm được liệt kê.
 
 | Mã | Tuyên bố | Câu gốc | Cụm có trong câu gốc, không có trong tuyên bố |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Sinh bằng `scripts/ra_tach.py` từ `data/tuyen_bo/chinh.jsonl` và `data/cau_
 | tb-00068 | Apple Watch SE 3 hỗ trợ sạc nhanh 80% chỉ trong 45 phút | Duy trì kết nối liên tục suốt ngày dài với thời lượng pin lên đến 18 giờ và khả năng sạc nhanh vượt trội, hỗ trợ sạc 80% chỉ trong 45 phút. | hoat_dong=chua_ro_hoat_dong: “liên tục”; kieu_gia_tri=toi_da: “lên đến” |
 | tb-00069 | Apple Watch SE 3 có độ sáng màn hình tối đa 1000 nit (hiển thị rõ nét dưới ánh nắng) | Màn hình Retina OLED luôn bật với kính cường lực Ion-X chống nứt gấp 4 lần và độ sáng tối đa 1000 nit hiển thị rõ nét dưới ánh nắng. | từ khẳng định: “luôn” |
 | tb-00070 | Apple Watch SE 3 có khả năng chống nước ở độ sâu 50m (khi bơi lội) | Vỏ nhôm cao cấp với hai tùy chọn kích thước 40mm và 44mm, khả năng chống nước ở độ sâu 50m sẵn sàng đồng hành khi bơi lội. | – |
-| tb-00071 | Apple Watch SE 3 có thời lượng pin lên đến 18 giờ (khi sử dụng thông thường) và 32 giờ (ở Chế Độ Nguồn Điện Thấp) | Thời lượng pin ấn tượng lên đến 18 giờ sử dụng thông thường và 32 giờ ở Chế Độ Nguồn Điện Thấp. | – |
+| tb-00071 | Apple Watch SE 3 có thời lượng pin lên đến 18 giờ (khi sử dụng thông thường) | Thời lượng pin ấn tượng lên đến 18 giờ sử dụng thông thường và 32 giờ ở Chế Độ Nguồn Điện Thấp. | che_do_nguon=nguon_thap: “Chế Độ Nguồn Điện Thấp” |
 | tb-00072 | Apple Watch SE 3 hỗ trợ sạc nhanh đạt 80% pin chỉ trong khoảng 45 phút | Hỗ trợ sạc nhanh vượt trội, đạt 80% pin chỉ trong khoảng 45 phút. | – |
 | tb-00073 | Apple Watch SE 3 có khả năng chống nước ở độ sâu 50m (trong buổi tập bơi lội) | Khả năng chống nước ở độ sâu 50m, sẵn sàng đồng hành trong mọi buổi tập bơi lội. | – |
 | tb-00075 | Apple Watch SE 3 sạc nhanh 45 phút lên 80% pin | Pin bền cả ngày, sạc nhanh 45 phút lên 80% giúp bạn luôn sẵn sàng. | từ khẳng định: “luôn” |
@@ -51,3 +51,4 @@ Sinh bằng `scripts/ra_tach.py` từ `data/tuyen_bo/chinh.jsonl` và `data/cau_
 | tb-00107 | Xiaomi 15T đạt chuẩn IP68 chống nước, bụi | chuẩn IP68 chống nước, bụi | – |
 | tb-00108 | Xiaomi 15T có thời lượng pin cho tới 13 giờ sử dụng liên tục | Pin 5500mAh cùng sạc nhanh HyperCharge 67W, cho tới 13 giờ sử dụng liên tục và chỉ 50 phút sạc đầy 100 %. | – |
 | tb-00109 | Xiaomi 15T sạc chỉ trong 15 phút (với công nghệ sạc nhanh 120 W) | Công nghệ sạc nhanh 120 W chỉ trong 15 phút, bạn luôn luôn sẵn sàng. | từ khẳng định: “luôn” |
+| tb-00326 | Apple Watch SE 3 có thời lượng pin lên đến 32 giờ (ở Chế Độ Nguồn Điện Thấp) | Thời lượng pin ấn tượng lên đến 18 giờ sử dụng thông thường và 32 giờ ở Chế Độ Nguồn Điện Thấp. | hoat_dong=chua_ro_hoat_dong: “sử dụng” |
