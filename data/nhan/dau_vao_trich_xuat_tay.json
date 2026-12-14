@@ -9,7 +9,21 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#009",
     "cau_trich_cua_nhan": "Sạc lên đến 80% trong khoảng 45 phút",
-    "van_ban_doan": "Sạc lên đến 80% trong khoảng 45 phút\nSạc 15 phút cho thời gian sử dụng bình thường lên đến 8 giờ\nSạc 8 phút cho thời gian theo dõi giấc ngủ lên đến 8 giờ\nTìm hiểu thêm\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Sạc lên đến 80% trong khoảng 45 phút\nSạc 15 phút cho thời gian sử dụng bình thường lên đến 8 giờ\nSạc 8 phút cho thời gian theo dõi giấc ngủ lên đến 8 giờ\nTìm hiểu thêm\n10. Thời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.\n11. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      36,
+      "10"
+     ],
+     [
+      96,
+      "11"
+     ],
+     [
+      153,
+      "11"
+     ]
+    ]
    }
   },
   {
@@ -21,7 +35,25 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#008",
     "cau_trich_cua_nhan": "Pin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường",
-    "van_ban_doan": "Âm Thanh\nLoa\nMicrô\nPhát nhạc\nNguồn Điện Và Thời Lượng Pin\nPin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường\nLên đến 32 giờ ở Chế Độ Nguồn Điện Thấp\nLên đến 7 giờ khi tập luyện ngoài trời\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh\nThời lượng pin cả ngày được tính dựa trên tình huống sử dụng sau đây: 300 lần xem giờ, 90 thông báo, 15 phút sử dụng ứng dụng, và một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, trong chu kỳ 18 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 18 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm tổng cộng 4 giờ kết nối mạng di động và 14 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 18 giờ. Thời lượng pin ở Chế Độ Nguồn Điện Thấp, bao gồm cả theo dõi giấc ngủ, được tính dựa trên tình huống sử dụng sau đây: 430 lần xem giờ, 130 thông báo, 20 phút sử dụng ứng dụng, một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, và 6 giờ theo dõi giấc ngủ trong chu kỳ 32 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 32 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm kết nối mạng di động khi có nhu cầu và 24 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 32 giờ. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nBài tập được thử nghiệm khi không ghép đôi với iPhone và có bật cảm biến nhịp tim trong suốt các buổi tập luyện chạy bộ ngoài trời. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) phiên bản tiền sản xuất; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Âm Thanh\nLoa\nMicrô\nPhát nhạc\nNguồn Điện Và Thời Lượng Pin\nPin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường\nLên đến 32 giờ ở Chế Độ Nguồn Điện Thấp\nLên đến 7 giờ khi tập luyện ngoài trời\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh\n8. Thời lượng pin cả ngày được tính dựa trên tình huống sử dụng sau đây: 300 lần xem giờ, 90 thông báo, 15 phút sử dụng ứng dụng, và một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, trong chu kỳ 18 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 18 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm tổng cộng 4 giờ kết nối mạng di động và 14 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 18 giờ. Thời lượng pin ở Chế Độ Nguồn Điện Thấp, bao gồm cả theo dõi giấc ngủ, được tính dựa trên tình huống sử dụng sau đây: 430 lần xem giờ, 130 thông báo, 20 phút sử dụng ứng dụng, một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, và 6 giờ theo dõi giấc ngủ trong chu kỳ 32 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 32 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm kết nối mạng di động khi có nhu cầu và 24 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 32 giờ. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\n9. Bài tập được thử nghiệm khi không ghép đôi với iPhone và có bật cảm biến nhịp tim trong suốt các buổi tập luyện chạy bộ ngoài trời. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) phiên bản tiền sản xuất; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\n10. Thời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      114,
+      "8"
+     ],
+     [
+      154,
+      "8"
+     ],
+     [
+      193,
+      "9"
+     ],
+     [
+      241,
+      "10"
+     ]
+    ]
    }
   },
   {
@@ -33,7 +65,21 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#009",
     "cau_trich_cua_nhan": "Sạc lên đến 80% trong khoảng 45 phút",
-    "van_ban_doan": "Sạc lên đến 80% trong khoảng 45 phút\nSạc 15 phút cho thời gian sử dụng bình thường lên đến 8 giờ\nSạc 8 phút cho thời gian theo dõi giấc ngủ lên đến 8 giờ\nTìm hiểu thêm\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Sạc lên đến 80% trong khoảng 45 phút\nSạc 15 phút cho thời gian sử dụng bình thường lên đến 8 giờ\nSạc 8 phút cho thời gian theo dõi giấc ngủ lên đến 8 giờ\nTìm hiểu thêm\n10. Thời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.\n11. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      36,
+      "10"
+     ],
+     [
+      96,
+      "11"
+     ],
+     [
+      153,
+      "11"
+     ]
+    ]
    }
   },
   {
@@ -45,7 +91,13 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#007",
     "cau_trich_cua_nhan": "Độ sáng đỉnh 1000 nit",
-    "van_ban_doan": "Màn hình Retina Luôn Bật với OLED và LTPO\nKính cường lực Ion-X ở mặt trước với khả năng chống nứt gấp 4 lần\nĐộ sáng đỉnh 1000 nit\nĐộ sáng tối thiểu 2 nit\nMật độ 326 pixel mỗi inch\nMặt kính Ion-X của Apple Watch SE 3 có khả năng chống nứt tốt hơn gấp 4 lần so với Apple Watch SE 2."
+    "van_ban_doan": "Màn hình Retina Luôn Bật với OLED và LTPO\nKính cường lực Ion-X ở mặt trước với khả năng chống nứt gấp 4 lần\nĐộ sáng đỉnh 1000 nit\nĐộ sáng tối thiểu 2 nit\nMật độ 326 pixel mỗi inch\n7. Mặt kính Ion-X của Apple Watch SE 3 có khả năng chống nứt tốt hơn gấp 4 lần so với Apple Watch SE 2.",
+    "dau": [
+     [
+      107,
+      "7"
+     ]
+    ]
    }
   },
   {
@@ -57,7 +109,25 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#016",
     "cau_trich_cua_nhan": "Chống nước ở độ sâu 50m (chống nước khi bơi)",
-    "van_ban_doan": "Phát Hiện Va Chạm\nGiám sát tiếng ồn\nQuay Về\nKiểm Tra\nĐộ Bền\nChống nước ở độ sâu 50m (chống nước khi bơi)\nKết Nối\nTất cả các phiên bản\nHỗ trợ mạng Wi-Fi 2,4GHz\nWi-Fi 4 (802.11n)\nBluetooth 5.3\nGPS L1 (GLONASS, Galileo, QZSS và BeiDou)\nApple Pay\nGymKit\nPhiên bản A3326 và A3328\nHỗ trợ RedCap cho LTE\nFDD-LTE (Băng tần 1, 2, 3, 4, 5, 7, 8, 12, 13, 14, 17, 18, 19, 20, 25, 26, 28, 66, 71)\nTDD-LTE (Băng tần 38, 39, 40, 41)\nTính năng SOS Khẩn Cấp yêu cầu kết nối mạng di động hoặc cuộc gọi Wi-Fi với kết nối Internet từ Apple Watch hoặc iPhone gần đó. Bạn có thể dùng các phiên bản Apple Watch hỗ trợ kết nối di động để gọi khẩn cấp tại nhiều địa điểm, với điều kiện phải có dịch vụ di động khả dụng. Một số mạng di động có thể không chấp nhận cuộc gọi khẩn cấp từ Apple Watch nếu Apple Watch của bạn chưa được kích hoạt, nếu không tương thích hoặc chưa được cấu hình để hoạt động trên một mạng di động nhất định, hoặc nếu chưa được thiết lập dịch vụ di động, hoặc nếu mạng di động không hỗ trợ cuộc gọi khẩn cấp qua IMS. Truy cập support.apple.com/vi-vn/108374 và apple.com/vn/watch/cellular để biết thêm thông tin.\nApple Watch SE 3 có khả năng chống nước ở độ sâu 50 mét theo tiêu chuẩn ISO 22810:2010. Điều này có nghĩa là sản phẩm có thể được sử dụng cho các hoạt động dưới nước nông như bơi lội trong bể bơi hoặc dưới biển. Khuyến nghị không sử dụng Apple Watch SE 3 cho hoạt động lặn với bình dưỡng khí, lướt ván, hoặc các môn thể thao dưới nước tốc độ cao hay các hoạt động dưới độ sâu cho phép. Khả năng chống nước không phải là điều kiện cố định và có thể giảm theo thời gian. Để biết thêm thông tin, vui lòng truy cập support.apple.com/vi-vn/109522 .\nApple Pay không khả dụng tại một số thị trường. Để biết danh sách các quốc gia và khu vực hỗ trợ Apple Pay, vui lòng truy cập support.apple.com/vi-vn/HT207957.\nCần có gói cước không dây cho dịch vụ dữ liệu di động. Vui lòng liên hệ với nhà cung cấp dịch vụ của bạn để biết thêm chi tiết. Khả năng kết nối có thể thay đổi tùy thuộc vào tình trạng sẵn có của mạng. Truy cập apple.com/vn/watch/cellular để biết danh sách các nhà cung cấp dịch vụ mạng không dây hợp tác và tính phù hợp. Truy cập support.apple.com/vi-vn/HT207578 để xem thêm hướng dẫn về cách thiết lập."
+    "van_ban_doan": "Phát Hiện Va Chạm\nGiám sát tiếng ồn\nQuay Về\nKiểm Tra\nĐộ Bền\nChống nước ở độ sâu 50m (chống nước khi bơi)\nKết Nối\nTất cả các phiên bản\nHỗ trợ mạng Wi-Fi 2,4GHz\nWi-Fi 4 (802.11n)\nBluetooth 5.3\nGPS L1 (GLONASS, Galileo, QZSS và BeiDou)\nApple Pay\nGymKit\nPhiên bản A3326 và A3328\nHỗ trợ RedCap cho LTE\nFDD-LTE (Băng tần 1, 2, 3, 4, 5, 7, 8, 12, 13, 14, 17, 18, 19, 20, 25, 26, 28, 66, 71)\nTDD-LTE (Băng tần 38, 39, 40, 41)\n13. Tính năng SOS Khẩn Cấp yêu cầu kết nối mạng di động hoặc cuộc gọi Wi-Fi với kết nối Internet từ Apple Watch hoặc iPhone gần đó. Bạn có thể dùng các phiên bản Apple Watch hỗ trợ kết nối di động để gọi khẩn cấp tại nhiều địa điểm, với điều kiện phải có dịch vụ di động khả dụng. Một số mạng di động có thể không chấp nhận cuộc gọi khẩn cấp từ Apple Watch nếu Apple Watch của bạn chưa được kích hoạt, nếu không tương thích hoặc chưa được cấu hình để hoạt động trên một mạng di động nhất định, hoặc nếu chưa được thiết lập dịch vụ di động, hoặc nếu mạng di động không hỗ trợ cuộc gọi khẩn cấp qua IMS. Truy cập support.apple.com/vi-vn/108374 và apple.com/vn/watch/cellular để biết thêm thông tin.\n14. Apple Watch SE 3 có khả năng chống nước ở độ sâu 50 mét theo tiêu chuẩn ISO 22810:2010. Điều này có nghĩa là sản phẩm có thể được sử dụng cho các hoạt động dưới nước nông như bơi lội trong bể bơi hoặc dưới biển. Khuyến nghị không sử dụng Apple Watch SE 3 cho hoạt động lặn với bình dưỡng khí, lướt ván, hoặc các môn thể thao dưới nước tốc độ cao hay các hoạt động dưới độ sâu cho phép. Khả năng chống nước không phải là điều kiện cố định và có thể giảm theo thời gian. Để biết thêm thông tin, vui lòng truy cập support.apple.com/vi-vn/109522 .\n15. Apple Pay không khả dụng tại một số thị trường. Để biết danh sách các quốc gia và khu vực hỗ trợ Apple Pay, vui lòng truy cập support.apple.com/vi-vn/HT207957.\n16. Cần có gói cước không dây cho dịch vụ dữ liệu di động. Vui lòng liên hệ với nhà cung cấp dịch vụ của bạn để biết thêm chi tiết. Khả năng kết nối có thể thay đổi tùy thuộc vào tình trạng sẵn có của mạng. Truy cập apple.com/vn/watch/cellular để biết danh sách các nhà cung cấp dịch vụ mạng không dây hợp tác và tính phù hợp. Truy cập support.apple.com/vi-vn/HT207578 để xem thêm hướng dẫn về cách thiết lập.",
+    "dau": [
+     [
+      17,
+      "13"
+     ],
+     [
+      104,
+      "14"
+     ],
+     [
+      242,
+      "15"
+     ],
+     [
+      296,
+      "16"
+     ]
+    ]
    }
   },
   {
@@ -69,7 +139,25 @@
    "bang_chung": {
     "ma_doan": "dh-apple-watchse3#008",
     "cau_trich_cua_nhan": "Pin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường",
-    "van_ban_doan": "Âm Thanh\nLoa\nMicrô\nPhát nhạc\nNguồn Điện Và Thời Lượng Pin\nPin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường\nLên đến 32 giờ ở Chế Độ Nguồn Điện Thấp\nLên đến 7 giờ khi tập luyện ngoài trời\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh\nThời lượng pin cả ngày được tính dựa trên tình huống sử dụng sau đây: 300 lần xem giờ, 90 thông báo, 15 phút sử dụng ứng dụng, và một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, trong chu kỳ 18 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 18 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm tổng cộng 4 giờ kết nối mạng di động và 14 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 18 giờ. Thời lượng pin ở Chế Độ Nguồn Điện Thấp, bao gồm cả theo dõi giấc ngủ, được tính dựa trên tình huống sử dụng sau đây: 430 lần xem giờ, 130 thông báo, 20 phút sử dụng ứng dụng, một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, và 6 giờ theo dõi giấc ngủ trong chu kỳ 32 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 32 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm kết nối mạng di động khi có nhu cầu và 24 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 32 giờ. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nBài tập được thử nghiệm khi không ghép đôi với iPhone và có bật cảm biến nhịp tim trong suốt các buổi tập luyện chạy bộ ngoài trời. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) phiên bản tiền sản xuất; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Âm Thanh\nLoa\nMicrô\nPhát nhạc\nNguồn Điện Và Thời Lượng Pin\nPin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường\nLên đến 32 giờ ở Chế Độ Nguồn Điện Thấp\nLên đến 7 giờ khi tập luyện ngoài trời\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh\n8. Thời lượng pin cả ngày được tính dựa trên tình huống sử dụng sau đây: 300 lần xem giờ, 90 thông báo, 15 phút sử dụng ứng dụng, và một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, trong chu kỳ 18 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 18 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm tổng cộng 4 giờ kết nối mạng di động và 14 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 18 giờ. Thời lượng pin ở Chế Độ Nguồn Điện Thấp, bao gồm cả theo dõi giấc ngủ, được tính dựa trên tình huống sử dụng sau đây: 430 lần xem giờ, 130 thông báo, 20 phút sử dụng ứng dụng, một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, và 6 giờ theo dõi giấc ngủ trong chu kỳ 32 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 32 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm kết nối mạng di động khi có nhu cầu và 24 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 32 giờ. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\n9. Bài tập được thử nghiệm khi không ghép đôi với iPhone và có bật cảm biến nhịp tim trong suốt các buổi tập luyện chạy bộ ngoài trời. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) phiên bản tiền sản xuất; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\n10. Thời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      114,
+      "8"
+     ],
+     [
+      154,
+      "8"
+     ],
+     [
+      193,
+      "9"
+     ],
+     [
+      241,
+      "10"
+     ]
+    ]
    }
   },
   {
@@ -81,7 +169,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video Lên đến 30 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -93,7 +195,8 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#004",
     "cau_trich_cua_nhan": "Công nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz",
-    "van_ban_doan": "Dynamic Island\nMàn hình Luôn Bật\nCông nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz\nMàn hình HDR\nTrue Tone\nDải màu rộng (P3)\nHaptic Touch"
+    "van_ban_doan": "Dynamic Island\nMàn hình Luôn Bật\nCông nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz\nMàn hình HDR\nTrue Tone\nDải màu rộng (P3)\nHaptic Touch",
+    "dau": []
    }
   },
   {
@@ -105,7 +208,17 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#007",
     "cau_trich_cua_nhan": "Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529",
-    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\niPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\nApple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence ."
+    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\n3. iPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\n4. Apple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence .",
+    "dau": [
+     [
+      40,
+      "3"
+     ],
+     [
+      469,
+      "4"
+     ]
+    ]
    }
   },
   {
@@ -117,7 +230,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video Lên đến 30 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -129,7 +256,17 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#007",
     "cau_trich_cua_nhan": "Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529",
-    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\niPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\nApple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence ."
+    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\n3. iPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\n4. Apple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence .",
+    "dau": [
+     [
+      40,
+      "3"
+     ],
+     [
+      469,
+      "4"
+     ]
+    ]
    }
   },
   {
@@ -141,7 +278,8 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#005",
     "cau_trich_cua_nhan": "độ sáng đỉnh 3000 nit (ngoài trời)",
-    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay"
+    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay",
+    "dau": []
    }
   },
   {
@@ -153,7 +291,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video Lên đến 30 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -165,7 +317,8 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#005",
     "cau_trich_cua_nhan": "độ sáng đỉnh 3000 nit (ngoài trời)",
-    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay"
+    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay",
+    "dau": []
    }
   },
   {
@@ -177,7 +330,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Sạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -189,7 +356,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video (trực tuyến) Lên đến 27 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -201,7 +382,17 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#007",
     "cau_trich_cua_nhan": "Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529",
-    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\niPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\nApple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence ."
+    "van_ban_doan": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\n3. iPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\n4. Apple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence .",
+    "dau": [
+     [
+      40,
+      "3"
+     ],
+     [
+      469,
+      "4"
+     ]
+    ]
    }
   },
   {
@@ -213,7 +404,8 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#005",
     "cau_trich_cua_nhan": "độ sáng đỉnh 3000 nit (ngoài trời)",
-    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay"
+    "van_ban_doan": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay",
+    "dau": []
    }
   },
   {
@@ -225,7 +417,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video Lên đến 30 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -237,7 +443,8 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#009",
     "cau_trich_cua_nhan": "Telephoto 2x chất lượng quang học",
-    "van_ban_doan": "Hệ thống camera 48MP Dual Fusion\n48MP Fusion Main: 26 mm, khẩu độ ƒ/1.6, chống rung quang học dịch chuyển cảm biến, Focus Pixels 100%, hỗ trợ ảnh có độ phân giải siêu cao (24MP và 48MP)\nĐồng thời hỗ trợ Telephoto 2x chất lượng quang học 12MP: 52mm, khẩu độ ƒ/1.6, chống rung quang học dịch chuyển cảm biến, Focus Pixels 100%\n48MP Fusion Ultra Wide: 13 mm, khẩu độ ƒ/2.2 và trường ảnh 120°, Hybrid Focus Pixels, hỗ trợ ảnh có độ phân giải siêu cao (24MP và 48MP)\nĐộ phóng đại quang học 2x, độ thu nhỏ quang học 2x; phạm vi thu phóng quang học 4x\nĐộ thu phóng kỹ thuật số lên đến 10x"
+    "van_ban_doan": "Hệ thống camera 48MP Dual Fusion\n48MP Fusion Main: 26 mm, khẩu độ ƒ/1.6, chống rung quang học dịch chuyển cảm biến, Focus Pixels 100%, hỗ trợ ảnh có độ phân giải siêu cao (24MP và 48MP)\nĐồng thời hỗ trợ Telephoto 2x chất lượng quang học 12MP: 52mm, khẩu độ ƒ/1.6, chống rung quang học dịch chuyển cảm biến, Focus Pixels 100%\n48MP Fusion Ultra Wide: 13 mm, khẩu độ ƒ/2.2 và trường ảnh 120°, Hybrid Focus Pixels, hỗ trợ ảnh có độ phân giải siêu cao (24MP và 48MP)\nĐộ phóng đại quang học 2x, độ thu nhỏ quang học 2x; phạm vi thu phóng quang học 4x\nĐộ thu phóng kỹ thuật số lên đến 10x",
+    "dau": []
    }
   },
   {
@@ -249,7 +456,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Thời gian xem video Lên đến 30 giờ",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -261,7 +482,21 @@
    "bang_chung": {
     "ma_doan": "dt-apple-iphone17#016",
     "cau_trich_cua_nhan": "Sạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C",
-    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+    "van_ban_doan": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\n5. Tất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\n6. Sạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.",
+    "dau": [
+     [
+      17,
+      "5"
+     ],
+     [
+      179,
+      "6"
+     ],
+     [
+      276,
+      "6"
+     ]
+    ]
    }
   },
   {
@@ -273,7 +508,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Pin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -285,7 +526,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#004",
     "cau_trich_cua_nhan": "Màn hình 6.83\" bảo vệ mắt\ncùng tần số quét 120Hz",
-    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\nKích hoạt trong chế độ Game Turbo"
+    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\n** Kích hoạt trong chế độ Game Turbo",
+    "dau": [
+     [
+      324,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -297,7 +544,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Pin Xiaomi Surge 5500mAh (thông thường)",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -309,7 +562,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#004",
     "cau_trich_cua_nhan": "Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình",
-    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\nKích hoạt trong chế độ Game Turbo"
+    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\n** Kích hoạt trong chế độ Game Turbo",
+    "dau": [
+     [
+      324,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -321,7 +580,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Pin Xiaomi Surge 5500mAh (thông thường)",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -333,7 +598,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Sạc nhanh HyperCharge 67W",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -345,7 +616,8 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#022",
     "cau_trich_cua_nhan": "Pin bền bỉ 5500mAh (typ)",
-    "van_ban_doan": "Gold Collection\nViền siêu mỏng ở cả bốn cạnh\nMàn hình 6.83\" bảo vệ mắt\ncùng tần số quét 120Hz\nVận hành trên Xiaomi HyperOS\nSạc nhanh HyperCharge 67W\nPin bền bỉ 5500mAh (typ)\nLuôn kết nối với Xiaomi Astral Communication\nMediaTek Dimensity 8400-Ultra\nTận hưởng 24 tháng bảo hành chính hãng\nMột lần thay màn hình miễn phí\ntrong vòng 6 tháng\nĐặc quyền:\nđiện thoại dự phòng\ntrong suốt 24 tháng bảo hành\nDịch vụ khách hàng VIP\nđộc quyền trong 24 tháng\nHệ thống thấu kính chuyên nghiệp của Leica\nMang những tuyệt tác\nđến gần hơn"
+    "van_ban_doan": "Gold Collection\nViền siêu mỏng ở cả bốn cạnh\nMàn hình 6.83\" bảo vệ mắt\ncùng tần số quét 120Hz\nVận hành trên Xiaomi HyperOS\nSạc nhanh HyperCharge 67W\nPin bền bỉ 5500mAh (typ)\nLuôn kết nối với Xiaomi Astral Communication\nMediaTek Dimensity 8400-Ultra\nTận hưởng 24 tháng bảo hành chính hãng\nMột lần thay màn hình miễn phí\ntrong vòng 6 tháng\nĐặc quyền:\nđiện thoại dự phòng\ntrong suốt 24 tháng bảo hành\nDịch vụ khách hàng VIP\nđộc quyền trong 24 tháng\nHệ thống thấu kính chuyên nghiệp của Leica\nMang những tuyệt tác\nđến gần hơn",
+    "dau": []
    }
   },
   {
@@ -357,7 +629,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Pin Xiaomi Surge 5500mAh (thông thường)",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -369,7 +647,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#005",
     "cau_trich_cua_nhan": "Sạc nhanh HyperCharge 67W",
-    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích."
+    "van_ban_doan": "Màn hình\nChứng nhận mức ánh sáng xanh thấp (Giải pháp phần cứng) của TÜV RheinlandChứng nhận không nhấp nháy của TÜV RheinlandChứng nhận Thân thiện với nhịp sinh học con người của TÜV Rheinland\nPin và sạc\nPin Xiaomi Surge 5500mAh (thông thường) Sạc nhanh HyperCharge 67WHỗ trợ PD3.0 / PD2.0 Cổng sạc USB-C\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.\nCổng USB-C chỉ được thiết kế cho các thiết bị kỹ thuật số; sử dụng cổng này với các thiết bị không phải là thiết bị kỹ thuật số có thể gây ra sự không tương thích.",
+    "dau": [
+     [
+      305,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -381,7 +665,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#004",
     "cau_trich_cua_nhan": "Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình",
-    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\nKích hoạt trong chế độ Game Turbo"
+    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\n** Kích hoạt trong chế độ Game Turbo",
+    "dau": [
+     [
+      324,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -393,7 +683,13 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#004",
     "cau_trich_cua_nhan": "Màn hình 6.83\" bảo vệ mắt cùng tần số quét 120Hz",
-    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\nKích hoạt trong chế độ Game Turbo"
+    "van_ban_doan": "Màn hình\nMàn hình 6.83\" bảo vệ mắt cùng tần số quét 120HzMàn hình phẳng Corning® Gorilla® Glass® 7i Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình Chất liệu: AMOLEDĐộ phân giải: 2772 x 1280, 447ppi Tần số quét: Lên đến 120Hz Tốc độ lấy mẫu cảm ứng: Tốc độ lấy mẫu cảm ứng 480Hz, tốc độ lấy mẫu cảm ứng tức thì 2.560Hz Gam màu: DCI-P3 Độ sâu màu: 68 tỷ màu Điều chỉnh cường độ sáng: Lên đến 3840Hz PWMMàu sắc gốc PRO | Pro HDR | Công nghệ cảm ứng ướtHDR10+Công nghệ Dolby Vision®\n** Kích hoạt trong chế độ Game Turbo",
+    "dau": [
+     [
+      324,
+      "**"
+     ]
+    ]
    }
   },
   {
@@ -405,7 +701,25 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#047",
     "cau_trich_cua_nhan": "Sạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%",
-    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\nPin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nTất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn."
+    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\n13. Pin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n14. Tất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n15. Bộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.",
+    "dau": [
+     [
+      273,
+      "13"
+     ],
+     [
+      307,
+      "14"
+     ],
+     [
+      333,
+      "15"
+     ],
+     [
+      354,
+      "14"
+     ]
+    ]
    }
   },
   {
@@ -417,7 +731,25 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#047",
     "cau_trich_cua_nhan": "Tối đa 13,19 giờ\nSử dụng liên tục",
-    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\nPin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nTất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn."
+    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\n13. Pin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n14. Tất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n15. Bộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.",
+    "dau": [
+     [
+      273,
+      "13"
+     ],
+     [
+      307,
+      "14"
+     ],
+     [
+      333,
+      "15"
+     ],
+     [
+      354,
+      "14"
+     ]
+    ]
    }
   },
   {
@@ -429,7 +761,25 @@
    "bang_chung": {
     "ma_doan": "dt-xiaomi-15t#047",
     "cau_trich_cua_nhan": "50 phút sạc đầy 100%",
-    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\nPin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nTất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\nBộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn."
+    "van_ban_doan": "Thời lượng pin hàng đầu\nNhờ sở hữu pin có dung lượng pin lớn nhất trong dòng Xiaomi T nên điện thoại duy trì được thời gian sử dụng dài trong một thiết kế thanh mảnh. Được trang bị Hệ thống quản lý pin Xiaomi Surge, đảm bảo bền bỉ và an tâm về lâu dài.\n≥80%\n1600 chu kỳ sạc\nTối đa 13,19 giờ\nSử dụng liên tục\nSạc nhanh HyperCharge 67W\n50 phút sạc đầy 100%\nHệ thống Xiaomi 3D IceLoop\n13. Pin vẫn giữ được mức dung lượng ≥80% sau 1600 chu kỳ sạc trong điều kiện phòng thí nghiệm tiêu chuẩn. Dữ liệu được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo môi trường thử nghiệm, phiên bản phần mềm và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n14. Tất cả dữ liệu liên quan đến việc sạc pin và thời lượng pin được trình bày trên trang này đều được lấy từ Phòng thí nghiệm nội bộ của Xiaomi. Kết quả thực tế có thể sẽ khác tùy theo sự khác biệt về phiên bản phần mềm, môi trường và dòng điện thoại và có thể không phản ánh sản phẩm thực tế.\n15. Bộ sạc không bao gồm trong hộp. Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.",
+    "dau": [
+     [
+      273,
+      "13"
+     ],
+     [
+      307,
+      "14"
+     ],
+     [
+      333,
+      "15"
+     ],
+     [
+      354,
+      "14"
+     ]
+    ]
    }
   },
   {
@@ -441,7 +791,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -453,7 +804,13 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#038",
     "cau_trich_cua_nhan": "Với tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy.",
-    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\nMột số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\nVới tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\nIP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\nKhông khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\nHộp sạc được cung cấp để sạc Galaxy Buds3 Pro."
+    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\n33. Một số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\n34. Với tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\n35. IP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\n36. Không khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\n37. Hộp sạc được cung cấp để sạc Galaxy Buds3 Pro.",
+    "dau": [
+     [
+      109,
+      "33, 34, 35, 36, 37"
+     ]
+    ]
    }
   },
   {
@@ -465,7 +822,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -477,7 +835,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Dung lượng pin tai nghe (mAh, Typical) 50",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -487,9 +846,10 @@
    "tuyen_bo": "Galaxy Buds3 Pro cho thời gian phát nhạc lên tới 26 giờ ở chế độ bật ANC",
    "thuoc_tinh_tach_tay": "thoi_luong_pin",
    "bang_chung": {
-    "ma_doan": "tn-samsung-buds3pro#044",
-    "cau_trich_cua_nhan": "Tổng thời gian phát nhạc (Giờ, bật ANC) Lên đến 26",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "ma_doan": "tn-samsung-buds3pro#042",
+    "cau_trich_cua_nhan": "Đến 6,0/26 giờ (Tính năng ANC Bật)",
+    "van_ban_doan": "Âm Thanh\nBlade Lights\nsupport\nnot support\nThời Gian Phát\nĐến 7,0/30 giờ\n(Tính năng ANC Tắt)\nĐến 6,0/26 giờ\n(Tính năng ANC Bật)\nĐến 6,0/30 giờ\n(Tính năng ANC Tắt)\nĐến 5/24 giờ\n(Tính năng ANC Bật)\nĐến 8,5/30 giờ\n(Tính năng ANC Tắt)\nĐến 6,0/21 giờ\n(Tính năng ANC Bật)\nGalaxy Watch Ultra\nCHUYỂN ĐẾN GALAXY WATCH ULTRA\nGalaxy Buds3\nCHUYỂN ĐẾN GALAXY BUDS3\nGalaxy S25 Ultra\nCHUYỂN ĐẾN GALAXY S25 ULTRA\nC C\nThông số kỹ thuật\nThu gọn\nTổng quan\nPhiên bản Bluetooth\nBluetooth v5.4\nTrọng lượng tai nghe (g)\n5.4\nÂm thanh và Video\nSố lượng MIC\n6\nÂm thanh môi trường\nCó\nChống ồn chủ động\nCó\n360 Audio\nCó",
+    "dau": []
    }
   },
   {
@@ -501,7 +861,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Tổng thời gian phát nhạc (Giờ, bật ANC) Lên đến 26",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -513,7 +874,13 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#038",
     "cau_trich_cua_nhan": "BẬT Tính năng ANC Đến 6 / 26 giờ",
-    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\nMột số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\nVới tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\nIP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\nKhông khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\nHộp sạc được cung cấp để sạc Galaxy Buds3 Pro."
+    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\n33. Một số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\n34. Với tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\n35. IP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\n36. Không khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\n37. Hộp sạc được cung cấp để sạc Galaxy Buds3 Pro.",
+    "dau": [
+     [
+      109,
+      "33, 34, 35, 36, 37"
+     ]
+    ]
    }
   },
   {
@@ -525,7 +892,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -537,7 +905,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -549,7 +918,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Tổng thời gian phát nhạc (Giờ, bật ANC) Lên đến 26",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -569,7 +939,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   },
   {
@@ -581,7 +952,13 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#038",
     "cau_trich_cua_nhan": "BẬT Tính năng ANC Đến 6 / 26 giờ",
-    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\nMột số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\nVới tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\nIP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\nKhông khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\nHộp sạc được cung cấp để sạc Galaxy Buds3 Pro."
+    "van_ban_doan": "Kết nối liên tục\nGiữ cho âm nhạc và âm thanh của bạn luôn tuôn chảy, bất cứ khi nào và bất cứ nơi nào bạn đi.\nThời gian phát\nTắt Tính năng ANC\nĐến\n7\n/\n30\ngiờ\nBẬT Tính năng ANC\nĐến\n6\n/\n26\ngiờ\n33. Một số nội dung có thể phải trả thêm phí. Bạn cần đăng nhập Samsung Account để sử dụng Samsung Health.\n34. Với tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy. Dựa trên thử nghiệm nội bộ. Thời gian phát được kiểm tra bằng cách ghép nối Galaxy Buds3 Pro ở giai đoạn tiền sản xuất với điện thoại thông minh Galaxy mới được phát hành gần đây với các cài đặt mặc định. Thời lượng pin thực tế có thể thay đổi và phụ thuộc vào điều kiện sử dụng, cài đặt, số lần sạc, cường độ tín hiệu Bluetooth và các yếu tố khác. 'Thời gian phát' là khi Galaxy Buds3 Pro được kết nối với điện thoại, phát nhạc trực tuyến. Thời gian phát thực tế có thể thay đổi tùy theo các cài đặt.\n35. IP57 dựa trên các điều kiện thử nghiệm ngâm ở độ sâu 1 mét nước ngọt trong tối đa 30 phút.\n36. Không khuyến cáo sử dụng khi tắm biển hoặc bể bơi. Hộp sạc không có khả năng kháng nước. Nếu tai nghe bị hỏng, chúng không được đảm bảo khả năng kháng nước. Nếu tai nghe hoặc tay của bạn bị ướt, chúng phải được làm khô hoàn toàn trước khi cầm vào hoặc đặt vào hộp sạc. Nếu đặt vào hộp sạc mà không được làm khô, tai nghe có thể bị hỏng.\n37. Hộp sạc được cung cấp để sạc Galaxy Buds3 Pro.",
+    "dau": [
+     [
+      109,
+      "33, 34, 35, 36, 37"
+     ]
+    ]
    }
   },
   {
@@ -593,7 +970,8 @@
    "bang_chung": {
     "ma_doan": "tn-samsung-buds3pro#044",
     "cau_trich_cua_nhan": "Chuẩn IP57",
-    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR"
+    "van_ban_doan": "Chuẩn IP57\nThời gian sử dụng (bật ANC)\nThời gian đàm thoại (Giờ, bật ANC)\nLên đến 4.5\nTổng thời gian đàm thoại (Giờ, bật ANC)\nLên đến 20\nThời gian phát nhạc (bật ANC)\nLên đến 6\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 26\nThời lượng sử dụng (tắt ANC)\nThời gian đàm thoại (Giờ, tắt ANC)\nLên đến 5\nTổng thời gian đàm thoại (Giờ, tắt ANC)\nLên đến 22\nThời gian phát nhạc (Giờ, tắt ANC)\nLên đến 7\nTổng thời gian phát nhạc (Giờ, bật ANC)\nLên đến 30\nPin\nDung lượng pin tai nghe (mAh, Typical)\n50\nDung lượng pin hộp sạc (mAh, Typical)\n515\nDịch vụ và Ứng dụng\nBixby Voice Wake-up\nCó\nThông tin SAR",
+    "dau": []
    }
   }
  ],
