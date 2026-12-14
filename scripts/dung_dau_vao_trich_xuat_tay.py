@@ -6,7 +6,7 @@ data/nhan/chinh.jsonl), từ vựng điều kiện theo nhóm và thuộc tính,
 Dùng: python scripts/dung_dau_vao_trich_xuat_tay.py data/nhan/dau_vao_trich_xuat_tay.json
 """
 from pathlib import Path
-import json, sys, unicodedata
+import difflib, json, re, sys, unicodedata
 GOC = str(Path(__file__).resolve().parents[1]) + '/'
 sys.path.insert(0, GOC + 'src')
 from kiemchung import trich_xuat as tx, truy_hoi
@@ -22,22 +22,56 @@ for f in ('data/nhan/thu_luot2.jsonl', 'data/nhan/chinh.jsonl'):
         if l.strip():
             r = json.loads(l); nhan[r['id']] = r
 doan_cache = {}
+def danh_so(r):
+    """(văn bản đoạn, dau): như truy_hoi.doc_doan (noi_dung rồi các chu_thich, nối bằng xuống dòng), nhưng chú thích có ký hiệu
+    ("14. ...", "** ...") và dau = [[vị trí trong noi_dung, "14"], ...] là chỗ ký hiệu chú thích (số, "*", "†") đã bị bỏ khỏi noi_dung
+    so với noi_dung_goc. Ghép được ký hiệu với chú thích khi số ký hiệu khác nhau bằng số chú thích; không thì chú thích giữ nguyên."""
+    nd, goc, ct = r['noi_dung'], r.get('noi_dung_goc') or r['noi_dung'], r.get('chu_thich') or []
+    dau = []
+    for op, a1, b1, c1, d1 in difflib.SequenceMatcher(None, goc, nd, autojunk=False).get_opcodes():
+        if op == 'equal':
+            continue
+        bo, them = goc[a1:b1], nd[c1:d1]
+        if op == 'insert' or them.strip() or not re.fullmatch(r'[\d*†‡,\s]+', bo):
+            return '\n'.join([nd, *ct]), []
+        dau += [[c1, k] for k in re.findall(r'\d+|\*+|†|‡', bo)]
+    so = sorted({k for _, k in dau if k.isdigit()}, key=int)
+    ky = list(dict.fromkeys(k for _, k in dau if not k.isdigit()))
+    nhan = so if so and len(so) == len(ct) else ky if not so and len(ky) == len(ct) else None
+    if nhan:
+        ct = [f'{s}. {c}' if s.isdigit() else f'{s} {c}' for s, c in zip(nhan, ct)]
+    gop = {}   # nhiều ký hiệu cùng một chỗ ("33, 34, 35") hiện thành một dấu
+    for vt, k in dau:
+        gop.setdefault(vt, []).append(k)
+    return '\n'.join([nd, *ct]), [[vt, ', '.join(ks)] for vt, ks in gop.items()]
 def doan(mm):
     if mm not in doan_cache:
-        doan_cache[mm] = dict(truy_hoi.doc_doan(mm))
+        doan_cache[mm] = {}
+        for l in open(GOC + f'data/nguon/{mm}/doan.jsonl', encoding='utf-8'):
+            if l.strip():
+                r = json.loads(l); doan_cache[mm][r['id']] = danh_so(r)
+        assert set(doan_cache[mm]) == {m for m, _ in truy_hoi.doc_doan(mm)}
     return doan_cache[mm]
 nfc = lambda s: ' '.join(unicodedata.normalize('NFC', s or '').split())
+# Câu người thực hiện chọn dòng trích khác câu trích đầu của nhãn (mã đoạn phải nằm trong bằng chứng của nhãn).
+# tb-00047: bảng thông số #044 có dòng ghi nhầm "bật ANC … 30" ngay cạnh dòng 26 giờ, nên trích ở bảng so sánh #042 (14/12/2026).
+CHON_DOAN = {'tb-00047': ('tn-samsung-buds3pro#042', 'Đến 6,0/26 giờ (Tính năng ANC Bật)')}
 ra, tu_vung = [], {}
 for i in mau:
     t = tb[i]; n = nhan[i]; nhom = tx.nhom_cua_mau(t['ma_mau'])
     bc = None
     trich = n.get('trich') or ''
-    for ma in n.get('bang_chung') or []:
-        vb = doan(t['ma_mau']).get(ma)
+    if i in CHON_DOAN:
+        ma, cau = CHON_DOAN[i]
+        vb, so_ct = doan(t['ma_mau'])[ma]
+        assert ma in (n.get('bang_chung') or []) and nfc(cau) in nfc(vb), i
+        bc = {'ma_doan': ma, 'cau_trich_cua_nhan': cau, 'van_ban_doan': vb, 'dau': so_ct}
+    for ma in ([] if bc else n.get('bang_chung') or []):
+        vb, so_ct = doan(t['ma_mau']).get(ma) or (None, [])
         # câu trích của nhãn có thể nối nhiều câu bằng " | "; lấy đoạn đầu tiên chứa phần đầu
         dau = nfc(trich.split(' | ')[0])
         if vb and dau and dau[:40] in nfc(vb):
-            bc = {'ma_doan': ma, 'cau_trich_cua_nhan': trich.split(' | ')[0], 'van_ban_doan': vb}
+            bc = {'ma_doan': ma, 'cau_trich_cua_nhan': trich.split(' | ')[0], 'van_ban_doan': vb, 'dau': so_ct}
             break
     ra.append({'id': i, 'ma_mau': t['ma_mau'], 'nhom': nhom, 'tuyen_bo': t['tuyen_bo'], 'thuoc_tinh_tach_tay': t['thuoc_tinh'],
                'bang_chung': bc})

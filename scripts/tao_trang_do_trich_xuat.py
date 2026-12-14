@@ -62,8 +62,11 @@ def don_vi_cua_tu_vung(tu_vung):
     return list(dict.fromkeys(ds))
 
 
-def nap_du_lieu(dau_vao, nhap):
-    """(dữ liệu nhúng, danh sách cảnh báo). nhap: các dòng bản nháp. Mã không có trong đầu vào là lỗi (ValueError)."""
+def nap_du_lieu(dau_vao, nhap, nhap_cu=None):
+    """(dữ liệu nhúng, danh sách cảnh báo). nhap: các dòng bản nháp. Mã không có trong đầu vào là lỗi (ValueError).
+
+    nhap_cu: các dòng bản nháp mà trang đang dùng trước đây (tùy chọn). Câu nào có bản nháp đổi so với bản cũ thì nhúng thêm
+    "nhap_cu" (hai phiếu cũ); lúc nạp phần đã dò, ô nào người dò chưa sửa (còn bằng bản cũ) thì trang lấy theo bản nháp mới."""
     ma = [t["id"] for t in dau_vao["tuyen_bo"]]
     if len(set(ma)) != len(ma):
         raise ValueError("đầu vào có mã tuyên bố trùng")
@@ -93,7 +96,14 @@ def nap_du_lieu(dau_vao, nhap):
                    # cờ "nên xem kỹ": bản nháp tự ghi phan_van; bản nháp cũ không có khóa này thì cứ có ghi chú là gắn cờ
                    "phan_van": bool(d.get("phan_van", bool(d.get("ghi_chu"))))}
         nhap_tb["ky"] = _ky(nhap_tb)
-        cac_tb.append({**t, "nhap": nhap_tb})
+        tb = {**t, "nhap": nhap_tb}
+        cu = (nhap_cu or {}).get(t["id"])
+        if cu is not None:
+            phieu_cu = {"tuyen_bo": chuan_phieu(cu.get("tuyen_bo"), t["ma_mau"]),
+                        "bang_chung": chuan_phieu(cu.get("bang_chung"), t["ma_mau"], bc["ma_doan"]) if bc else None}
+            if phieu_cu != {k: nhap_tb[k] for k in phieu_cu}:
+                tb["nhap_cu"] = phieu_cu
+        cac_tb.append(tb)
     du_lieu = {"trang": {"khoa": KHOA_LUU, "tep_xuat": TEP_XUAT, "nghi_ms": NGHI_MS, "so_cau": len(cac_tb)},
                "kieu_gia_tri": dau_vao["kieu_gia_tri"], "tu_vung": dau_vao["tu_vung"],
                "don_vi": don_vi_cua_tu_vung(dau_vao["tu_vung"]), "tuyen_bo": cac_tb}
@@ -375,7 +385,11 @@ function timDong(nd, dong) {
   if (!t.trim()) return null;
   let i = nd.indexOf(t), d = t;
   if (i < 0) { d = t.trim(); i = nd.indexOf(d); }
-  return i < 0 ? null : [i, i + d.length];
+  if (i < 0) {   // trang web tách một dòng thông số thành nhiều dòng: chỗ ghép bằng dấu cách hay xuống dòng đều tìm được
+    const m = new RegExp(t.trim().split(/\s+/).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')).exec(nd);
+    return m ? [m.index, m.index + m[0].length] : null;
+  }
+  return [i, i + d.length];
 }
 // Cắt văn bản đoạn thành mảnh {chu, mark} và {dau} (số chú thích dau = [[vị trí, "12"], ...]); ghép các {chu} lại luôn được đúng văn bản.
 function chiaDoan(nd, dau, vung) {
@@ -396,6 +410,21 @@ function chiaDoan(nd, dau, vung) {
 // S21 của trang gán nhãn: không thao tác quá nghiMs thì thời gian cộng vào ms_nghi thay vì ms.
 const quaNghi = (bayGio, hoatDongCuoi, nghiMs) => bayGio - hoatDongCuoi > nghiMs;
 function congGio(r, dt, nghi) { if (nghi) r.ms_nghi += dt; else r.ms += dt; }
+// Bản nháp đổi: ô người dò chưa sửa (còn bằng bản nháp cũ) lấy theo bản mới; ô đã sửa giữ nguyên. Trả số ô đã cập nhật.
+function capNhatOChuaSua(w, cu, moi) {
+  const bang = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  let n = 0;
+  for (const k of Object.keys(moi)) {
+    if (k === 'dk' || bang(w[k], moi[k]) || !bang(w[k], cu[k])) continue;
+    w[k] = moi[k]; n++;
+  }
+  for (const k of new Set([...Object.keys(cu.dk), ...Object.keys(moi.dk)])) {
+    if (bang(w.dk[k], moi.dk[k]) || !bang(w.dk[k], cu.dk[k])) continue;
+    if (moi.dk[k] === undefined) delete w.dk[k]; else w.dk[k] = moi.dk[k];
+    n++;
+  }
+  return n;
+}
 /* <<< LOGIC */
 
 const $ = (id) => document.getElementById(id);
@@ -409,10 +438,12 @@ function el(tag, cls, text) {
 /* ---------- Trạng thái, lưu và nạp ---------- */
 
 const state = { idx: 0, tamDung: false, ban_ghi: {} };
-let luuOk = true, lanLuu = 0, chuaLuuGio = false, canhBaoNap = '', doiNhap = [];
+let luuOk = true, lanLuu = 0, chuaLuuGio = false, canhBaoNap = '', doiNhap = [], soCapNhat = 0;
 function banGhiMoi(tb) {
   const n = tb.nhap;
-  return { w: { tuyen_bo: wTuPhieu(n.tuyen_bo), bang_chung: n.bang_chung ? wTuPhieu(n.bang_chung) : null }, da_do: false, ms: 0, ms_nghi: 0, ky: n.ky };
+  const phieu = () => ({ tuyen_bo: wTuPhieu(n.tuyen_bo), bang_chung: n.bang_chung ? wTuPhieu(n.bang_chung) : null });
+  // goc: bản nháp mà bản làm việc dựa vào; bản nháp đổi thì so với goc để biết ô nào người dò chưa sửa
+  return { w: phieu(), goc: phieu(), da_do: false, ms: 0, ms_nghi: 0, ky: n.ky };
 }
 function bg(i) {
   const tb = TB[i];
@@ -445,12 +476,25 @@ function nap() {
       if (!x || typeof x !== 'object' || !coW(x.w && x.w.tuyen_bo) || (tb.nhap.bang_chung && !coW(x.w.bang_chung))) continue;
       const m = banGhiMoi(tb);
       m.w.tuyen_bo = x.w.tuyen_bo;
-      if (tb.nhap.bang_chung) m.w.bang_chung = x.w.bang_chung;
+      if (tb.nhap.bang_chung) {
+        m.w.bang_chung = x.w.bang_chung;
+        m.w.bang_chung.ma_doan = tb.nhap.bang_chung.ma_doan;   // mã đoạn chỉ đọc: luôn theo đầu vào, kể cả khi đổi đoạn trích
+        // dòng cũ không còn nằm trong đoạn (đoạn trích đã đổi) thì lấy dòng của bản nháp mới
+        const vb = tb.bang_chung && tb.bang_chung.van_ban_doan;
+        if (vb && !timDong(vb, m.w.bang_chung.dong) && timDong(vb, tb.nhap.bang_chung.dong)) { m.w.bang_chung.dong = tb.nhap.bang_chung.dong; soCapNhat++; }
+      }
       m.da_do = !!x.da_do;
       m.ms = Number.isFinite(x.ms) && x.ms > 0 ? x.ms : 0;
       m.ms_nghi = Number.isFinite(x.ms_nghi) && x.ms_nghi > 0 ? x.ms_nghi : 0;
       m.ky = typeof x.ky === 'string' ? x.ky : tb.nhap.ky;
-      if (m.ky !== tb.nhap.ky) { doiNhap.push(tb.id); m.ky = tb.nhap.ky; }
+      if (m.ky !== tb.nhap.ky) {
+        doiNhap.push(tb.id); m.ky = tb.nhap.ky;
+        for (const phia of ['tuyen_bo', 'bang_chung']) {
+          if (!tb.nhap[phia]) continue;
+          const cu = x.goc && coW(x.goc[phia]) ? x.goc[phia] : tb.nhap_cu && tb.nhap_cu[phia] ? wTuPhieu(tb.nhap_cu[phia]) : null;
+          if (cu) soCapNhat += capNhatOChuaSua(m.w[phia], cu, wTuPhieu(tb.nhap[phia]));
+        }
+      }
       state.ban_ghi[tb.id] = m;
     }
   } catch (e) {
@@ -465,7 +509,7 @@ function capNhatCanhBao() {
   o.textContent = t.join(' ');
   const n = $('canh-bao-nhap');
   n.hidden = !doiNhap.length;
-  n.textContent = doiNhap.length ? 'Bản nháp của ' + doiNhap.length + ' câu đã đổi so với lúc bạn bắt đầu dò (' + doiNhap.join(', ') + '). Các sửa cũ của bạn được giữ; ô tô màu tính theo bản nháp mới.' : '';
+  n.textContent = doiNhap.length ? 'Bản nháp của ' + doiNhap.length + ' câu đã đổi so với lúc bạn bắt đầu dò (' + doiNhap.join(', ') + '). ' + (soCapNhat ? soCapNhat + ' ô bạn chưa sửa đã lấy theo bản nháp mới; ' : '') + 'các ô bạn đã sửa được giữ.' : '';
 }
 
 /* ---------- Đồng hồ ---------- */
@@ -851,11 +895,13 @@ def main(argv=None):
     ap.add_argument("--vao", type=Path, required=True, help="tệp JSON đầu vào (tuyen_bo, tu_vung, kieu_gia_tri)")
     ap.add_argument("--nhap", type=Path, required=True, help="bản nháp JSONL (id, tuyen_bo, bang_chung, ghi_chu)")
     ap.add_argument("--ra", type=Path, required=True, help="đường dẫn HTML sinh ra")
+    ap.add_argument("--nhap-cu", type=Path, help="bản nháp trang đang dùng trước đây: ô người dò chưa sửa sẽ lấy theo bản nháp mới")
     args = ap.parse_args(argv)
     with open(args.vao, encoding="utf-8-sig") as f:
         dau_vao = json.load(f)
     try:
-        du_lieu, canh_bao = nap_du_lieu(dau_vao, doc_jsonl(args.nhap))
+        nhap_cu = {d["id"]: d for d in doc_jsonl(args.nhap_cu)} if args.nhap_cu else None
+        du_lieu, canh_bao = nap_du_lieu(dau_vao, doc_jsonl(args.nhap), nhap_cu)
     except ValueError as e:
         sys.exit(str(e))
     for c in canh_bao:

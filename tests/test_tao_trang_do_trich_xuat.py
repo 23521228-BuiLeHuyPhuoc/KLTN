@@ -188,3 +188,41 @@ console.log(JSON.stringify({ vung, mang, ghep: mang.filter((m) => m.chu !== unde
     assert kq["ghep"] == VAN_BAN and kq["khong"] is None and kq["rong"] is None
     assert [m["mark"] for m in kq["mang"] if "chu" in m].count(True) == 1
     assert kq["mang"][1] == {"dau": "12"} and kq["mang"][-1] == {"dau": "*"}
+
+
+def test_nhap_cu_chi_nhung_cau_da_doi():
+    moi = [dict(NHAP[0], bang_chung=phieu(ma_doan="dh-a#009", dong="Sạc lên đến 80% trong khoảng 45 phút", kieu_gia_tri="khong_neu",
+                                           cum_kieu=None)), NHAP[1]]
+    du_lieu, _ = tr.nap_du_lieu(DAU_VAO, moi, {d["id"]: d for d in NHAP})
+    tb = {t["id"]: t for t in du_lieu["tuyen_bo"]}
+    assert tb["tb-1"]["nhap_cu"]["bang_chung"]["kieu_gia_tri"] == "toi_da"
+    assert "nhap_cu" not in tb["tb-2"] and "nhap_cu" not in tb["tb-3"]
+    assert "nhap_cu" not in tr.nap_du_lieu(DAU_VAO, NHAP)[0]["tuyen_bo"][0]
+
+
+@pytest.mark.skipif(NODE is None, reason="cần node")
+def test_cap_nhat_o_chua_sua(trang, tmp_path):
+    kq = chay_node(trang, tmp_path, """
+const cu = wTuPhieu(%s), moi = wTuPhieu(%s);
+const w = wTuPhieu(%s);
+w.gia_tri_chu = '50';                          // người dò đã sửa ô này
+const n = capNhatOChuaSua(w, cu, moi);
+console.log(JSON.stringify({ n, w }));
+""" % (json.dumps(phieu(kieu_gia_tri="khong_neu", cum_kieu=None), ensure_ascii=False),
+       json.dumps(phieu(gia_tri=40, dieu_kien={"hoat_dong": "binh_thuong"}), ensure_ascii=False),
+       json.dumps(phieu(kieu_gia_tri="khong_neu", cum_kieu=None), ensure_ascii=False)))
+    w = kq["w"]
+    assert w["kieu_gia_tri"] == "toi_da" and w["cum_kieu"] == "lên đến"   # chưa sửa: lấy bản mới
+    assert w["gia_tri_chu"] == "50"                                        # đã sửa: giữ
+    assert w["dk"] == {"hoat_dong": "binh_thuong"}                         # khóa cũ bỏ, khóa mới thêm
+    assert kq["n"] == 4
+
+
+@pytest.mark.skipif(NODE is None, reason="cần node")
+def test_tim_dong_ghep_qua_xuong_dong(trang, tmp_path):
+    kq = chay_node(trang, tmp_path, """
+const nd = 'Sạc nhanh HyperCharge 67W\\n50 phút sạc đầy 100% (x)\\nKhác';
+console.log(JSON.stringify([timDong(nd, 'Sạc nhanh HyperCharge 67W 50 phút sạc đầy 100% (x)'),
+                            timDong(nd, 'Sạc nhanh HyperCharge 67W\\n50 phút'), timDong(nd, 'không có')]));
+""")
+    assert kq[0] == [0, 50] and kq[1] == [0, 33] and kq[2] is None
