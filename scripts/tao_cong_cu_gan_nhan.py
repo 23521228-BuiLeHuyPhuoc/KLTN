@@ -31,6 +31,17 @@ ma_qc, cau_goc, llm_sinh, che_do, loai_bai, url_nguon, ghi_chu bỏ trống, kh�
 "Biến thể N/M"; thứ tự xáo trộn theo --seed-xao (mặc định 20261127). Tệp tải về cap_toi_thieu_nhan.jsonl (id thật),
 cau_hoi_nhan_cap.md (ghi "Biến thể N"). Mặc định ghi data/nhan/cong_cu_gan_nhan_cap.html, không ghi đè tệp đã có.
 
+Gán lại mù tập chính (Bước 32, đo kappa trong một người): --bo chinh --gan-lai-buoc32. 52 mã lấy từ khóa gan_lai_buoc32 của
+data/nhan/danh_sach_mau.json (chỉ có mã và thông tin chọn mẫu, không có nhãn; là tệp duy nhất dưới data/nhan mà script đọc),
+tuyên bố đọc từ data/tuyen_bo/chinh.jsonl, bài quảng cáo và đoạn tài liệu của mọi mẫu có trong 52 câu (cột phải vẫn hiện mọi đoạn
+của mẫu). Thứ tự xáo theo SEED_XAO_BUOC32 (phụ thuộc tập mã, không lộ mẫu hay tập). Khóa lưu gan_nhan_chinh_v2_buoc32 và
+gan_nhan_giao_dien_chinh_v2_buoc32 (không đè trang nào khác), bản ghi xuất ra có luot = 2, tệp tải về gan_lai.jsonl và
+cau_hoi_nhan_gan_lai.md, "Nhập lại" chỉ nhận mã có trong trang và luot = 2. Không nhúng nhãn nào, không đọc ket_qua/.
+Mặc định ghi data/nhan/cong_cu_gan_nhan_buoc32.html, không ghi đè tệp đã có.
+Chạy: .venv/Scripts/python.exe -X utf8 scripts/tao_cong_cu_gan_nhan.py --bo chinh --gan-lai-buoc32
+Kiểm: .venv/Scripts/python.exe -X utf8 scripts/kiem_nhan.py data/nhan/gan_lai.jsonl --gan-lai-buoc32
+    (kiem_nhan.py --gan-lai-buoc32: tuyên bố mặc định chinh.jsonl, lượt 2, chỉ kiểm đúng 52 mã của danh_sach_mau.json)
+
 Ranh giới của công cụ (giữ khi sửa):
 - Được hiện: nội dung hướng dẫn giống nhau cho mọi tuyên bố (cách làm, bảng D1-D6 kèm câu hỏi, ví dụ và mẫu câu, quy
   tắc hay dùng, toàn văn hướng dẫn), hoặc nội dung lọc theo nhóm sản phẩm (tiền tố ma_mau) và thuộc tính đã ghi sẵn
@@ -103,6 +114,11 @@ TEN_TEP_HOI = f"cau_hoi_nhan_luot{LUOT}.md"
 SEED_XAO = 20261102
 # Tập cặp tối thiểu (--bo cap): seed xáo thứ tự hiển thị; các trường tuyên bố bị bỏ trống trong dữ liệu nhúng để gán mù.
 SEED_XAO_CAP = 20261127
+# Gán lại mù tập chính (Bước 32): 52 mã của khóa gan_lai_buoc32 trong data/nhan/danh_sach_mau.json (tệp chỉ có mã và thông tin
+# chọn mẫu, không có nhãn); thứ tự xáo theo seed này, phụ thuộc tập mã chứ không phụ thuộc thứ tự trong tệp.
+TEP_DANH_SACH_MAU = GOC / "data" / "nhan" / "danh_sach_mau.json"
+KHOA_DANH_SACH_BUOC32 = "gan_lai_buoc32"
+SEED_XAO_BUOC32 = 20261215
 TRUONG_AN_CAP = ("ma_qc", "cau_goc", "llm_sinh", "che_do", "loai_bai", "url_nguon", "ghi_chu")
 NGHI_GIAY = 180  # S21: không thao tác quá chừng này giây thì đồng hồ dừng đếm
 MA_LOAI = ("bo_dieu_kien", "doi_dieu_kien", "doi_bo_phan", "doi_phien_ban", "doi_kieu_gia_tri", "doi_gia_tri")
@@ -317,13 +333,36 @@ def doc_tep_ma(duong):
     return ma
 
 
-def chon_va_xao(tuyen_bo, ma_chon, seed=SEED_XAO):
+def doc_ma_gan_lai_buoc32(duong=None):
+    """52 mã tuyên bố gán lại ở Bước 32: khóa gan_lai_buoc32 của data/nhan/danh_sach_mau.json (tệp duy nhất dưới data/nhan
+    mà trang này đọc; chỉ có mã và thông tin chọn mẫu, không có nhãn). Thiếu khóa, rỗng hoặc có mã lặp thì thoát."""
+    duong = Path(duong) if duong is not None else TEP_DANH_SACH_MAU
+    if not duong.exists():
+        sys.exit(f"thiếu tệp danh sách mẫu gán lại: {duong}")
+    ma = json.loads(duong.read_text(encoding="utf-8-sig")).get(KHOA_DANH_SACH_BUOC32)
+    if not isinstance(ma, list) or not ma or not all(isinstance(m, str) and m for m in ma):
+        sys.exit(f"{duong.name}: khóa {KHOA_DANH_SACH_BUOC32} phải là danh sách mã tuyên bố không rỗng")
+    lap = sorted({m for m in ma if ma.count(m) > 1})
+    if lap:
+        sys.exit(f"{duong.name}: mã lặp trong {KHOA_DANH_SACH_BUOC32}: {', '.join(lap)}")
+    return ma
+
+
+def cau_hinh_gan_lai_buoc32():
+    """Khóa lưu riêng (hậu tố _buoc32, không trùng khóa trang nào khác) và tên tệp tải về của trang gán lại Bước 32;
+    bản ghi xuất ra là lượt 2 của tập chính (lượt 1 là lần gán đầu ở Bước 20, 24)."""
+    return {"bo": "chinh", "nhan_bo": "gan_lai_buoc32",
+            "khoa_nhan": "gan_nhan_chinh_v2_buoc32", "khoa_giao_dien": "gan_nhan_giao_dien_chinh_v2_buoc32",
+            "tep_nhan": "gan_lai.jsonl", "tep_hoi": "cau_hoi_nhan_gan_lai.md"}
+
+
+def chon_va_xao(tuyen_bo, ma_chon, seed=SEED_XAO, ten_tep=None):
     """Các tuyên bố có mã trong ma_chon, thứ tự xáo trộn bằng random.Random(seed) trên danh sách đã xếp theo mã (nên chỉ phụ
     thuộc tập mã và seed). Mã không có trong tuyên bố thì thoát."""
     theo_ma = {t["id"]: t for t in tuyen_bo}
     la = sorted(set(ma_chon) - set(theo_ma))
     if la:
-        sys.exit(f"mã không có trong {TEP_TUYEN_BO.name}: {', '.join(la)}")
+        sys.exit(f"mã không có trong {ten_tep or TEP_TUYEN_BO.name}: {', '.join(la)}")
     ds = [theo_ma[m] for m in sorted(set(ma_chon))]
     random.Random(seed).shuffle(ds)
     return ds
@@ -1192,8 +1231,12 @@ def xao_cap(cac_cap, seed=SEED_XAO_CAP):
 
 
 def nap_du_lieu(luot=LUOT, ma_chon=None, seed_xao=SEED_XAO, *, bo="thu", tuyen_bo_tep=None, ma_mau=None,
-                seed_cap=SEED_XAO_CAP):
+                seed_cap=SEED_XAO_CAP, gan_lai=False, danh_sach_tep=None):
     """Dữ liệu nhúng vào HTML; thoát với thông báo rõ nếu thiếu tệp hoặc hướng dẫn sai cấu trúc.
+
+    bo="chinh", gan_lai=True (Bước 32): 52 mã của gan_lai_buoc32 (danh_sach_tep, mặc định danh_sach_mau.json) trong tuyen_bo_tep
+    (mặc định chinh.jsonl), không dùng ma_mau; xáo theo SEED_XAO_BUOC32; lượt 2; nạp bài và đoạn của mọi mẫu có trong các
+    tuyên bố đó. Không đọc tệp nào khác dưới data/nhan.
 
     luot: lượt gán của trang (khóa lưu, tên tệp tải về). ma_chon: nếu có, chỉ đưa các tuyên bố có mã này vào, thứ tự xáo
     trộn theo seed_xao; bài quảng cáo và đoạn tài liệu cũng chỉ của các tuyên bố đó. Không nhúng nhãn nào.
@@ -1242,8 +1285,14 @@ def nap_du_lieu(luot=LUOT, ma_chon=None, seed_xao=SEED_XAO, *, bo="thu", tuyen_b
     if bo == "chinh":
         if ma_chon is not None:
             sys.exit("--bo chinh không dùng --chon; chọn bộ bằng --ma-mau")
-        cau_hinh = cau_hinh_chinh(ma_mau)
-        luot = 1
+        if gan_lai:
+            if ma_mau is not None:
+                sys.exit("--gan-lai-buoc32 không dùng --ma-mau")
+            cau_hinh = cau_hinh_gan_lai_buoc32()
+            luot = 2
+        else:
+            cau_hinh = cau_hinh_chinh(ma_mau)
+            luot = 1
         tep = Path(tuyen_bo_tep) if tuyen_bo_tep is not None else TEP_TUYEN_BO_CHINH
         if not tep.is_file():
             sys.exit(f"thiếu tệp tuyên bố tập chính: {tep}")
@@ -1251,7 +1300,9 @@ def nap_du_lieu(luot=LUOT, ma_chon=None, seed_xao=SEED_XAO, *, bo="thu", tuyen_b
         cau_hinh = cau_hinh_luot(luot)
         tep = TEP_TUYEN_BO
     tuyen_bo = [{k: t.get(k, "") for k in TRUONG_TUYEN_BO} for t in doc_jsonl(tep)]
-    if bo == "chinh":
+    if bo == "chinh" and gan_lai:
+        tuyen_bo = chon_va_xao(tuyen_bo, doc_ma_gan_lai_buoc32(danh_sach_tep), SEED_XAO_BUOC32, tep.name)
+    elif bo == "chinh":
         tap_ma = set(ma_mau)
         tuyen_bo = sorted((t for t in tuyen_bo if t["ma_mau"] in tap_ma), key=lambda t: t["id"])
         if not tuyen_bo:
@@ -1484,11 +1535,14 @@ def dung_html(du_lieu):
                   "các ghi chép về những nhãn đó.")
     mau = MAU_HTML.replace("__GAN_MU__", gan_mu)
     if t.get("bo") == "chinh":
-        ten_bo = "tập phát triển" if t["nhan_bo"] == "phat_trien" else "tập kiểm tra"
-        buoc = 20 if t["nhan_bo"] == "phat_trien" else 24
+        gan_lai = t["nhan_bo"] == "gan_lai_buoc32"
+        ten_bo = ("tập phát triển" if t["nhan_bo"] == "phat_trien" else "tập kiểm tra") if not gan_lai else "gán lại mù"
+        buoc = 32 if gan_lai else 20 if t["nhan_bo"] == "phat_trien" else 24
         tieu_de = f"bộ chính - {ten_bo}, {len(du_lieu['tuyen_bo'])} tuyên bố"
         mau = mau.replace("bộ thử", tieu_de).replace("Bước 16", f"Bước {buoc}")
-        mau = mau.replace(gan_mu, "Lượt 1 của tập chính: tự đọc tuyên bố và tài liệu, tự gán nhãn theo hướng dẫn.")
+        mau = mau.replace(gan_mu, "Lượt 2 của tập chính (Bước 32): gán lại mù, không mở nhãn lượt 1 của tập chính và các ghi "
+                                  "chép về nhãn đó; tự đọc tuyên bố và tài liệu, tự gán nhãn theo hướng dẫn." if gan_lai else
+                          "Lượt 1 của tập chính: tự đọc tuyên bố và tài liệu, tự gán nhãn theo hướng dẫn.")
         # Chặn mã ngoài bộ trước khi nhập, kể cả khi bản ghi cũng mang luot = 1.
         moc = "  const { dung: nhan, khac, luot_khac: luotKhac } = tachTheoLuot(moi, LUOT);"
         mau = mau.replace(moc, """  if (moi.some((o) => o && o.luot === LUOT && !TB.some((tb) => tb.id === o.id))) {
@@ -3266,16 +3320,30 @@ def main(argv=None):
     ap.add_argument("--chon", type=Path, default=None,
                     help="tệp mã tuyên bố (mỗi dòng một mã, # là chú thích): chỉ đưa các tuyên bố này vào trang, xáo trộn thứ tự")
     ap.add_argument("--seed-xao", type=int, default=None, help=f"seed xáo thứ tự của --bo cap (mặc định {SEED_XAO_CAP})")
+    ap.add_argument("--gan-lai-buoc32", action="store_true",
+                    help="với --bo chinh: trang gán lại mù 52 tuyên bố của khóa gan_lai_buoc32 trong data/nhan/danh_sach_mau.json "
+                         "(lượt 2, không dùng --ma-mau)")
+    ap.add_argument("--danh-sach-mau", type=Path, default=None,
+                    help=f"tệp danh sách mẫu cho --gan-lai-buoc32 (mặc định {TEP_DANH_SACH_MAU.name})")
     ap.add_argument("--ra", type=Path, default=None, help=f"đường dẫn HTML sinh ra (mặc định {TEP_RA.name} cho lượt {LUOT})")
     args = ap.parse_args(argv)
     if args.seed_xao is not None and args.bo != "cap":
         ap.error("--seed-xao chỉ dùng với --bo cap")
+    if (args.gan_lai_buoc32 or args.danh_sach_mau is not None) and args.bo != "chinh":
+        ap.error("--gan-lai-buoc32 và --danh-sach-mau chỉ dùng với --bo chinh")
+    if args.danh_sach_mau is not None and not args.gan_lai_buoc32:
+        ap.error("--danh-sach-mau chỉ dùng với --gan-lai-buoc32")
     if args.bo == "cap":
         if args.ma_mau is not None or args.chon is not None or args.luot not in (None, 1):
             ap.error("--bo cap không dùng --ma-mau, --chon; chỉ lượt 1")
         tep_ra = args.ra or TEP_RA.with_name("cong_cu_gan_nhan_cap.html")
         du_lieu = nap_du_lieu(bo="cap", tuyen_bo_tep=args.tuyen_bo,
                               seed_cap=SEED_XAO_CAP if args.seed_xao is None else args.seed_xao)
+    elif args.bo == "chinh" and args.gan_lai_buoc32:
+        if args.ma_mau is not None or args.chon is not None or args.luot is not None:
+            ap.error("--gan-lai-buoc32 không dùng --ma-mau, --chon, --luot (luôn là lượt 2 của tập chính)")
+        tep_ra = args.ra or TEP_RA.with_name("cong_cu_gan_nhan_buoc32.html")
+        du_lieu = nap_du_lieu(bo="chinh", tuyen_bo_tep=args.tuyen_bo, gan_lai=True, danh_sach_tep=args.danh_sach_mau)
     elif args.bo == "chinh":
         if args.chon is not None or args.luot not in (None, 1):
             ap.error("--bo chinh chỉ dùng lượt 1 và không dùng --chon")

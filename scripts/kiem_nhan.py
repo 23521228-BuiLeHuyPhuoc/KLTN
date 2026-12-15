@@ -29,6 +29,9 @@ noi_dung_goc cũng được chấp nhận.
 Chạy:
     .venv/Scripts/python.exe scripts/kiem_nhan.py data/nhan/thu_luot2.jsonl [data/tuyen_bo/thu.jsonl] [--luot 2]
     .venv/Scripts/python.exe scripts/kiem_nhan.py data/nhan/thu_luot3.jsonl --luot 3 --chon data/nhan/chon_luot3.txt
+    .venv/Scripts/python.exe -X utf8 scripts/kiem_nhan.py data/nhan/gan_lai.jsonl --gan-lai-buoc32
+--gan-lai-buoc32 (Bước 32): tuyên bố data/tuyen_bo/chinh.jsonl, lượt 2, chỉ kiểm đúng 52 mã của khóa gan_lai_buoc32 trong
+data/nhan/danh_sach_mau.json; thiếu mã nào hay có mã ngoài 52 mã đều là lỗi.
 --chon <tệp mã> (mỗi dòng một mã, # là chú thích) chỉ kiểm các tuyên bố trong tệp: không báo "thiếu nhãn" cho tuyên bố ngoài
 tập, nhãn của tuyên bố ngoài tập bị bỏ qua (không kiểm, không đếm); mã trong tệp mà không có trong tệp tuyên bố là lỗi.
 Lượt 1 (nhãn theo hướng dẫn bản 1) kiểm bằng luật bản 2 sẽ báo nhiều lỗi mới; đó là để biết luật mới bắt gì, không phải
@@ -468,20 +471,38 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Kiểm tệp nhãn chuẩn của bộ thử (Bước 13, 16).")
     ap.add_argument("tep_nhan", type=Path, help="data/nhan/thu_luot2.jsonl")
-    ap.add_argument("tep_tuyen_bo", type=Path, nargs="?", default=TEP_TUYEN_BO,
-                    help="mặc định data/tuyen_bo/thu.jsonl")
+    ap.add_argument("tep_tuyen_bo", type=Path, nargs="?", default=None,
+                    help="mặc định data/tuyen_bo/thu.jsonl (data/tuyen_bo/chinh.jsonl khi có --gan-lai-buoc32)")
     ap.add_argument("--luot", type=int, default=None,
                     help="lượt gán mong đợi; bỏ trống thì đọc từ các bản ghi (mọi dòng phải cùng một lượt)")
     ap.add_argument("--chon", type=Path, default=None,
                     help="tệp mã tuyên bố (mỗi dòng một mã, # là chú thích): chỉ kiểm các tuyên bố này")
+    ap.add_argument("--gan-lai-buoc32", action="store_true",
+                    help="kiểm tệp gan_lai.jsonl của Bước 32: tuyên bố data/tuyen_bo/chinh.jsonl, lượt 2, đúng 52 mã của khóa "
+                         "gan_lai_buoc32 trong data/nhan/danh_sach_mau.json (không dùng --chon, --luot khác 2)")
     args = ap.parse_args()
+    if args.gan_lai_buoc32:
+        if args.chon is not None or args.luot not in (None, 2):
+            ap.error("--gan-lai-buoc32 không dùng --chon và chỉ lượt 2")
+        args.luot = 2
+        if args.tep_tuyen_bo is None:
+            args.tep_tuyen_bo = tc.TEP_TUYEN_BO_CHINH
+    elif args.tep_tuyen_bo is None:
+        args.tep_tuyen_bo = TEP_TUYEN_BO
     for duong in (args.tep_nhan, args.tep_tuyen_bo):
         if not duong.exists():
             sys.exit(f"không thấy tệp {duong}")
-    chon = tc.doc_tep_ma(args.chon) if args.chon else None
+    chon = tc.doc_ma_gan_lai_buoc32() if args.gan_lai_buoc32 else tc.doc_tep_ma(args.chon) if args.chon else None
     loi, dong_nhan, so_tuyen_bo = kiem_tep(args.tep_nhan, args.tep_tuyen_bo, luot=args.luot, chon=chon)
+    if args.gan_lai_buoc32:
+        # kiem_tep bỏ qua dòng ngoài tập chọn; với tệp gán lại thì mã ngoài 52 mã là lỗi.
+        la = sorted({d.get("id") for _, d, _ in doc_jsonl(args.tep_nhan) if isinstance(d, dict)
+                     and d.get("id") not in set(chon)}, key=str)
+        if la:
+            loi.append("mã ngoài 52 mã của gan_lai_buoc32: " + ", ".join(map(str, la)))
     if chon is not None:
-        print(f"Chỉ kiểm {len(chon)} tuyên bố trong {args.chon.name}.\n")
+        print(f"Chỉ kiểm {len(chon)} tuyên bố " + (f"của {tc.KHOA_DANH_SACH_BUOC32} (lượt 2)." if args.gan_lai_buoc32
+                                                    else f"trong {args.chon.name}.") + "\n")
     print("\n".join(tom_tat(dong_nhan, so_tuyen_bo)))
     nhac = nhac_tep(dong_nhan, doc_tuyen_bo(args.tep_tuyen_bo))
     if nhac:
