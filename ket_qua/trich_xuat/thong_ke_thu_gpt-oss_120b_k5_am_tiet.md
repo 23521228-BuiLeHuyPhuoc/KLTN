@@ -7,8 +7,8 @@
 
 ## Số lượng
 
-- Số tuyên bố: 66; số lỗi LLM hay lỗi đọc đầu ra: 3 (tb-00019: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00026: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00059: json_khong_doc_duoc: Invalid control character at: line 397 column 25 (char 9208)).
-- Số mục tài liệu: 461 (giữ 455, bị loại 6).
+- Số tuyên bố: 66; số lỗi LLM hay lỗi đọc đầu ra: 2 (tb-00019: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00026: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response).
+- Số mục tài liệu: 485 (giữ 479, bị loại 6).
 
 ## Trường bị loại (theo lý do và theo phía)
 
@@ -24,7 +24,7 @@
 
 | Điều kiện | Tuyên bố | Tài liệu | Tổng |
 | --- | --- | --- | --- |
-| bo_phan | 2 | 231 | 233 |
+| bo_phan | 2 | 247 | 249 |
 | cach_sac | 1 | 0 | 1 |
 | che_do_chong_on | 0 | 38 | 38 |
 | che_do_hien_thi | 0 | 2 | 2 |
@@ -43,7 +43,7 @@
 ## Điều kiện lạ (dieu_kien_khac)
 
 - Số tuyên bố có dieu_kien_khac: 4/66.
-- Số mục tài liệu giữ có dieu_kien_khac: 1/455.
+- Số mục tài liệu giữ có dieu_kien_khac: 1/479.
 
 Cụm ở phía tuyên bố:
 
@@ -62,4 +62,4 @@ Cụm ở phía tài liệu:
 
 ## Thuộc tính so với tách tay (tham khảo, đo chính thức ở Bước 28)
 
-- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 95,5% (63/66).
+- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 97,0% (64/66).
