@@ -12,15 +12,15 @@ Mỗi ô bảng: đúng/tổng (tỉ lệ). Phía tài liệu: câu không có b
 |---|---|---|---|---|
 | 1 Sản phẩm | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 2 Phiên bản | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
-| 3 Bộ phận | 49/50 (98,0%) | 48/50 (96,0%) | 40/44 (90,9%) | 41/44 (93,2%) |
+| 3 Bộ phận | 50/50 (100,0%) | 49/50 (98,0%) | 43/44 (97,7%) | 38/44 (86,4%) |
 | 4 Thông số | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 5 Giá trị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 6 Đơn vị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
-| 7a Điều kiện | 42/50 (84,0%) | 41/50 (82,0%) | 36/44 (81,8%) | 36/44 (81,8%) |
+| 7a Điều kiện | 45/50 (90,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 37/44 (84,1%) |
 | 7b Có điều kiện khác | 46/50 (92,0%) | 46/50 (92,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
-| 7c Kiểu giá trị | 50/50 (100,0%) | 49/50 (98,0%) | 42/44 (95,5%) | 36/44 (81,8%) |
-| 7 Điều kiện (7a+7b+7c) | 42/50 (84,0%) | 41/50 (82,0%) | 35/44 (79,5%) | 32/44 (72,7%) |
-| Cả phiếu đúng | 41/50 (82,0%) | 39/50 (78,0%) | 32/44 (72,7%) | 30/44 (68,2%) |
+| 7c Kiểu giá trị | 50/50 (100,0%) | 49/50 (98,0%) | 43/44 (97,7%) | 36/44 (81,8%) |
+| 7 Điều kiện (7a+7b+7c) | 45/50 (90,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 33/44 (75,0%) |
+| Cả phiếu đúng | 45/50 (90,0%) | 42/50 (84,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
 
 ## Bảng 2. Chỉ ô có nội dung (đáp án hoặc đầu ra khác rỗng)
 
@@ -28,24 +28,24 @@ Mỗi ô bảng: đúng/tổng (tỉ lệ). Phía tài liệu: câu không có b
 |---|---|---|---|---|
 | 1 Sản phẩm | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 2 Phiên bản | 0/0 (-) | 0/0 (-) | 0/1 (0,0%) | 0/1 (0,0%) |
-| 3 Bộ phận | 3/4 (75,0%) | 2/4 (50,0%) | 4/8 (50,0%) | 2/5 (40,0%) |
+| 3 Bộ phận | 4/4 (100,0%) | 3/4 (75,0%) | 7/8 (87,5%) | 2/8 (25,0%) |
 | 4 Thông số | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 5 Giá trị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 6 Đơn vị | 41/41 (100,0%) | 41/41 (100,0%) | 38/39 (97,4%) | 38/39 (97,4%) |
-| 7a Điều kiện | 15/23 (65,2%) | 14/23 (60,9%) | 31/39 (79,5%) | 29/37 (78,4%) |
+| 7a Điều kiện | 18/23 (78,3%) | 16/23 (69,6%) | 36/37 (97,3%) | 30/37 (81,1%) |
 | 7b Có điều kiện khác | 1/5 (20,0%) | 1/5 (20,0%) | 0/1 (0,0%) | 0/1 (0,0%) |
-| 7c Kiểu giá trị | 15/15 (100,0%) | 15/16 (93,8%) | 26/28 (92,9%) | 22/30 (73,3%) |
-| 7 Điều kiện (7a+7b+7c) | 19/27 (70,4%) | 18/27 (66,7%) | 32/41 (78,0%) | 27/39 (69,2%) |
-| Cả phiếu đúng | 41/50 (82,0%) | 39/50 (78,0%) | 32/44 (72,7%) | 30/44 (68,2%) |
+| 7c Kiểu giá trị | 15/15 (100,0%) | 15/16 (93,8%) | 27/28 (96,4%) | 22/30 (73,3%) |
+| 7 Điều kiện (7a+7b+7c) | 22/27 (81,5%) | 20/27 (74,1%) | 38/39 (97,4%) | 28/39 (71,8%) |
+| Cả phiếu đúng | 45/50 (90,0%) | 42/50 (84,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
 
 ## Điều kiện 7a theo cặp (khóa, giá trị)
 
 | Phía | Phiên bản | Precision | Recall |
 |---|---|---|---|
-| Tuyên bố | P | 20/26 (76,9%) | 20/24 (83,3%) |
-| Tuyên bố | P-NN | 19/25 (76,0%) | 19/24 (79,2%) |
-| Tài liệu | P | 51/54 (94,4%) | 51/56 (91,1%) |
-| Tài liệu | P-NN | 47/48 (97,9%) | 47/56 (83,9%) |
+| Tuyên bố | P | 23/28 (82,1%) | 23/24 (95,8%) |
+| Tuyên bố | P-NN | 21/26 (80,8%) | 21/24 (87,5%) |
+| Tài liệu | P | 56/56 (100,0%) | 56/56 (100,0%) |
+| Tài liệu | P-NN | 48/48 (100,0%) | 48/56 (85,7%) |
 
 ## Mục tài liệu bỏ sót
 
@@ -62,29 +62,15 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 
 ### P
 
-- tb-00068 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 20}, "cap_sac": "cap_di_kem", "moc_phan_tram": {"don_vi": "phan_tram", "so": 80}} | {"bo_tiep_hop": {"don_vi": "W", "so": 20.0}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 80.0}}
-- tb-00071 · tuyên bố · 7a Điều kiện: {"hoat_dong": "su_dung_binh_thuong"} | {"hoat_dong": "chua_ro_hoat_dong"}
-- tb-00072 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 20}, "cap_sac": "cap_di_kem", "moc_phan_tram": {"don_vi": "phan_tram", "so": 80}} | {"bo_tiep_hop": {"don_vi": "W", "so": 20.0}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 80.0}}
-- tb-00002 · tuyên bố · 7a Điều kiện: {"hoat_dong": "chua_ro_loai_video"} | {"xung_dot:hoat_dong": ["chua_ro_loai_video", "chua_ro_hoat_dong"]}
-- tb-00011 · tài liệu · 7a Điều kiện: {"hoat_dong": "xem_video"} | {"hoat_dong": "chua_ro_loai_video"}
 - tb-00015 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00015 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gay gắt"] | []
 - tb-00030 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00030 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng mạnh"] | []
-- tb-00035 · tuyên bố · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 40}, "cach_sac": "cap", "moc_phan_tram": {"don_vi": "phan_tram", "so": 50}} | {"bo_tiep_hop": {"don_vi": "W", "so": 40.0}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 50.0}}
-- tb-00085 · tài liệu · 7a Điều kiện: {} | {"kieu_tan_so": "toi_da"}
 - tb-00087 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00087 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gắt"] | []
 - tb-00102 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "tu_tang_sang"}
 - tb-00102 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh sáng mạnh"] | []
-- tb-00103 · tài liệu · 7a Điều kiện: {} | {"kieu_tan_so": "toi_da"}
-- tb-00106 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 67}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 100}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 100.0}}
 - tb-00108 · tuyên bố · 7a Điều kiện: {"hoat_dong": "su_dung_lien_tuc"} | {"hoat_dong": "chua_ro_hoat_dong"}
-- tb-00109 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 67}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 100}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 100.0}}
-- tb-00044 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
-- tb-00047 · tài liệu · 3 Bộ phận: {} | {"bo_phan": "kem_hop_sac"}
-- tb-00048 · tuyên bố · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {"bo_phan": "hop_sac"}
-- tb-00051 · tài liệu · 3 Bộ phận: {} | {"bo_phan": "kem_hop_sac"}
 - tb-00054 · tài liệu · 1 Sản phẩm: "tn-samsung-buds3pro" | "(bỏ sót)"
 - tb-00054 · tài liệu · 2 Phiên bản: {} | "(bỏ sót)"
 - tb-00054 · tài liệu · 3 Bộ phận: {} | "(bỏ sót)"
@@ -94,18 +80,14 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00054 · tài liệu · 7a Điều kiện: {} | "(bỏ sót)"
 - tb-00054 · tài liệu · 7b Có điều kiện khác: [] | "(bỏ sót)"
 - tb-00054 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "(bỏ sót)"
-- tb-00062 · tài liệu · 3 Bộ phận: {} | {"bo_phan": "tai_nghe"}
-(tổng 33 ô sai)
+(tổng 18 ô sai)
 
 ### P-NN
 
 - tb-00068 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 20}, "cap_sac": "cap_di_kem", "moc_phan_tram": {"don_vi": "phan_tram", "so": 80}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 80.0}}
 - tb-00068 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "toi_da"
-- tb-00071 · tuyên bố · 7a Điều kiện: {"hoat_dong": "su_dung_binh_thuong"} | {"hoat_dong": "chua_ro_hoat_dong"}
 - tb-00072 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 20}, "cap_sac": "cap_di_kem", "moc_phan_tram": {"don_vi": "phan_tram", "so": 80}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 80.0}}
 - tb-00072 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "toi_da"
-- tb-00002 · tuyên bố · 7a Điều kiện: {"hoat_dong": "chua_ro_loai_video"} | {"xung_dot:hoat_dong": ["chua_ro_loai_video", "chua_ro_hoat_dong"]}
-- tb-00011 · tài liệu · 7a Điều kiện: {"hoat_dong": "xem_video"} | {"hoat_dong": "chua_ro_loai_video"}
 - tb-00015 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00015 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gay gắt"] | []
 - tb-00030 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
@@ -129,7 +111,8 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00041 · tài liệu · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {}
 - tb-00044 · tuyên bố · 3 Bộ phận: {"bo_phan": "tai_nghe"} | {}
 - tb-00044 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
-- tb-00048 · tuyên bố · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {"bo_phan": "hop_sac"}
+- tb-00047 · tài liệu · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {}
+- tb-00051 · tài liệu · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {}
 - tb-00054 · tài liệu · 1 Sản phẩm: "tn-samsung-buds3pro" | "(bỏ sót)"
 - tb-00054 · tài liệu · 2 Phiên bản: {} | "(bỏ sót)"
 - tb-00054 · tài liệu · 3 Bộ phận: {} | "(bỏ sót)"
@@ -140,5 +123,6 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00054 · tài liệu · 7b Có điều kiện khác: [] | "(bỏ sót)"
 - tb-00054 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "(bỏ sót)"
 - tb-00056 · tài liệu · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {}
-(tổng 41 ô sai)
+- tb-00062 · tài liệu · 3 Bộ phận: {"bo_phan": "tai_nghe"} | {}
+(tổng 40 ô sai)
 

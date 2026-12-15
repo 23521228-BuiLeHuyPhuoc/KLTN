@@ -102,7 +102,7 @@ cach_dien_dat:
     kem_hop_sac:
       chi_thuoc_tinh: [thoi_luong_pin]
       tu_tai_lieu: ["Tổng thời gian", "tai nghe và hộp tai nghe"]
-      hieu_biet_chung: ["kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc"]
+      hieu_biet_chung: ["kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng"]
   hoat_dong:
     nghe_nhac:
       tu_tai_lieu: ["phát nhạc", "Thời gian phát"]
