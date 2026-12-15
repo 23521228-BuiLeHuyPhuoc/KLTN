@@ -71,7 +71,11 @@ def in_bang(ten, ket, chuan):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Đo P, P-DK, P-NN trên tập phát triển (offline).")
     ap.add_argument("--chi-tiet-chinh", action="store_true", help="in nhãn dự đoán và chuẩn theo mã của tập chính")
+    ap.add_argument("--mo-hinh", default="openai_gpt-oss-120b",
+                    help="phần tên mô hình trong tên tệp trích xuất (mặc định openai_gpt-oss-120b là Groq; gpt-oss_120b là Ollama)")
     args = ap.parse_args(argv)
+    for t, (_, nhan) in list(TAP.items()):
+        TAP[t] = (TX / f"{t}_{args.mo_hinh}_k5_am_tiet.jsonl", nhan)
     kq = {t: chay(t) for t in TAP}
     for he, _ in HE:
         print(f"== {he}")

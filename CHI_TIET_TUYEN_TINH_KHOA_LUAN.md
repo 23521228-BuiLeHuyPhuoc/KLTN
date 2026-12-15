@@ -51,7 +51,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [ ] [Bước 28](#b28) · 20/11 · Ghép phương pháp P, đo độ đúng trích xuất
 - [ ] [Bước 29](#b29) · 21/11 · Tách và lọc tuyên bố tự động
 - [x] [Bước 30](#b30) · 22/11 – 23/11 · Cài đặt đối chứng B1, B2, B3
-- [ ] [Bước 31](#b31) · 24/11 · Làm hai bản bỏ thành phần P−ĐK, P−NN
+- [x] [Bước 31](#b31) · 24/11 · Làm hai bản bỏ thành phần P−ĐK, P−NN
 - [ ] [Bước 32](#b32) · 24/11 – 25/11 · Đo độ tin cậy nhãn: gán lại 20%, tính kappa
 - [ ] [Bước 33](#b33) · 26/11 – 27/11 · Chọn cấu hình, khóa cấu hình, niêm phong nhãn
 - 🏁 [**Mốc 3** · 27/11 · Khóa cấu hình](#m3)
@@ -869,7 +869,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Chọn trên tập phát triển: LLM dùng cho P và B0–B2, câu lệnh (kể cả câu lệnh tách tuyên bố tự động của Bước 29), k, cách tách từ, mô hình của B3 (điểm 9 ở [T10](#t10)). Ngưỡng sai số làm tròn cố định 1%, không chọn lại (điểm 8 ở T10). *Sửa ngày 18/11 (rà soát T-24): nhãn chuẩn dòng D3 đã gán theo "trong 1%", nên đổi ngưỡng ở bước này sẽ làm P lệch khỏi chính quy tắc đã dùng để gán nhãn.*
+- [ ] Chọn trên tập phát triển: LLM dùng cho P và B0–B2, câu lệnh (kể cả câu lệnh tách tuyên bố tự động của Bước 29), k, cách tách từ, mô hình của B3 (điểm 9 ở [T10](#t10)). Ngưỡng sai số làm tròn cố định 1%, không chọn lại (điểm 8 ở T10). *Sửa ngày 18/11 (rà soát T-24): nhãn chuẩn dòng D3 đã gán theo "trong 1%", nên đổi ngưỡng ở bước này sẽ làm P lệch khỏi chính quy tắc đã dùng để gán nhãn.* *(15/12: người thực hiện chốt máy chủ: P, B0, B1, B2 đều chạy GPT-OSS-120B qua Ollama Cloud (`gpt-oss:120b`), cả khi đo lại tập phát triển lẫn khi chạy tập kiểm tra, để mọi hệ cùng một máy chủ. Lý do: Groq miễn phí không nhận câu lệnh B1, B2 và đang khóa nâng gói. Kết quả P trên Groq giữ làm số tham khảo.)*
 - [ ] Xin CBHD duyệt tiêu chí kết luận giả thuyết ở [T6.6](#t6-6) (điểm 16 ở T10).
 - [ ] Ghi `ket_qua/khoa_cau_hinh.md`: tên và phiên bản LLM, mã băm của từng câu lệnh, k, cách tách từ, ngưỡng, phiên bản tệp cấu hình, mô hình B3, ngày giờ.
 - [ ] Tính mã băm của tệp nhãn tập kiểm tra (đã sửa xong ở Bước 32) và ghi vào cùng tệp. Đây là bước "niêm phong": sau này ai cũng kiểm tra được nhãn không bị sửa.

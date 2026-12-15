@@ -1212,6 +1212,166 @@ def test_lenh_tu_choi_luot_2_mot_phan_khong_co_ra_va_luot_1(tmp_path):
     assert "--luot phải là số nguyên từ 2" in thoat(tc.main, ["--luot", "1", "--ra", str(tmp_path / "x.html")])
     assert not (tmp_path / "x.html").exists()
 
+# ---------- Trang gán lại mù tập chính (Bước 32) ----------
+
+def ma_gan_lai_that():
+    if not tc.TEP_DANH_SACH_MAU.exists() or not tc.TEP_TUYEN_BO_CHINH.exists():
+        pytest.skip("thiếu danh_sach_mau.json hoặc chinh.jsonl")
+    return tc.doc_ma_gan_lai_buoc32()
+
+
+@pytest.fixture(scope="module")
+def trang_buoc32():
+    ma = ma_gan_lai_that()
+    try:
+        du_lieu = tc.nap_du_lieu(bo="chinh", gan_lai=True)
+    except SystemExit as e:
+        pytest.skip(f"thiếu dữ liệu để dựng trang: {e}")
+    return tc.dung_html(du_lieu), du_lieu, ma
+
+
+def test_trang_buoc32_dung_52_ma_thu_tu_xao_va_nap_du_mau(trang_buoc32):
+    html, du_lieu, ma = trang_buoc32
+    thu_tu = [t["id"] for t in du_lieu["tuyen_bo"]]
+    assert len(ma) == 52 and len(thu_tu) == 52 and sorted(thu_tu) == sorted(ma)
+    assert thu_tu != sorted(thu_tu)  # thứ tự khác thứ tự id
+    assert thu_tu == [t["id"] for t in tc.chon_va_xao(tc.doc_jsonl(tc.TEP_TUYEN_BO_CHINH), ma, tc.SEED_XAO_BUOC32)]
+    assert thu_tu != [t["id"] for t in tc.chon_va_xao(tc.doc_jsonl(tc.TEP_TUYEN_BO_CHINH), ma, tc.SEED_XAO)]
+    assert tc.SEED_XAO_BUOC32 not in (tc.SEED_XAO, tc.SEED_XAO_CAP)
+    # Bài và đoạn của mọi mẫu có trong 52 câu (cả phát triển lẫn kiểm tra).
+    assert set(du_lieu["bai"]) == {t["ma_qc"] for t in du_lieu["tuyen_bo"]}
+    assert set(du_lieu["doan"]) == {t["ma_mau"] for t in du_lieu["tuyen_bo"]} and len(du_lieu["doan"]) > 2
+    m = re.search(r'<script id="du-lieu" type="application/json">(.*?)</script>', html, flags=re.S)
+    assert [t["id"] for t in json.loads(m.group(1))["tuyen_bo"]] == thu_tu
+
+
+def test_trang_buoc32_khoa_luu_tep_tai_ve_va_luot(trang_buoc32):
+    html, du_lieu, _ = trang_buoc32
+    t = du_lieu["trang"]
+    assert t["luot"] == 2 and t["bo"] == "chinh" and t["nhan_bo"] == "gan_lai_buoc32"
+    assert t["khoa_nhan"].endswith("_buoc32") and t["khoa_giao_dien"].endswith("_buoc32")
+    cu = {tc.KHOA_NHAN, tc.KHOA_GIAO_DIEN, tc.KHOA_NHAN + "_luot3", tc.KHOA_GIAO_DIEN + "_luot3", tc.cau_hinh_cap()["khoa_nhan"],
+          tc.cau_hinh_cap()["khoa_giao_dien"]}
+    if tc.TEP_MAU.exists():
+        import csv
+        with tc.TEP_MAU.open(encoding="utf-8-sig", newline="") as f:
+            mau = list(csv.DictReader(f))
+        for ten, loc in (("phat_trien", lambda m: m["tap"] == "phattrien" and m["mau_thu"] == "khong"),
+                         ("kiem_tra", lambda m: m["tap"] == "kiemtra")):
+            c = tc.cau_hinh_chinh([m["ma_mau"] for m in mau if loc(m)])
+            cu |= {c["khoa_nhan"], c["khoa_giao_dien"]}
+    assert not ({t["khoa_nhan"], t["khoa_giao_dien"]} & cu)
+    assert t["tep_nhan"] == "gan_lai.jsonl" and t["tep_hoi"] == "cau_hoi_nhan_gan_lai.md"
+    assert "Tải nhãn (gan_lai.jsonl)" in html and "Tải câu hỏi nhãn (cau_hoi_nhan_gan_lai.md)" in html
+    assert "Nhập lại gan_lai.jsonl đã xuất" in html
+    for cho in ("__LUOT__", "__TEP_NHAN__", "__TEP_HOI__", "__GAN_MU__", "__DU_LIEU__"):
+        assert cho not in html, cho
+    assert "Bước 32 · lượt 2" in html and "gán lại mù" in html
+    # "Nhập lại" chặn mã ngoài trang (khối của tập chính) và bản ghi khác lượt.
+    assert "không thuộc bộ của trang này" in html and "tachTheoLuot(moi, LUOT)" in html
+
+
+def test_trang_buoc32_khong_nhung_nhan_nao(trang_buoc32):
+    html, du_lieu, _ = trang_buoc32
+    assert set(du_lieu) == {"tuyen_bo", "bai", "doan", "huong_dan", "quy_tac", "trang", "ca_dac_biet"}
+    assert all(set(t) == set(tc.TRUONG_TUYEN_BO) for t in du_lieu["tuyen_bo"])
+    for truong in ("nhan", "dong_d", "bang_chung", "loai_bien_doi", "loai", "trich", "ly_do", "nguoi_gan", "tai_lieu_mau_thuan"):
+        assert not any(truong in t for t in du_lieu["tuyen_bo"]), truong
+    assert not re.search(r'"nhan":"(DUNG|SAI|LECH|CHUA_DU)"', html)
+    assert not re.search(r'"(nguoi_gan|tai_lieu_mau_thuan|bang_chung|loai_bien_doi)":', html)
+    for t in du_lieu["tuyen_bo"]:
+        assert not re.search(r"\b(DUNG|SAI|LECH|CHUA_DU)\b", t["ghi_chu"]), t["id"]
+
+
+def test_sinh_trang_buoc32_chi_mo_danh_sach_mau_trong_data_nhan(tmp_path, monkeypatch):
+    import builtins
+    import io
+    ma_gan_lai_that()
+    mo_ra = []
+
+    def kiem(duong):
+        s = str(duong).replace("\\", "/")
+        if "data/nhan" in s:
+            mo_ra.append(s)
+            assert s.endswith("data/nhan/danh_sach_mau.json"), f"script mở tệp dưới data/nhan: {s}"
+        assert "ket_qua/" not in s, f"script mở tệp dưới ket_qua: {s}"
+
+    mo_goc, path_open_goc = builtins.open, Path.open
+
+    def open_gia(file, *a, **k):
+        kiem(file)
+        return mo_goc(file, *a, **k)
+
+    def path_open_gia(self, *a, **k):
+        kiem(self)
+        return path_open_goc(self, *a, **k)
+
+    monkeypatch.setattr(builtins, "open", open_gia)
+    monkeypatch.setattr(io, "open", open_gia)
+    monkeypatch.setattr(Path, "open", path_open_gia)
+    ra = tmp_path / "b32.html"
+    try:
+        tc.main(["--bo", "chinh", "--gan-lai-buoc32", "--ra", str(ra)])
+    except SystemExit as e:
+        pytest.skip(f"thiếu dữ liệu để dựng trang: {e}")
+    assert ra.exists() and mo_ra and set(m.rsplit("/", 1)[1] for m in mo_ra) == {"danh_sach_mau.json"}
+    nhung = json.loads(re.search(r'<script id="du-lieu" type="application/json">(.*?)</script>', ra.read_text(encoding="utf-8"),
+                                 flags=re.S).group(1))
+    assert len(nhung["tuyen_bo"]) == 52 and nhung["trang"]["luot"] == 2
+
+
+def test_lenh_buoc32_khong_ghi_de_va_tu_choi_tham_so_khong_hop(tmp_path):
+    ma_gan_lai_that()
+    ra = tmp_path / "b32.html"
+    ra.write_text("cũ", encoding="utf-8")
+    assert "không ghi đè" in thoat(tc.main, ["--bo", "chinh", "--gan-lai-buoc32", "--ra", str(ra)])
+    assert ra.read_text(encoding="utf-8") == "cũ"
+    for loi in (["--bo", "chinh", "--gan-lai-buoc32", "--ma-mau", "dt-x"], ["--bo", "chinh", "--gan-lai-buoc32", "--luot", "2"],
+                ["--bo", "thu", "--gan-lai-buoc32"], ["--bo", "chinh", "--danh-sach-mau", "x.json"]):
+        assert thoat(tc.main, loi + ["--ra", str(tmp_path / "khac.html")]) == "2"
+    assert not (tmp_path / "khac.html").exists()
+
+
+def test_doc_ma_gan_lai_thieu_khoa_hoac_lap_thoat(tmp_path):
+    tep = tmp_path / "ds.json"
+    tep.write_text(json.dumps({"x": []}), encoding="utf-8")
+    assert "gan_lai_buoc32" in thoat(tc.doc_ma_gan_lai_buoc32, tep)
+    tep.write_text(json.dumps({"gan_lai_buoc32": ["tb-1", "tb-1"]}), encoding="utf-8")
+    assert "tb-1" in thoat(tc.doc_ma_gan_lai_buoc32, tep)
+    tep.write_text(json.dumps({"gan_lai_buoc32": ["tb-2", "tb-1"]}), encoding="utf-8")
+    assert tc.doc_ma_gan_lai_buoc32(tep) == ["tb-2", "tb-1"]
+
+
+def test_cu_phap_javascript_trang_buoc32_hop_le(trang_buoc32, tmp_path):
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("không có node")
+    html, _, _ = trang_buoc32
+    js = re.search(r"<script>\n(.*?)</script>", html, flags=re.S).group(1)
+    tep = tmp_path / "cong_cu_buoc32.js"
+    tep.write_text(js, encoding="utf-8")
+    kq = subprocess.run([node, "--check", str(tep)], capture_output=True, text=True, encoding="utf-8")
+    assert kq.returncode == 0, kq.stderr
+
+
+def test_kiem_nhan_gan_lai_buoc32_dung_52_ma_va_luot_2(tmp_path, monkeypatch, capsys):
+    ma = ma_gan_lai_that()
+    chinh = tmp_path / "chinh.jsonl"
+    chinh.write_text("".join(json.dumps({"id": m, "ma_mau": "dt-x", "thuoc_tinh": "pin", "tuyen_bo": "x"}) + "\n" for m in ma),
+                     encoding="utf-8")
+    tep = tmp_path / "gan_lai.jsonl"
+    dong = [{"id": m, "luot": 1} for m in ma[:-1]] + [{"id": "tb-99999", "luot": 2}]
+    tep.write_text("".join(json.dumps(d) + "\n" for d in dong), encoding="utf-8")
+    monkeypatch.setattr("sys.argv", ["kiem_nhan.py", str(tep), str(chinh), "--gan-lai-buoc32"])
+    with pytest.raises(SystemExit) as e:
+        kn.main()
+    ra = capsys.readouterr().out
+    assert e.value.code == 1 and "Chỉ kiểm 52 tuyên bố" in ra
+    assert f"thiếu nhãn cho {ma[-1]}" in ra and "mã ngoài 52 mã" in ra and "lượt" in ra
+    monkeypatch.setattr("sys.argv", ["kiem_nhan.py", str(tep), "--gan-lai-buoc32", "--luot", "3"])
+    with pytest.raises(SystemExit) as e:
+        kn.main()
+    assert e.value.code == 2
 
 
 # ---------- Số chú thích của trang hãng hiện thành chữ nhỏ (dau, dau_ct) ----------
