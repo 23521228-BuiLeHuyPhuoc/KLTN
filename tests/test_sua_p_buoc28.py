@@ -623,3 +623,116 @@ def test_xu_ly_lai_tat_dinh_va_khong_sua_dau_vao(chinh):
     goc = copy.deepcopy(chinh[0]["tb-00067"])
     a, b = tx.xu_ly_lai(chinh[0]["tb-00067"]), tx.xu_ly_lai(chinh[0]["tb-00067"])
     assert a == b and chinh[0]["tb-00067"] == goc
+
+
+# --- Việc 28.4: sửa mã hậu xử lý P theo hướng dẫn gán nhãn (F1-F5, F7) và cách diễn đạt C1-C3 ---
+
+def test_f2_cum_llm_rut_gon_nhuong_cum_cau_hinh_dai_hon_trong_cau_trich():
+    tai_nghe = CF["tai_nghe"]
+    # "hộp sạc" nằm trong "kết hợp hộp sạc" (HD 6.8 ý 6): cụm dài nhất thắng
+    r = tx.hieu_dieu_kien([dk("bo_phan", "hộp sạc", "khi kết hợp hộp sạc")], "thoi_luong_pin", "tuyen_bo", tai_nghe)
+    assert r["dieu_kien"] == {"bo_phan": "kem_hop_sac"}
+    # "hộp sạc" làm chủ ngữ ("hộp sạc cho thêm ...") không có cụm dài hơn: vẫn là hop_sac
+    r = tx.hieu_dieu_kien([dk("bo_phan", "hộp sạc", "hộp sạc cho thêm 20 giờ")], "thoi_luong_pin", "tuyen_bo", tai_nghe)
+    assert r["dieu_kien"] == {"bo_phan": "hop_sac"}
+    # "xem video" trong "Thời gian xem video" là xem_video chứ không phải chua_ro_loai_video
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "xem video", "Thời gian xem video")], "thoi_luong_pin", "tai_lieu", CF["dien_thoai"])
+    assert r["dieu_kien"] == {"hoat_dong": "xem_video"}
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "xem video", "xem video liên tục")], "thoi_luong_pin", "tuyen_bo", CF["dien_thoai"])
+    assert r["dieu_kien"].get("hoat_dong") == "chua_ro_loai_video"
+
+
+def test_f1_phu_kien_khong_dang_so_o_chu_thich():
+    dong = "Sạc lên đến 80% trong khoảng 45 phút"
+    doan_van = dong + "\n* Sạc bằng Cáp Sạc Nhanh Từ Tính"
+    muc, bo_sung, mo_ho = _bo_sung_chu_thich("sac_nhanh", "dong_ho", dong, doan_van)
+    assert muc["dieu_kien"]["cap_sac"] == "cap_di_kem" and muc["nguon_dieu_kien"]["cap_sac"] == "bo_sung" and mo_ho == []
+    assert "cap_sac" in [b["dieu_kien"] for b in bo_sung]
+    # chỉ phía tài liệu có văn bản đoạn; chú thích không nhắc cáp thì không điền
+    assert "cap_sac" not in _bo_sung_chu_thich("sac_nhanh", "dong_ho", dong, doan_van, phia="tuyen_bo")[0]["dieu_kien"]
+    assert "cap_sac" not in _bo_sung_chu_thich("sac_nhanh", "dong_ho", dong, doan_van, co_doan=False)[0]["dieu_kien"]
+    assert "cap_sac" not in _bo_sung_chu_thich("sac_nhanh", "dong_ho", dong, dong + "\n* Sạc không dây")[0]["dieu_kien"]
+    # hai giá trị khác nhau trong chú thích: mơ hồ, không điền (cấu hình tổng hợp có thêm một loại cáp)
+    cf = copy.deepcopy(CF["dong_ho"])
+    cf["cach_dien_dat"]["cap_sac"]["cap_khac"] = {"tu_tai_lieu": ["Cáp Thử Nghiệm"], "hieu_biet_chung": []}
+    muc = {"dieu_kien": {}, "xung_dot": {}, "nguon_dieu_kien": {}}
+    mo_ho = []
+    tx._bo_sung_dieu_kien(muc, tx._Vung(dong, 0, len(dong)), "tai_lieu", 0, cf, "sac_nhanh", [], mo_ho, None,
+                          doan_van + "; Cáp Thử Nghiệm")
+    assert "cap_sac" not in muc["dieu_kien"] and [m["dieu_kien"] for m in mo_ho] == ["cap_sac"]
+
+
+def test_f4_doc_so_w_trong_cau_chu_thich_cua_phu_kien():
+    dong = "Sạc nhanh 50% trong 30 phút"
+    chu_thich = "\n* Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn"
+    muc, bo_sung, mo_ho = _bo_sung_chu_thich("sac_nhanh", "dien_thoai", dong, dong + chu_thich)
+    assert muc["dieu_kien"]["bo_tiep_hop"] == {"so": 67.0, "don_vi": "W"} and mo_ho == []
+    # nhiều số W khác nhau trong cùng câu: mơ hồ, không thêm
+    muc, _, mo_ho = _bo_sung_chu_thich("sac_nhanh", "dien_thoai", dong, dong + chu_thich.replace("67W hoặc", "30W hoặc 40W hoặc"))
+    assert "bo_tiep_hop" not in muc["dieu_kien"] and [m["dieu_kien"] for m in mo_ho] == ["bo_tiep_hop"]
+    # số của câu khác không lẫn vào: 67W ở câu sau dấu chấm không thuộc câu chứa "củ sạc"
+    muc, _, mo_ho = _bo_sung_chu_thich("sac_nhanh", "dien_thoai", dong, dong + "\n* Dùng củ sạc phù hợp. Công suất tối đa 67W")
+    assert "bo_tiep_hop" not in muc["dieu_kien"] and mo_ho == []
+    # số bằng giá trị của chính mục bị bỏ
+    cf, dong_ct = CF["dien_thoai"], "Sạc nhanh 67W"
+    muc = {"dieu_kien": {}, "xung_dot": {}, "nguon_dieu_kien": {}}
+    tx._bo_sung_dieu_kien(muc, tx._Vung(dong_ct, 0, len(dong_ct)), "tai_lieu", 0, cf, "cong_suat_sac", [], [], (67.0, "W"),
+                          dong_ct + "\n* Dùng củ sạc Xiaomi 67W")
+    assert "bo_tiep_hop" not in muc["dieu_kien"]
+
+
+def test_f3_chua_ro_hoat_dong_khong_doi_chon_voi_hoat_dong_cu_the():
+    dt = CF["dien_thoai"]
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "xem video", "xem video liên tục"), dk("hoat_dong", "liên tục", "xem video liên tục")],
+                          "thoi_luong_pin", "tuyen_bo", dt)
+    assert r["dieu_kien"] == {"hoat_dong": "chua_ro_loai_video"} and r["xung_dot"] == {}
+    # "liên tục" một mình vẫn là chua_ro_hoat_dong
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "liên tục", "sử dụng liên tục")], "thoi_luong_pin", "tuyen_bo", dt)
+    assert r["dieu_kien"] == {"hoat_dong": "chua_ro_hoat_dong"} and r["xung_dot"] == {}
+    # hai hoạt động cụ thể khác nhau vẫn là xung đột
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "xem video tải sẵn", "xem video tải sẵn"), dk("hoat_dong", "nghe nhạc", "nghe nhạc")],
+                          "thoi_luong_pin", "tuyen_bo", dt)
+    assert list(r["xung_dot"]) == ["hoat_dong"]
+
+
+def test_f5_dau_ngoac_dong_khong_chan_kieu_typical():
+    chung = CF["tai_nghe"]["chung"]
+    cau = "Dung lượng pin tai nghe (mAh, Typical)\n50 mAh"
+    g = [x for x in ch.tim_gia_tri(cau, chung) if x.so == 50.0][0]
+    assert ch.tim_kieu_gia_tri(cau, g, chung).kieu == "dien_hinh"
+    # cụm kiểu của tiêu đề khác vẫn theo cụm sát số: "Lên đến" đứng liền số là toi_da
+    cau = "Thời gian (Giờ, bật ANC) Lên đến 4.5 giờ"
+    g = [x for x in ch.tim_gia_tri(cau, chung) if x.so == 4.5][0]
+    assert ch.tim_kieu_gia_tri(cau, g, chung).kieu == "toi_da"
+    # không có cụm kiểu nào: vẫn khong_neu
+    cau = "Dung lượng pin tai nghe (mAh)\n50 mAh"
+    g = [x for x in ch.tim_gia_tri(cau, chung) if x.so == 50.0][0]
+    assert ch.tim_kieu_gia_tri(cau, g, chung).kieu == "khong_neu"
+
+
+def test_f7_cum_kieu_chi_dung_khi_cham_vung_cau_trich():
+    # nguồn mất xuống dòng: "Tần số quét: Lên đến 120Hz" cùng dòng với câu trích "tần số quét 120Hz" (HD T5.4)
+    cf = CF["dien_thoai"]
+    thuoc_tinh = next(t for t, v in cf["thuoc_tinh"].items() if "kieu_tan_so" in (v.get("dieu_kien_bat_buoc") or {}))
+    van_ban = "Tần số quét: Lên đến 120Hz. Màn hình có tần số quét 120Hz"
+    lo = van_ban.index("tần số quét 120Hz")
+    muc = {"dieu_kien": {}, "xung_dot": {}, "nguon_dieu_kien": {}}
+    tx._bo_sung_dieu_kien(muc, tx._Vung(van_ban, lo, lo + len("tần số quét 120Hz")), "tai_lieu", 0, cf, thuoc_tinh, [], [], None, None)
+    assert "kieu_tan_so" not in muc["dieu_kien"]
+    # cụm kiểu đứng trong vùng câu trích thì vẫn bổ sung
+    van_ban = "Màn hình có tần số quét Lên đến 120Hz"
+    muc = {"dieu_kien": {}, "xung_dot": {}, "nguon_dieu_kien": {}}
+    tx._bo_sung_dieu_kien(muc, tx._Vung(van_ban, 0, len(van_ban)), "tai_lieu", 0, cf, thuoc_tinh, [], [], None, None)
+    assert muc["dieu_kien"].get("kieu_tan_so") == "toi_da"
+
+
+def test_c1_c2_c3_cach_dien_dat_moi():
+    r = tx.hieu_dieu_kien([dk("hoat_dong", "sử dụng thông thường", "khi sử dụng thông thường")], "thoi_luong_pin", "tuyen_bo", CF["dong_ho"])
+    assert r["dieu_kien"] == {"hoat_dong": "su_dung_binh_thuong"}
+    r = tx.hieu_dieu_kien([dk("phu_kien", "qua USB-C", "sạc qua USB-C 40 W")], "sac_nhanh", "tuyen_bo", CF["dien_thoai"])
+    assert r["dieu_kien"] == {"cach_sac": "cap"}
+    # "USB-C" trơn không phải cách sạc cáp ("Bộ Tiếp Hợp Nguồn USB-C 30W" của MagSafe)
+    r = tx.hieu_dieu_kien([dk("phu_kien", "USB-C", "Bộ Tiếp Hợp Nguồn USB-C 30W")], "sac_nhanh", "tuyen_bo", CF["dien_thoai"])
+    assert "cach_sac" not in r["dieu_kien"]
+    r = tx.hieu_dieu_kien([dk("bo_phan", "tổng thời lượng", "tổng thời lượng sử dụng")], "thoi_luong_pin", "tuyen_bo", CF["tai_nghe"])
+    assert r["dieu_kien"].get("bo_phan") == "kem_hop_sac"

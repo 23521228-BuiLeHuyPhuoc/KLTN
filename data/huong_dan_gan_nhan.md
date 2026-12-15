@@ -868,7 +868,7 @@ Cụm phủ nhiều giá trị (`cum_phu.mau`, mục 6.8): "mọi điều kiện
 |  | `nghe_nhac` | – | "nghe nhạc" |
 | `phien_ban` | `ten_san_pham` | – | – |
 | `bo_tiep_hop` | `gia_tri_so` | "bộ tiếp hợp", "củ sạc", "Bộ sạc" | "cục sạc", "adapter" |
-| `cach_sac` | `cap` | "cáp sạc USB-C" | "sạc có dây", "sạc dây" |
+| `cach_sac` | `cap` | "cáp sạc USB-C" | "sạc có dây", "sạc dây", "qua USB-C" |
 |  | `magsafe` | "MagSafe" | – |
 |  | `khong_day` | "Sạc không dây", "Qi2" | – |
 | `moc_phan_tram` | `gia_tri_so` | "Sạc lên đến 50%", "sạc đầy 100%" | "sạc đầy" |
@@ -911,7 +911,7 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 |  | `xuyen_am` | "Ambient", "Môi trường xung quanh" | "xuyên âm", "âm thanh xung quanh" |
 | `bo_phan` | `tai_nghe` | "tai nghe" | "riêng tai nghe", "mỗi lần sạc" |
 |  | `hop_sac` | "hộp sạc" | "case" |
-|  | `kem_hop_sac` (chỉ `thoi_luong_pin`) | "Tổng thời gian", "tai nghe và hộp tai nghe" | "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc" |
+|  | `kem_hop_sac` (chỉ `thoi_luong_pin`) | "Tổng thời gian", "tai nghe và hộp tai nghe" | "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng" |
 | `hoat_dong` | `nghe_nhac` | "phát nhạc", "Thời gian phát" | "nghe nhạc", "âm nhạc", "nhạc" |
 |  | `dam_thoai` | "đàm thoại" | "gọi điện", "nghe gọi", "thời gian thoại", "cuộc gọi" |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
@@ -928,7 +928,7 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 |---|---|---|---|
 | `che_do_nguon` | `thuong` | – | "chế độ thường" |
 |  | `nguon_thap` | "Chế Độ Nguồn Điện Thấp" | "tiết kiệm pin", "nguồn điện thấp" |
-| `hoat_dong` | `su_dung_binh_thuong` | "sử dụng bình thường" | "dùng bình thường", "dùng hằng ngày" |
+| `hoat_dong` | `su_dung_binh_thuong` | "sử dụng bình thường" | "dùng bình thường", "dùng hằng ngày", "sử dụng thông thường" |
 |  | `tap_luyen` | "tập luyện ngoài trời" | "tập luyện", "tập thể thao" |
 |  | `theo_doi_giac_ngu` | "theo dõi giấc ngủ" | – |
 |  | `chi_mang_di_dong` (chỉ phía tuyên bố) (chỉ `thoi_luong_pin`) | – | "chỉ dùng mạng di động" |

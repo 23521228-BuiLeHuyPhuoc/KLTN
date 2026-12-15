@@ -87,7 +87,7 @@ cach_dien_dat:
   hoat_dong:
     su_dung_binh_thuong:
       tu_tai_lieu: ["sử dụng bình thường"]
-      hieu_biet_chung: ["dùng bình thường", "dùng hằng ngày"]
+      hieu_biet_chung: ["dùng bình thường", "dùng hằng ngày", "sử dụng thông thường"]
     tap_luyen:
       tu_tai_lieu: ["tập luyện ngoài trời"]
       hieu_biet_chung: ["tập luyện", "tập thể thao"]

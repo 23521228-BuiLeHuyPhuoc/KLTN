@@ -195,7 +195,7 @@ cach_dien_dat:
   cach_sac:
     cap:
       tu_tai_lieu: ["cáp sạc USB-C"]
-      hieu_biet_chung: ["sạc có dây", "sạc dây"]
+      hieu_biet_chung: ["sạc có dây", "sạc dây", "qua USB-C"]
     magsafe:
       tu_tai_lieu: ["MagSafe"]
       hieu_biet_chung: []

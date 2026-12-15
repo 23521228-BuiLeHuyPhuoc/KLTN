@@ -478,6 +478,11 @@ def hieu_dieu_kien(cac_dk, thuoc_tinh, phia, cau_hinh, gia_tri=None):
         khop = _tim_khop(c, ung_vien)
         if not khop and dk["loai"] != "kieu_gia_tri" and _gon(dk["cum"]) not in cum_kieu_cfg:   # cụm kiểu giá trị ("lên đến") không phải cụm rút gọn
             khop = _khop_trong_trich(c, dk["trich"], ung_vien)
+        elif len(khop) == 1 and dk["loai"] != "kieu_gia_tri" and _gon(dk["cum"]) not in cum_kieu_cfg:
+            # Cụm LLM rút gọn ("hộp sạc") khớp thẳng nhưng câu trích có cụm cấu hình dài hơn bao nó ("kết hợp hộp sạc"): cụm dài nhất thắng (phụ lục 13)
+            dai = _khop_trong_trich(c, dk["trich"], ung_vien)
+            if dai and dai[0][2] == khop[0][2] and dai[0][3] != khop[0][3] and len(dai[0][4]) > len(khop[0][4]):
+                khop = dai
         if khop:
             for _, _, ten, gt, cum_cfg in khop:
                 if ten not in dk_bb:
@@ -513,6 +518,10 @@ def hieu_dieu_kien(cac_dk, thuoc_tinh, phia, cau_hinh, gia_tri=None):
         else:
             ra["dieu_kien_khac"].append({"loai": dk["loai"], "cum": dk["cum"], "trich": dk["trich"]})
     for ten, cac_gia_tri in gia.items():
+        if len(cac_gia_tri) > 1:   # "liên tục" là chữ thừa (HD 6.8 ý 3): chưa nêu hoạt động thì không đối chọi với hoạt động cụ thể
+            cu_the = {k: v for k, v in cac_gia_tri.items() if v != "chua_ro_hoat_dong"}
+            if cu_the:
+                cac_gia_tri = cu_the
         if len(cac_gia_tri) == 1:
             ra["dieu_kien"][ten] = next(iter(cac_gia_tri.values()))
             ra["trich"][f"dieu_kien.{ten}"] = trich_dk[ten]
@@ -664,6 +673,9 @@ def _bo_sung_dieu_kien(muc, vung, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung, m
         gia, cum_thay, mo_ho_so = {}, [], False
         for dau, cuoi, _, gt, cum_cfg in (x for x in khop if x[2] == ten):
             chu_cum = vung.text[dau:cuoi]
+            # Cụm kiểu giá trị chỉ tính khi đứng liền giá trị của mục (T5.4), không lấy cụm của mệnh đề khác trong vùng dò
+            if (tt_yaml.get("dieu_kien_bat_buoc") or {}).get(ten) == "kieu_gia_tri" and not (dau < vung.hi and vung.lo < cuoi):
+                continue
             if ten in dieu_kien_so and gt == "gia_tri_so":
                 don_vi = dieu_kien_so[ten]["don_vi"]
                 so = _so_dieu_kien(don_vi, [chu_cum], cum_cfg, (cach[ten][gt] or {}).get("gia_tri_ngam"), chung)
@@ -687,13 +699,25 @@ def _bo_sung_dieu_kien(muc, vung, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung, m
                     so_dk = {"so": g.so, "don_vi": don_vi}
                     gia.setdefault(_khoa_so(so_dk), so_dk)
                     cum_thay.append(g.chu)
-        if (not gia and not mo_ho_so and van_ban_doan and phia == "tai_lieu" and ten in dieu_kien_so
+        if (not gia and not mo_ho_so and van_ban_doan and phia == "tai_lieu"
                 and (tt_yaml.get("dieu_kien_bat_buoc") or {}).get(ten) == "phu_kien"):
             text = _gop(van_ban_doan)
             ung_vien = [x for x in _ung_vien(cau_hinh, phia, thuoc_tinh, giu_ngoac=True)]
             for dau, cuoi, _, gt, cum_cfg in (x for x in _tim_khop(chuan_hoa_chu(text), ung_vien) if x[2] == ten):
-                so = _so_dieu_kien(dieu_kien_so[ten]["don_vi"], [text[dau:cuoi]], cum_cfg, (cach[ten][gt] or {}).get("gia_tri_ngam"), chung)                     if gt == "gia_tri_so" else None
+                if gt != "gia_tri_so":   # phụ kiện không dạng số ("cáp sạc đi kèm"): cụm cấu hình trong chú thích là giá trị
+                    gia.setdefault(_khoa_so(gt), gt)
+                    cum_thay.append(text[dau:cuoi])
+                    continue
+                so = _so_dieu_kien(dieu_kien_so[ten]["don_vi"], [text[dau:cuoi]], cum_cfg, (cach[ten][gt] or {}).get("gia_tri_ngam"), chung)
                 if so is not None:
+                    cac_so = [so]
+                else:   # "củ sạc Xiaomi 67W hoặc cao hơn": số cùng đơn vị trong cùng câu của chú thích, bỏ số bằng giá trị của mục
+                    dau_cau = max(text.rfind(". ", 0, dau) + 2 if text.rfind(". ", 0, dau) >= 0 else 0, text.rfind("\n", 0, dau) + 1)
+                    cuoi_cau = [x for x in (text.find(". ", cuoi), text.find("\n", cuoi)) if x >= 0]
+                    cau = text[dau_cau:min(cuoi_cau) if cuoi_cau else len(text)]
+                    cac_so = sorted({g.so for g in _bo_gia_tri_cua_muc(tim_gia_tri(cau, chung), gia_tri_muc)
+                                     if g.don_vi == dieu_kien_so[ten]["don_vi"]})
+                for so in cac_so:
                     so_dk = {"so": so, "don_vi": dieu_kien_so[ten]["don_vi"]}
                     gia.setdefault(_khoa_so(so_dk), so_dk)
                     cum_thay.append(text[dau:cuoi])

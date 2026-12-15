@@ -371,6 +371,10 @@ def tim_kieu_gia_tri(cau, gia_tri, chung, cum_them=None, cho_so_dieu_kien=False)
                       or re.match(r"\s*\(\s*" + mau, sau))
         if co and (tot is None or len(t) > len(tot[0])):
             tot = (t, kieu)
+    if tot is None:   # tiêu đề nhóm ngay trên số, cụm kiểu nằm cuối ngoặc: "(mAh, Typical)\n50"
+        for t, kieu in ung_vien.items():
+            if re.search(r"\([^()]*" + _mau_cum(t) + r"\s*\)[\s:]*\Z", truoc) and (tot is None or len(t) > len(tot[0])):
+                tot = (t, kieu)
     if tot:
         return KieuGiaTri(tot[1], tot[0], tot[0] in goi)
     return KieuGiaTri("khong_neu", None, False)
