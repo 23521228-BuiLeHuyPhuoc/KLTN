@@ -50,7 +50,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [x] [Bước 27](#b27) · 17/11 – 19/11 · Cài bộ quyết định A–D, sinh lý do, kiểm thử
 - [ ] [Bước 28](#b28) · 20/11 · Ghép phương pháp P, đo độ đúng trích xuất
 - [ ] [Bước 29](#b29) · 21/11 · Tách và lọc tuyên bố tự động
-- [ ] [Bước 30](#b30) · 22/11 – 23/11 · Cài đặt đối chứng B1, B2, B3
+- [x] [Bước 30](#b30) · 22/11 – 23/11 · Cài đặt đối chứng B1, B2, B3
 - [ ] [Bước 31](#b31) · 24/11 · Làm hai bản bỏ thành phần P−ĐK, P−NN
 - [ ] [Bước 32](#b32) · 24/11 – 25/11 · Đo độ tin cậy nhãn: gán lại 20%, tính kappa
 - [ ] [Bước 33](#b33) · 26/11 – 27/11 · Chọn cấu hình, khóa cấu hình, niêm phong nhãn
@@ -803,11 +803,11 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] **B1:** LLM nhận đúng bộ thông số đã trích của P (của tuyên bố và của bằng chứng) cùng hướng dẫn gán nhãn, rồi tự gán bốn nhãn (khung câu lệnh T12.2).
-- [ ] **B2:** LLM đọc tuyên bố và top-k đoạn, gán bốn nhãn theo hướng dẫn có định nghĩa và ví dụ nhãn Lệch điều kiện (khung T12.3).
-- [ ] **B3:** cài gói `semviqa`; chạy các mô hình ba nhãn đã huấn luyện của SemViQA [7] trên cặp tuyên bố và bằng chứng. Trên Hugging Face có bốn mô hình ba nhãn: `SemViQA/tc-xlmr-viwikifc`, `tc-xlmr-isedsc01`, `tc-infoxlm-viwikifc`, `tc-infoxlm-isedsc01` (tra ngày 11/10/2026). Chọn một mô hình trên tập phát triển; kiểm tra thứ tự nhãn và độ dài tối đa trong thẻ mô hình.
-- [ ] Chạy lại B0 của Bước 15 trên toàn tập phát triển.
-- [ ] B0–B2 dùng cùng LLM, cùng cấu hình với P; số lần thử câu lệnh bằng số lần thử dành cho câu lệnh trích xuất của P ([T6.2](#t6-2)).
+- [x] **B1:** LLM nhận đúng bộ thông số đã trích của P (của tuyên bố và của bằng chứng) cùng hướng dẫn gán nhãn, rồi tự gán bốn nhãn (khung câu lệnh T12.2).
+- [x] **B2:** LLM đọc tuyên bố và top-k đoạn, gán bốn nhãn theo hướng dẫn có định nghĩa và ví dụ nhãn Lệch điều kiện (khung T12.3).
+- [x] **B3:** cài gói `semviqa`; chạy các mô hình ba nhãn đã huấn luyện của SemViQA [7] trên cặp tuyên bố và bằng chứng. Trên Hugging Face có bốn mô hình ba nhãn: `SemViQA/tc-xlmr-viwikifc`, `tc-xlmr-isedsc01`, `tc-infoxlm-viwikifc`, `tc-infoxlm-isedsc01` (tra ngày 11/10/2026). Chọn một mô hình trên tập phát triển; kiểm tra thứ tự nhãn và độ dài tối đa trong thẻ mô hình.
+- [x] Chạy lại B0 của Bước 15 trên toàn tập phát triển.
+- [x] B0–B2 dùng cùng LLM, cùng cấu hình với P; số lần thử câu lệnh bằng số lần thử dành cho câu lệnh trích xuất của P ([T6.2](#t6-2)). *(15/12: cùng GPT-OSS-120B, nhiệt độ 0, mức suy luận medium; B0–B2 mỗi hệ một lần thử. Khác máy chủ: Groq miễn phí từ chối câu lệnh B1, B2 dài khoảng 15 nghìn token, nên B1, B2 chạy qua Ollama Cloud, P chạy trên Groq. B0 chạy trên cả hai máy chủ trùng 104/109 nhãn, kappa 0,773; ghi làm giới hạn. Kết quả và chi tiết ở nhật ký 15/12.)*
 
 **Làm ra:** `src/kiemchung/doi_chung/b1.py`, `b2.py`, `b3.py`; đầu ra của B0–B3 trên tập phát triển.
 

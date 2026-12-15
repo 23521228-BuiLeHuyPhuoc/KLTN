@@ -30,8 +30,9 @@ CAU_LENH_B0 = (
 
 # Nhà cung cấp theo mã mô hình; llm.py không tự suy ra nhà cung cấp, nơi gọi phải nêu. Hai mô hình đã dùng ở
 # Bước 11–12. Mã lạ thì ValueError, không đoán nhà cung cấp.
-NHA_CUNG_CAP = {"gemini-3.6-flash": "gemini", "openai/gpt-oss-120b": "groq"}
-MO_HINH_MAC_DINH = tuple(NHA_CUNG_CAP)
+NHA_CUNG_CAP = {"gemini-3.6-flash": "gemini", "openai/gpt-oss-120b": "groq",
+                "gpt-oss:120b": "ollama"}  # cùng GPT-OSS-120B qua Ollama Cloud khi Groq từ chối câu lệnh dài (Bước 30)
+MO_HINH_MAC_DINH = ("gemini-3.6-flash", "openai/gpt-oss-120b")  # hai mô hình của Bước 15; gpt-oss:120b (Ollama) chỉ chọn tường minh
 
 NHIET_DO = 0  # T6.2
 # Mô hình suy luận tính token suy luận vào giới hạn đầu ra (Bước 10 ghi lại 13/18 bài Gemini bị cắt ở giới hạn thấp).
@@ -104,6 +105,15 @@ def doc_tra_ve(van_ban):
     return ket_qua
 
 
+def tham_so_goi(nha_cung_cap, nhiet_do, max_token_ra):
+    """Tham số yêu cầu. Ollama Cloud: nêu tường minh reasoning_effort "medium" (mức Groq tự đặt cho GPT-OSS) để nằm trong mã băm
+    và nhật ký; groq và gemini giữ nguyên, bộ nhớ đệm cũ còn khớp."""
+    tham_so = {"temperature": nhiet_do, "max_output_tokens": max_token_ra}
+    if nha_cung_cap == "ollama":
+        tham_so["reasoning_effort"] = "medium"
+    return tham_so
+
+
 def goi_json(client, nha_cung_cap, mo_hinh, messages, nhiet_do, max_token_ra):
     """Gọi JSON mode, trả (kết quả, trần token đã dùng). Đầu ra bị cắt hoặc JSON hỏng thì gọi lại một lần với trần gấp đôi.
 
@@ -115,7 +125,7 @@ def goi_json(client, nha_cung_cap, mo_hinh, messages, nhiet_do, max_token_ra):
     Muốn thử lại một yêu cầu đã lưu lỗi thì xóa tệp *.loi.json tương ứng. Quy tắc này áp chung cho mọi hệ (P, B0, B1,
     B2, tách tự động) để chạy lại cho kết quả giống hệt và không tốn thêm lượt gọi."""
     tran2 = 2 * max_token_ra
-    tham_so2 = {"temperature": nhiet_do, "max_output_tokens": tran2}
+    tham_so2 = tham_so_goi(nha_cung_cap, nhiet_do, tran2)
     co_dem = getattr(client, "has_cache", None)
     if co_dem and co_dem(nha_cung_cap, mo_hinh, messages, tham_so2, json_output=True):
         return client.call(nha_cung_cap, mo_hinh, messages, tham_so2, json_output=True), tran2
@@ -126,7 +136,7 @@ def goi_json(client, nha_cung_cap, mo_hinh, messages, nhiet_do, max_token_ra):
             raise LLMError(ma)
     try:
         return client.call(nha_cung_cap, mo_hinh, messages,
-                           {"temperature": nhiet_do, "max_output_tokens": max_token_ra}, json_output=True), max_token_ra
+                           tham_so_goi(nha_cung_cap, nhiet_do, max_token_ra), json_output=True), max_token_ra
     except LLMError as e:
         if e.code not in LOI_BI_CAT:
             raise

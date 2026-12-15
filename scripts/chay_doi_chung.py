@@ -1,4 +1,4 @@
-"""Chạy B1/B2, chỉ ghi đầu ra hệ thống; không đọc nhãn chuẩn."""
+"""Chạy B0/B1/B2, chỉ ghi đầu ra hệ thống; không đọc nhãn chuẩn."""
 import argparse
 from collections import Counter
 import json
@@ -10,8 +10,8 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from kiemchung import tap
-from kiemchung.doi_chung import b1, b2
+from kiemchung import tap, trich_xuat as tx
+from kiemchung.doi_chung import b0, b1, b2
 from kiemchung.doi_chung.chung import MAX_TOKEN_RA, NHA_CUNG_CAP, gia_transport
 from kiemchung.doi_chung.huong_dan import huong_dan_cho_cau_lenh, vi_du_b2, dinh_dang_vi_du
 from kiemchung.llm import LLMClient, LLMError
@@ -35,11 +35,11 @@ def ten_tep(chu):
     return re.sub(r"[^A-Za-z0-9._-]+", "_", chu)
 
 
-def tham_so_chung(ap, thu_muc_ra):
-    """Các tham số chung cho hai script Bước 29–30."""
+def tham_so_chung(ap, thu_muc_ra, mo_hinh_mac_dinh="openai/gpt-oss-120b"):
+    """Các tham số chung cho các script Bước 29–30; mặc định mô hình là mô hình P dùng trên tập phát triển."""
     ap.add_argument("--tuyen-bo", type=Path, default=ROOT / "data/tuyen_bo/thu.jsonl")
     ap.add_argument("--ma-mau", help="mã mẫu, có thể cách nhau bằng dấu phẩy")
-    ap.add_argument("--mo-hinh", default="gemini-3.6-flash", choices=tuple(NHA_CUNG_CAP))
+    ap.add_argument("--mo-hinh", default=mo_hinh_mac_dinh, choices=tuple(NHA_CUNG_CAP))
     ap.add_argument("--max-token-ra", type=int, default=MAX_TOKEN_RA)
     ap.add_argument("--nghi-giay", type=float, default=20)
     ap.add_argument("--timeout", type=float, default=90)
@@ -57,7 +57,7 @@ def kiem_tham_so(ap, args):
 
 
 def tao_client(args, transport):
-    """Chạy thật dùng bộ nhớ đệm chung của P/B0; chạy giả ghi riêng dưới thư mục đầu ra."""
+    """Chạy thật dùng bộ nhớ đệm ket_qua/llm_cache (cùng thư mục với B0 cũ, P dùng thư mục riêng); chạy giả ghi riêng dưới thư mục đầu ra."""
     if args.gia:
         goc = args.thu_muc_ra / "gia"
         return LLMClient(goc / "llm_cache", goc / "llm_calls.jsonl", timeout_s=args.timeout, transport=transport)
@@ -86,27 +86,35 @@ def main(argv=None):
     """Chạy một đối chứng, trả mã thoát; lỗi hạ tầng không ghi kết quả dở."""
     ap = argparse.ArgumentParser(description=__doc__)
     tham_so_chung(ap, ROOT / "ket_qua/doi_chung")
-    ap.add_argument("--he", choices=("b1", "b2"), required=True)
+    ap.add_argument("--he", choices=("b0", "b1", "b2"), required=True)
     ap.add_argument("--trich-xuat", type=Path)
+    ap.add_argument("--xu-ly-lai", action="store_true",
+                    help="b1: chạy lại hậu xử lý của P (cấu hình mặc định) trên từng bản ghi trích xuất trước khi dựng câu lệnh")
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--cach-tach", default="am_tiet", choices=b2.th.CACH_TACH)
     args = ap.parse_args(argv)
     kiem_tham_so(ap, args)
     if args.he == "b1" and args.trich_xuat is None:
         ap.error("--he b1 bắt buộc có --trich-xuat")
+    if args.xu_ly_lai and args.he != "b1":
+        ap.error("--xu-ly-lai chỉ dùng với --he b1")
     if args.k < 1:
         ap.error("--k phải dương")
     tep = args.trich_xuat if args.he == "b1" else args.tuyen_bo
     ds = loc_mau(tap.loc_va_bao(doc_jsonl(tep), args.cho_phep_tap_kiem_tra), args.ma_mau)
-    hd = huong_dan_cho_cau_lenh()
+    if args.xu_ly_lai:
+        ds = [tx.xu_ly_lai(d) for d in ds]
+    hd = huong_dan_cho_cau_lenh() if args.he != "b0" else None
     vd = dinh_dang_vi_du(vi_du_b2()) if args.he == "b2" else None
-    client = tao_client(args, gia_transport)
+    client = tao_client(args, b0.gia_transport if args.he == "b0" else gia_transport)
     kq, vua_goi = [], False
     for d in ds:
         if vua_goi and args.nghi_giay:
             time.sleep(args.nghi_giay)
         try:
-            if args.he == "b1":
+            if args.he == "b0":
+                r = b0.kiem_chung_b0(d, client, args.mo_hinh, args.k, args.cach_tach, max_token_ra=args.max_token_ra)
+            elif args.he == "b1":
                 r = b1.chay_mot(client, args.mo_hinh, d, hd, args.max_token_ra)
             else:
                 r = b2.chay_mot(client, args.mo_hinh, d["tuyen_bo"], d["ma_mau"], args.k, args.cach_tach,

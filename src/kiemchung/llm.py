@@ -18,9 +18,10 @@ import tempfile
 import time
 from typing import Any, Callable
 
-KEY_ENV = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY"}
+KEY_ENV = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "ollama": "OLLAMA_API_KEY"}
 COMMON_PARAMS = {"temperature", "top_p", "max_output_tokens", "seed", "stop"}
-PROVIDER_PARAMS = {"gemini": {"thinking_budget"}, "groq": {"reasoning_effort"}}
+PROVIDER_PARAMS = {"gemini": {"thinking_budget"}, "groq": {"reasoning_effort"}, "ollama": {"reasoning_effort"}}
+OLLAMA_URL = "https://ollama.com/v1/chat/completions"
 
 
 def canonical_json(value: Any) -> str:
@@ -231,6 +232,49 @@ def _groq(request: dict[str, Any], timeout_s: float) -> LLMResult:
                      choice.finish_reason if choice else None)
 
 
+class _HttpStatusError(Exception):
+    """Lỗi HTTP của httpx dưới dạng _safe_error đọc được (status_code, response, body); không mang URL hay tiêu đề."""
+
+    def __init__(self, response):
+        self.status_code, self.response = response.status_code, response
+        try:
+            self.body = response.json()
+        except ValueError:
+            self.body = None
+        super().__init__("")
+
+
+def _ollama(request: dict[str, Any], timeout_s: float) -> LLMResult:
+    """Ollama Cloud, API tương thích OpenAI, gọi thẳng bằng httpx (máy không có gói openai)."""
+    import httpx
+
+    body = dict(request["parameters"])
+    if "max_output_tokens" in body:
+        body["max_tokens"] = body.pop("max_output_tokens")
+    if request["output_schema"] is not None:
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "extraction", "schema": request["output_schema"], "strict": False}}
+    elif request["json_output"]:
+        body["response_format"] = {"type": "json_object"}
+    body.update(model=request["model"], messages=request["messages"])
+    with httpx.Client(timeout=timeout_s) as client:
+        response = client.post(OLLAMA_URL, json=body,
+                               headers={"Authorization": f"Bearer {os.environ[KEY_ENV['ollama']]}"})
+    if response.status_code >= 400:
+        raise _HttpStatusError(response)
+    data = response.json()
+    usage = data.get("usage") or {}
+    choices = data.get("choices") or []
+    choice = choices[0] if choices else None
+    message = (choice.get("message") or {}) if choice else {}  # message.reasoning (nếu có) bị bỏ, không lưu
+    return LLMResult(message.get("content") or "", "ollama", request["model"], data.get("model"),
+                     {"input_tokens": usage.get("prompt_tokens"),
+                      "output_tokens": usage.get("completion_tokens"),
+                      "total_tokens": usage.get("total_tokens"),
+                      "reasoning_tokens": (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")},
+                     choice.get("finish_reason") if choice else None)
+
+
 class LLMClient:
     def __init__(self, cache_dir: str | Path = "ket_qua/llm_cache",
                  log_path: str | Path = "ket_qua/llm_calls.jsonl", *,
@@ -332,7 +376,7 @@ class LLMClient:
         if self.mode == "live" and not os.environ.get(KEY_ENV[provider]):
             self._log(request, digest, "blocked", started, error="missing_api_key", usage=None)
             raise LLMError(f"missing_api_key:{KEY_ENV[provider]}")
-        transport = self.transport or {"gemini": _gemini, "groq": _groq}[provider]
+        transport = self.transport or {"gemini": _gemini, "groq": _groq, "ollama": _ollama}[provider]
         for attempt in range(1, self.max_retries + 2):
             attempt_started = time.perf_counter()
             error = None

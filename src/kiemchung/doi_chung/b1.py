@@ -20,6 +20,8 @@ CÁCH ĐỌC BỘ THÔNG SỐ
 - "san_pham_ma": mã mẫu của sản phẩm mà mục gọi tên; null khi mục không gọi tên sản phẩm.
 - "goi_muc_cao": true khi mục dùng chữ gọi mức cao ("tối đa", "đỉnh", "cực đại") (mục 6.5 của hướng dẫn).
 - "xung_dot": điều kiện mà mục ghi từ hai giá trị trở lên, nên chưa xác định được giá trị của điều kiện đó.
+- "nhan_dong": chữ thật của dòng thông số trong tài liệu, kèm tiêu đề nhóm phía trên (có thể là null).
+- "dieu_kien_phu": điều kiện cấu hình nhận ra nhưng không bắt buộc với thuộc tính của mục, ví dụ số phút sạc ở dòng thời lượng pin.
 
 Trả về đúng một đối tượng JSON, không thêm chữ nào khác: {"nhan": "<một trong bốn nhãn>", "ly_do": "<lý do ngắn>"}
 
@@ -30,10 +32,10 @@ Bộ thông số trích từ tài liệu:
 
 
 # B1 nhận cùng thông tin mà quyet_dinh đọc từ bản ghi trích xuất (ma_doan, thuoc_tinh, gia_tri, don_vi, dieu_kien,
-# dieu_kien_khac, kieu_gia_tri, cum_kieu, goi_muc_cao, xung_dot, trich, san_pham_ma, ngu_canh), nhưng không nhận kết quả
+# dieu_kien_khac, dieu_kien_phu, kieu_gia_tri, cum_kieu, goi_muc_cao, xung_dot, trich, san_pham_ma, ngu_canh, nhan_dong), nhưng không nhận kết quả
 # các luật của P (lan_dieu_kien, san_pham_khac, cung_thuoc_tinh...): B1 tự suy luận từ dữ liệu thô đó.
 GIU = {"ma_doan", "thuoc_tinh", "gia_tri", "don_vi", "dieu_kien", "kieu_gia_tri", "cum_kieu", "goi_muc_cao",
-       "dieu_kien_khac", "ngu_canh", "xung_dot", "san_pham_ma", "trich"}
+       "dieu_kien_khac", "ngu_canh", "xung_dot", "san_pham_ma", "trich", "nhan_dong", "dieu_kien_phu"}
 
 
 def thong_tin_san_pham(ban_ghi):
