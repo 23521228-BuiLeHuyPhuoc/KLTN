@@ -7,8 +7,8 @@
 
 ## Số lượng
 
-- Số tuyên bố: 66; số lỗi LLM hay lỗi đọc đầu ra: 3 (tb-00019: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00026: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00059: json_khong_doc_duoc: Invalid control character at: line 397 column 25 (char 9208)).
-- Số mục tài liệu: 461 (giữ 456, bị loại 5).
+- Số tuyên bố: 66; số lỗi LLM hay lỗi đọc đầu ra: 2 (tb-00019: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response, tb-00026: llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response).
+- Số mục tài liệu: 485 (giữ 480, bị loại 5).
 
 ## Trường bị loại (theo lý do và theo phía)
 
@@ -27,7 +27,7 @@
 ## Điều kiện lạ (dieu_kien_khac)
 
 - Số tuyên bố có dieu_kien_khac: 4/66.
-- Số mục tài liệu giữ có dieu_kien_khac: 17/456.
+- Số mục tài liệu giữ có dieu_kien_khac: 17/480.
 
 Cụm ở phía tuyên bố:
 
@@ -47,4 +47,4 @@ Cụm ở phía tài liệu:
 
 ## Thuộc tính so với tách tay (tham khảo, đo chính thức ở Bước 28)
 
-- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 95,5% (63/66).
+- Tỉ lệ thuoc_tinh trích khớp thuoc_tinh tách tay: 97,0% (64/66).
