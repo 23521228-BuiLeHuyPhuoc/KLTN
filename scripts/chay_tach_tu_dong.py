@@ -65,7 +65,7 @@ def bao_cao(tu_dong, tach_tay, cac_bai, gia):
 def main(argv=None):
     """Tách mọi bài của các mẫu trong tệp tách tay và ghi kết quả tất định."""
     ap = argparse.ArgumentParser(description=__doc__)
-    tham_so_chung(ap, ROOT / "ket_qua/tach_tu_dong")
+    tham_so_chung(ap, ROOT / "ket_qua/tach_tu_dong", "gemini-3.6-flash")
     args = ap.parse_args(argv)
     kiem_tham_so(ap, args)
     tay = loc_mau(tap.loc_va_bao(doc_jsonl(args.tuyen_bo), args.cho_phep_tap_kiem_tra), args.ma_mau)

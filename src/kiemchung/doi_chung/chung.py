@@ -22,8 +22,9 @@ def doc_tra_ve(chu):
         return kq
     nhan = d.get("nhan")
     kq.update(nhan_goc=nhan, ly_do=d.get("ly_do"), doan=d.get("doan", []))
-    bang = dict(zip(("đúng", "sai", "lệch điều kiện", "chưa đủ thông tin", "dung", "lech", "chua_du"),
-                    ("DUNG", "SAI", "LECH", "CHUA_DU", "DUNG", "LECH", "CHUA_DU")))
+    # "Lệch" là tên nhãn ở bảng D1–D6 của hướng dẫn nhúng trong câu lệnh, nên coi là bí danh của "Lệch điều kiện".
+    bang = dict(zip(("đúng", "sai", "lệch điều kiện", "chưa đủ thông tin", "dung", "lech", "chua_du", "lệch", "lech dieu kien"),
+                    ("DUNG", "SAI", "LECH", "CHUA_DU", "DUNG", "LECH", "CHUA_DU", "LECH", "LECH")))
     ma = bang.get(" ".join(unicodedata.normalize("NFC", nhan).lower().split())) if isinstance(nhan, str) else None
     if ma is None:
         kq["loi"] = f"nhan_la: {nhan!r}"

@@ -77,7 +77,13 @@ def test_nhan(chu, ma):
         assert doc_tra_ve(f"```json\n{d}\n```")["nhan"] == ma
 
 
-@pytest.mark.parametrize("chu", ['{"nhan":"Lệch"}', '{"nhan":"abc"}', "{", "[]", "{}", '{"nhan":5}'])
+@pytest.mark.parametrize("chu,ma", [("Lệch", "LECH"), ("lệch", "LECH"), ("LỆCH", "LECH"), ("Lech", "LECH"),
+                                      ("Lệch điều kiện", "LECH"), ("lech dieu kien", "LECH")])
+def test_nhan_bi_danh_lech(chu, ma):
+    assert doc_tra_ve(json.dumps({"nhan": chu}, ensure_ascii=False))["nhan"] == ma
+
+
+@pytest.mark.parametrize("chu", ['{"nhan":"Lệch nhẹ"}', '{"nhan":"abc"}', "{", "[]", "{}", '{"nhan":5}'])
 def test_nhan_loi(chu):
     assert doc_tra_ve(chu)["nhan"] == "LOI"
     assert doc_tra_ve(chu)["loi"]
@@ -88,13 +94,25 @@ def test_bo_thong_so():
            "bo_qua": [], "dieu_kien_phu": [], "dieu_kien": {}, "khac_san_pham": False}
     bg = {"tuyen_bo": muc, "bang_chung": [muc, {**muc, "khac_san_pham": True}]}
     tb, tl = b1.bo_thong_so_cho_b1(bg)
-    khoa = ("thuoc_tinh", "gia_tri", "trich", "dieu_kien")
+    khoa = ("thuoc_tinh", "gia_tri", "trich", "dieu_kien", "dieu_kien_phu")
     assert json.loads(tl) == [{k: muc[k] for k in khoa}]
     assert {k: v for k, v in json.loads(tb).items() if k in khoa} == {k: muc[k] for k in khoa}
     assert set(json.loads(tb)) == set(khoa) | {"ma_mau", "ten_san_pham", "hang", "chu_tuyen_bo"}
     assert tb == json.dumps(json.loads(tb), ensure_ascii=False, sort_keys=True, indent=1)
     assert "nguon_dieu_kien" in muc
     assert b1.bo_thong_so_cho_b1({"tuyen_bo": None, "bang_chung": [], "loi": "hỏng"}) == ("null", "[]")
+
+
+def test_b1_nhan_dong_va_dieu_kien_phu():
+    assert {"nhan_dong", "dieu_kien_phu"} <= b1.GIU
+    muc = {"ma_doan": "d#1", "thuoc_tinh": "pin", "gia_tri": 6, "nhan_dong": "Thời lượng pin: 6 giờ",
+           "dieu_kien_phu": {"sac_phut": {"so": 5, "don_vi": "phut"}}, "nguon_dieu_kien": {}, "bo_qua": []}
+    tb, tl = (json.loads(x) for x in b1.bo_thong_so_cho_b1({"tuyen_bo": muc, "bang_chung": [muc]}))
+    for m in (tb, tl[0]):
+        assert m["nhan_dong"] == "Thời lượng pin: 6 giờ" and m["dieu_kien_phu"]["sac_phut"]["so"] == 5
+        assert "nguon_dieu_kien" not in m and "bo_qua" not in m
+    cl = b1.ghep_cau_lenh({"tuyen_bo": muc, "bang_chung": [muc]}, "HD")
+    assert '"nhan_dong"' in cl and '"dieu_kien_phu"' in cl
 
 
 def test_chay_b1_loi_trich_xuat_tra_loi_khong_goi_llm(tmp_path):
@@ -153,9 +171,45 @@ def test_script_gia(tmp_path, monkeypatch, he):
     ra = tmp_path / "ra"
     args = ["--he", he, "--trich-xuat" if he == "b1" else "--tuyen-bo", str(tep), "--gia", "--thu-muc-ra", str(ra)]
     assert script.main(args) == 0
-    tep_ra = ra / f"{he}_thu_gemini-3.6-flash_gia.jsonl"
+    tep_ra = ra / f"{he}_thu_openai_gpt-oss-120b_gia.jsonl"
     truoc = tep_ra.read_bytes()
     assert script.main(args) == 0
     assert tep_ra.read_bytes() == truoc
     assert "tu_bo_nho_dem" not in truoc.decode("utf-8")
     assert json.loads(truoc)["nhan"] in {"DUNG", "SAI", "LECH", "CHUA_DU"}
+
+
+def test_script_b1_xu_ly_lai(tmp_path, monkeypatch):
+    script = nap_script("chay_doi_chung")
+    goi = []
+    monkeypatch.setattr(script.tx, "xu_ly_lai", lambda d: goi.append(d["id"]) or {**d, "tuyen_bo": {"thuoc_tinh": "pin", "gia_tri": 6,
+                        "nhan_dong": "dòng đã xử lý lại"}})
+    tep = tmp_path / "thu.jsonl"
+    tep.write_text(json.dumps({"id": "tb-1", "ma_mau": "dt-a", "tuyen_bo": None, "bang_chung": []}) + "\n", encoding="utf-8")
+    ra = tmp_path / "ra"
+    assert script.main(["--he", "b1", "--xu-ly-lai", "--trich-xuat", str(tep), "--gia", "--thu-muc-ra", str(ra)]) == 0
+    assert goi == ["tb-1"]
+    dem = [t.read_text(encoding="utf-8") for t in (ra / "gia/llm_cache").glob("*.json")]
+    assert len(dem) == 1 and "dòng đã xử lý lại" in dem[0]
+    with pytest.raises(SystemExit):
+        script.main(["--he", "b2", "--xu-ly-lai", "--tuyen-bo", str(tep), "--gia", "--thu-muc-ra", str(ra)])
+
+
+def test_script_b0_gia_khong_doc_nhan_va_khong_ghi_de_buoc15(tmp_path, monkeypatch):
+    script = nap_script("chay_doi_chung")
+    monkeypatch.setattr(script.b0, "lay_doan", lambda *a: [("dt-a#001", "pin 6 giờ")])
+    tep = tmp_path / "thu.jsonl"
+    tep.write_text(json.dumps({"id": "tb-1", "ma_mau": "dt-a", "tuyen_bo": "pin 6 giờ"}) + "\n", encoding="utf-8")
+    ra = tmp_path / "ra"
+    assert script.main(["--he", "b0", "--tuyen-bo", str(tep), "--gia", "--thu-muc-ra", str(ra)]) == 0
+    r = json.loads((ra / "b0_thu_openai_gpt-oss-120b_gia.jsonl").read_text(encoding="utf-8"))
+    assert r["id"] == "tb-1" and r["nhan"] in {"DUNG", "SAI", "CHUA_DU", "LOI"} and "tu_bo_nho_dem" not in r
+    assert [p.name for p in ra.iterdir() if p.is_file()] == ["b0_thu_openai_gpt-oss-120b_gia.jsonl", "b0_thu_openai_gpt-oss-120b_gia.md"]
+
+
+def test_script_mac_dinh_mo_hinh_la_gpt_oss():
+    script = nap_script("chay_doi_chung")
+    import argparse
+    ap = argparse.ArgumentParser()
+    script.tham_so_chung(ap, Path("x"))
+    assert ap.parse_args([]).mo_hinh == "openai/gpt-oss-120b"

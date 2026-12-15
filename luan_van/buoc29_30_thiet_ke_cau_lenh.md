@@ -58,6 +58,8 @@ B1 nhận đúng đầu vào của bộ quyết định trong P: bộ thông s�
 
 *Sửa ngày 18/11 (rà soát T-12):* bộ quyết định của P có đọc chữ tuyên bố, mã mẫu, hãng, `san_pham_ma`, `goi_muc_cao`, `xung_dot` (cho QĐ15, sản phẩm khác, cách gọi theo hãng), nên B1 nhận thêm các trường đó: phần tuyên bố có `chu_tuyen_bo`, `ma_mau`, `ten_san_pham`, `hang`; mọi mục giữ thêm `san_pham_ma`, `goi_muc_cao`, `xung_dot`. B1 vẫn không nhận kết quả các luật của P (`lan_dieu_kien`, cờ `san_pham_khac` của tuyên bố) và không nhận đoạn tài liệu. Mục `khac_san_pham` vẫn bị bỏ vì P lọc ở khâu trích xuất, trước bộ quyết định. Trần token ra của B0–B2 nâng lên 8192, bằng P. Câu lệnh thêm bốn dòng ở mục "CÁCH ĐỌC BỘ THÔNG SỐ". Câu "B1 không nhận chữ tuyên bố gốc" ở đoạn trên không còn đúng.
 
+*Sửa ngày 15/12 (Bước 30, rà soát trước khi chạy):* bộ quyết định của P còn đọc `nhan_dong` (chữ thật của dòng tài liệu) và `dieu_kien_phu` (điều kiện cấu hình không bắt buộc), nên B1 nhận thêm hai trường này và câu lệnh thêm hai dòng ở mục "CÁCH ĐỌC BỘ THÔNG SỐ". B1 nhận bộ thông số sau hậu xử lý hiện tại của P (`trich_xuat.xu_ly_lai`, cờ `--xu-ly-lai`), không phải bản ghi trích xuất cũ trên đĩa. Sửa trước lần chạy đầu trên tập phát triển nên không tính là một lần thử câu lệnh.
+
 <!-- CAU_LENH_B1: bat_dau -->
 ```text
 Bạn gán nhãn cho một tuyên bố quảng cáo về thông số kỹ thuật. Bạn không có văn bản gốc; bạn chỉ có bộ thông số đã trích từ tuyên bố và từ tài liệu chính hãng (JSON dưới đây, mỗi trường kèm câu trích nguyên văn ở "trich"). Theo hướng dẫn gán nhãn, gán cho tuyên bố đúng một trong bốn nhãn: "Đúng", "Sai", "Lệch điều kiện", "Chưa đủ thông tin".
@@ -76,6 +78,8 @@ CÁCH ĐỌC BỘ THÔNG SỐ
 - "san_pham_ma": mã mẫu của sản phẩm mà mục gọi tên; null khi mục không gọi tên sản phẩm.
 - "goi_muc_cao": true khi mục dùng chữ gọi mức cao ("tối đa", "đỉnh", "cực đại") (mục 6.5 của hướng dẫn).
 - "xung_dot": điều kiện mà mục ghi từ hai giá trị trở lên, nên chưa xác định được giá trị của điều kiện đó.
+- "nhan_dong": chữ thật của dòng thông số trong tài liệu, kèm tiêu đề nhóm phía trên (có thể là null).
+- "dieu_kien_phu": điều kiện cấu hình nhận ra nhưng không bắt buộc với thuộc tính của mục, ví dụ số phút sạc ở dòng thời lượng pin.
 
 Trả về đúng một đối tượng JSON, không thêm chữ nào khác: {"nhan": "<một trong bốn nhãn>", "ly_do": "<lý do ngắn>"}
 
