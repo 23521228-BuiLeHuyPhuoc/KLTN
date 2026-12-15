@@ -115,6 +115,14 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 15/12/2026 — Bước 32 (gán lại mù 52 câu, kappa trước thảo luận)
+
+- Người thực hiện gán lại mù 52 tuyên bố (9 tập phát triển, 43 tập kiểm tra) trên `data/nhan/cong_cu_gan_nhan_buoc32.html`, tổng 47 phút 46 giây, trung vị 37,5 giây mỗi câu. `kiem_nhan.py --gan-lai-buoc32` không báo lỗi. Trang do agent `coder` viết, Claude kiểm: không có nhãn cũ trong dữ liệu nhúng, đúng 52 mã.
+- Kappa trong một người, tính trước khi thảo luận (`ket_qua/do_tin_cay_nhan.md`): 52 câu có kappa 4 nhãn 0,166 (đồng ý 36/52), kappa riêng Lệch −0,106; gộp với 30 câu lượt 3 bộ thử thành 82 câu có kappa 4 nhãn 0,295, riêng Lệch 0,234. Phần tập phát triển (gán tay) 0,122 trên 9 câu; phần có AI hỗ trợ (tập kiểm tra và bộ thử) 0,314 trên 73 câu.
+- Kappa thấp hơn tỷ lệ đồng ý nhiều vì 44/52 nhãn gốc là Đúng. Hai lần gán mỗi lần có 5 câu Lệch nhưng không trùng câu nào. Ghi làm giới hạn ở Chương 4.
+- Claude chỉ tính số và liệt kê 16 câu khác nhãn, không nói câu nào đúng: theo Bước 32, việc sửa nhãn chuẩn do người thực hiện tự quyết và không dựa trên đầu ra của hệ thống nào.
+- Không có người gán thứ hai (CBHD đồng ý 04/12), nên Bước 32 chỉ báo kappa trong một người. Sửa chữ việc 32.3 trong Google Sheet cho khớp kế hoạch (bỏ "giữa hai người").
+
 ## 15/12/2026 — Bước 30 (xong: chạy B0–B3 trên tập phát triển)
 
 - Rà trước khi chạy (agent `architect`, Claude kiểm lại): B1 nhận bộ thông số của P sau `xu_ly_lai` (cờ `--xu-ly-lai`) và thêm hai trường bộ quyết định của P có đọc là `nhan_dong`, `dieu_kien_phu`; câu lệnh B1 thêm hai dòng giải thích, ghi trong `luan_van/buoc29_30_thiet_ke_cau_lenh.md`. Sửa này để B1 nhận đủ thông tin như P, không tính là một lần thử câu lệnh. `scripts/chay_doi_chung.py` chạy được cả B0. B0, B1, B2 mỗi hệ chạy một lần (lần thử 1) trên 109 tuyên bố.
