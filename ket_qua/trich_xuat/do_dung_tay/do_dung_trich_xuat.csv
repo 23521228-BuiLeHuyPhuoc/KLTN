@@ -247,11 +247,11 @@ tb-00015,tuyen_bo,P,bo_phan,dung,{},{},0
 tb-00015,tuyen_bo,P,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00015,tuyen_bo,P,gia_tri,dung,3000,3000.0,1
 tb-00015,tuyen_bo,P,don_vi,dung,"""nit""","""nit""",1
-tb-00015,tuyen_bo,P,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00015,tuyen_bo,P,dieu_kien_khac,sai,"[""dưới ánh nắng gay gắt""]",[],1
+tb-00015,tuyen_bo,P,dieu_kien,dung,"{""che_do_hien_thi"": ""ngoai_troi""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00015,tuyen_bo,P,dieu_kien_khac,dung,[],[],0
 tb-00015,tuyen_bo,P,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00015,tuyen_bo,P,dieu_kien_gop,sai,,,1
-tb-00015,tuyen_bo,P,ca_phieu,sai,,,1
+tb-00015,tuyen_bo,P,dieu_kien_gop,dung,,,1
+tb-00015,tuyen_bo,P,ca_phieu,dung,,,1
 tb-00015,tai_lieu,P,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00015,tai_lieu,P,phien_ban,dung,{},{},0
 tb-00015,tai_lieu,P,bo_phan,dung,{},{},0
@@ -291,11 +291,11 @@ tb-00021,tuyen_bo,P,bo_phan,dung,{},{},0
 tb-00021,tuyen_bo,P,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00021,tuyen_bo,P,gia_tri,dung,3000,3000.0,1
 tb-00021,tuyen_bo,P,don_vi,dung,"""nit""","""nit""",1
-tb-00021,tuyen_bo,P,dieu_kien,dung,{},{},0
-tb-00021,tuyen_bo,P,dieu_kien_khac,dung,"[""trong ánh sáng mạnh""]","[""trong ánh sáng mạnh""]",1
+tb-00021,tuyen_bo,P,dieu_kien,sai,"{""che_do_hien_thi"": ""ngoai_troi""}",{},1
+tb-00021,tuyen_bo,P,dieu_kien_khac,sai,[],"[""trong ánh sáng mạnh""]",1
 tb-00021,tuyen_bo,P,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00021,tuyen_bo,P,dieu_kien_gop,dung,,,1
-tb-00021,tuyen_bo,P,ca_phieu,dung,,,1
+tb-00021,tuyen_bo,P,dieu_kien_gop,sai,,,1
+tb-00021,tuyen_bo,P,ca_phieu,sai,,,1
 tb-00021,tai_lieu,P,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00021,tai_lieu,P,phien_ban,dung,{},{},0
 tb-00021,tai_lieu,P,bo_phan,dung,{},{},0
@@ -379,11 +379,11 @@ tb-00030,tuyen_bo,P,bo_phan,dung,{},{},0
 tb-00030,tuyen_bo,P,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00030,tuyen_bo,P,gia_tri,dung,3000,3000.0,1
 tb-00030,tuyen_bo,P,don_vi,dung,"""nit""","""nit""",1
-tb-00030,tuyen_bo,P,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00030,tuyen_bo,P,dieu_kien_khac,sai,"[""dưới ánh nắng mạnh""]",[],1
+tb-00030,tuyen_bo,P,dieu_kien,dung,"{""che_do_hien_thi"": ""ngoai_troi""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00030,tuyen_bo,P,dieu_kien_khac,dung,[],[],0
 tb-00030,tuyen_bo,P,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00030,tuyen_bo,P,dieu_kien_gop,sai,,,1
-tb-00030,tuyen_bo,P,ca_phieu,sai,,,1
+tb-00030,tuyen_bo,P,dieu_kien_gop,dung,,,1
+tb-00030,tuyen_bo,P,ca_phieu,dung,,,1
 tb-00030,tai_lieu,P,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00030,tai_lieu,P,phien_ban,dung,{},{},0
 tb-00030,tai_lieu,P,bo_phan,dung,{},{},0
@@ -555,8 +555,8 @@ tb-00087,tuyen_bo,P,bo_phan,dung,{},{},0
 tb-00087,tuyen_bo,P,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00087,tuyen_bo,P,gia_tri,dung,3200,3200.0,1
 tb-00087,tuyen_bo,P,don_vi,dung,"""nit""","""nit""",1
-tb-00087,tuyen_bo,P,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00087,tuyen_bo,P,dieu_kien_khac,sai,"[""dưới ánh nắng gắt""]",[],1
+tb-00087,tuyen_bo,P,dieu_kien,sai,"{""che_do_hien_thi"": ""tu_tang_sang""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00087,tuyen_bo,P,dieu_kien_khac,dung,[],[],0
 tb-00087,tuyen_bo,P,kieu_gia_tri,dung,"""khong_neu""","""khong_neu""",0
 tb-00087,tuyen_bo,P,dieu_kien_gop,sai,,,1
 tb-00087,tuyen_bo,P,ca_phieu,sai,,,1
@@ -665,11 +665,11 @@ tb-00102,tuyen_bo,P,bo_phan,dung,{},{},0
 tb-00102,tuyen_bo,P,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00102,tuyen_bo,P,gia_tri,dung,3200,3200.0,1
 tb-00102,tuyen_bo,P,don_vi,dung,"""nit""","""nit""",1
-tb-00102,tuyen_bo,P,dieu_kien,sai,{},"{""che_do_hien_thi"": ""tu_tang_sang""}",1
-tb-00102,tuyen_bo,P,dieu_kien_khac,sai,"[""dưới ánh sáng mạnh""]",[],1
+tb-00102,tuyen_bo,P,dieu_kien,dung,"{""che_do_hien_thi"": ""tu_tang_sang""}","{""che_do_hien_thi"": ""tu_tang_sang""}",1
+tb-00102,tuyen_bo,P,dieu_kien_khac,dung,[],[],0
 tb-00102,tuyen_bo,P,kieu_gia_tri,dung,"""khong_neu""","""khong_neu""",0
-tb-00102,tuyen_bo,P,dieu_kien_gop,sai,,,1
-tb-00102,tuyen_bo,P,ca_phieu,sai,,,1
+tb-00102,tuyen_bo,P,dieu_kien_gop,dung,,,1
+tb-00102,tuyen_bo,P,ca_phieu,dung,,,1
 tb-00102,tai_lieu,P,san_pham,dung,"""dt-xiaomi-15t""","""dt-xiaomi-15t""",1
 tb-00102,tai_lieu,P,phien_ban,dung,{},{},0
 tb-00102,tai_lieu,P,bo_phan,dung,{},{},0
@@ -1281,11 +1281,11 @@ tb-00015,tuyen_bo,P-NN,bo_phan,dung,{},{},0
 tb-00015,tuyen_bo,P-NN,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00015,tuyen_bo,P-NN,gia_tri,dung,3000,3000.0,1
 tb-00015,tuyen_bo,P-NN,don_vi,dung,"""nit""","""nit""",1
-tb-00015,tuyen_bo,P-NN,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00015,tuyen_bo,P-NN,dieu_kien_khac,sai,"[""dưới ánh nắng gay gắt""]",[],1
+tb-00015,tuyen_bo,P-NN,dieu_kien,dung,"{""che_do_hien_thi"": ""ngoai_troi""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00015,tuyen_bo,P-NN,dieu_kien_khac,dung,[],[],0
 tb-00015,tuyen_bo,P-NN,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00015,tuyen_bo,P-NN,dieu_kien_gop,sai,,,1
-tb-00015,tuyen_bo,P-NN,ca_phieu,sai,,,1
+tb-00015,tuyen_bo,P-NN,dieu_kien_gop,dung,,,1
+tb-00015,tuyen_bo,P-NN,ca_phieu,dung,,,1
 tb-00015,tai_lieu,P-NN,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00015,tai_lieu,P-NN,phien_ban,dung,{},{},0
 tb-00015,tai_lieu,P-NN,bo_phan,dung,{},{},0
@@ -1325,11 +1325,11 @@ tb-00021,tuyen_bo,P-NN,bo_phan,dung,{},{},0
 tb-00021,tuyen_bo,P-NN,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00021,tuyen_bo,P-NN,gia_tri,dung,3000,3000.0,1
 tb-00021,tuyen_bo,P-NN,don_vi,dung,"""nit""","""nit""",1
-tb-00021,tuyen_bo,P-NN,dieu_kien,dung,{},{},0
-tb-00021,tuyen_bo,P-NN,dieu_kien_khac,dung,"[""trong ánh sáng mạnh""]","[""trong ánh sáng mạnh""]",1
+tb-00021,tuyen_bo,P-NN,dieu_kien,sai,"{""che_do_hien_thi"": ""ngoai_troi""}",{},1
+tb-00021,tuyen_bo,P-NN,dieu_kien_khac,sai,[],"[""trong ánh sáng mạnh""]",1
 tb-00021,tuyen_bo,P-NN,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00021,tuyen_bo,P-NN,dieu_kien_gop,dung,,,1
-tb-00021,tuyen_bo,P-NN,ca_phieu,dung,,,1
+tb-00021,tuyen_bo,P-NN,dieu_kien_gop,sai,,,1
+tb-00021,tuyen_bo,P-NN,ca_phieu,sai,,,1
 tb-00021,tai_lieu,P-NN,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00021,tai_lieu,P-NN,phien_ban,dung,{},{},0
 tb-00021,tai_lieu,P-NN,bo_phan,dung,{},{},0
@@ -1413,11 +1413,11 @@ tb-00030,tuyen_bo,P-NN,bo_phan,dung,{},{},0
 tb-00030,tuyen_bo,P-NN,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00030,tuyen_bo,P-NN,gia_tri,dung,3000,3000.0,1
 tb-00030,tuyen_bo,P-NN,don_vi,dung,"""nit""","""nit""",1
-tb-00030,tuyen_bo,P-NN,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00030,tuyen_bo,P-NN,dieu_kien_khac,sai,"[""dưới ánh nắng mạnh""]",[],1
+tb-00030,tuyen_bo,P-NN,dieu_kien,dung,"{""che_do_hien_thi"": ""ngoai_troi""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00030,tuyen_bo,P-NN,dieu_kien_khac,dung,[],[],0
 tb-00030,tuyen_bo,P-NN,kieu_gia_tri,dung,"""toi_da""","""toi_da""",1
-tb-00030,tuyen_bo,P-NN,dieu_kien_gop,sai,,,1
-tb-00030,tuyen_bo,P-NN,ca_phieu,sai,,,1
+tb-00030,tuyen_bo,P-NN,dieu_kien_gop,dung,,,1
+tb-00030,tuyen_bo,P-NN,ca_phieu,dung,,,1
 tb-00030,tai_lieu,P-NN,san_pham,dung,"""dt-apple-iphone17""","""dt-apple-iphone17""",1
 tb-00030,tai_lieu,P-NN,phien_ban,dung,{},{},0
 tb-00030,tai_lieu,P-NN,bo_phan,dung,{},{},0
@@ -1589,8 +1589,8 @@ tb-00087,tuyen_bo,P-NN,bo_phan,dung,{},{},0
 tb-00087,tuyen_bo,P-NN,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00087,tuyen_bo,P-NN,gia_tri,dung,3200,3200.0,1
 tb-00087,tuyen_bo,P-NN,don_vi,dung,"""nit""","""nit""",1
-tb-00087,tuyen_bo,P-NN,dieu_kien,sai,{},"{""che_do_hien_thi"": ""ngoai_troi""}",1
-tb-00087,tuyen_bo,P-NN,dieu_kien_khac,sai,"[""dưới ánh nắng gắt""]",[],1
+tb-00087,tuyen_bo,P-NN,dieu_kien,sai,"{""che_do_hien_thi"": ""tu_tang_sang""}","{""che_do_hien_thi"": ""ngoai_troi""}",1
+tb-00087,tuyen_bo,P-NN,dieu_kien_khac,dung,[],[],0
 tb-00087,tuyen_bo,P-NN,kieu_gia_tri,dung,"""khong_neu""","""khong_neu""",0
 tb-00087,tuyen_bo,P-NN,dieu_kien_gop,sai,,,1
 tb-00087,tuyen_bo,P-NN,ca_phieu,sai,,,1
@@ -1699,8 +1699,8 @@ tb-00102,tuyen_bo,P-NN,bo_phan,dung,{},{},0
 tb-00102,tuyen_bo,P-NN,thuoc_tinh,dung,"""do_sang""","""do_sang""",1
 tb-00102,tuyen_bo,P-NN,gia_tri,dung,3200,3200.0,1
 tb-00102,tuyen_bo,P-NN,don_vi,dung,"""nit""","""nit""",1
-tb-00102,tuyen_bo,P-NN,dieu_kien,sai,{},"{""che_do_hien_thi"": ""tu_tang_sang""}",1
-tb-00102,tuyen_bo,P-NN,dieu_kien_khac,sai,"[""dưới ánh sáng mạnh""]",[],1
+tb-00102,tuyen_bo,P-NN,dieu_kien,dung,"{""che_do_hien_thi"": ""tu_tang_sang""}","{""che_do_hien_thi"": ""tu_tang_sang""}",1
+tb-00102,tuyen_bo,P-NN,dieu_kien_khac,dung,[],[],0
 tb-00102,tuyen_bo,P-NN,kieu_gia_tri,sai,"""khong_neu""","""toi_da""",1
 tb-00102,tuyen_bo,P-NN,dieu_kien_gop,sai,,,1
 tb-00102,tuyen_bo,P-NN,ca_phieu,sai,,,1

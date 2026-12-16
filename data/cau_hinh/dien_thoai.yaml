@@ -65,7 +65,7 @@ thuoc_tinh:
       dien_tich_do: dieu_kien_do
     hieu_thong_thuong:
       che_do_hien_thi: khong_co_mac_dinh    # khảo sát Bước 10, Q10 (28/10): 7/10 người không hiểu "3000 nit" là lúc dùng bình thường, không cách hiểu nào quá nửa
-      dien_tich_do: nhu_hang_cong_bo
+      dien_tich_do: toan_man_hinh           # QT6 (hướng dẫn bản 3): không nêu phần diện tích đo thì hiểu là toàn màn hình (100%)
     pham_vi_ap_dung:
       dien_tich_do: khi hãng nêu
     # Cách gọi theo hãng, chỉ từ tập phát triển (điểm 12, T10). Chỉ áp khi tài liệu dùng chữ đó để phân biệt
@@ -78,7 +78,7 @@ thuoc_tinh:
       Xiaomi:
         "cực đại": [tu_tang_sang]
     dieu_kien_so:                          # Xiaomi 15T: đo trên 25% diện tích; đo trên phần lớn hơn là điều kiện khắt khe hơn
-      dien_tich_do: {don_vi: phan_tram, thoa_khi: tuyen_bo_nho_hon_hoac_bang}
+      dien_tich_do: {don_vi: phan_tram, thoa_khi: tuyen_bo_nho_hon_hoac_bang, mac_dinh: {toan_man_hinh: 100}}   # mac_dinh: tên cách hiểu mặc định dạng số của hieu_thong_thuong (QT6)
     can_cu: [dt-apple-iphone17#005, dt-xiaomi-15t#004, dt-xiaomi-15t#037, dt-xiaomi-15t#038]
     # Bước 28: con số của đại lượng khác (HD mục 2, 6.5: "độ sáng tối thiểu" là đại lượng khác, ngoài phạm vi) không phải bằng chứng;
     # mục tài liệu có cụm này đứng liền trước con số bị loại (trich_xuat._la_dai_luong_khac, lý do dai_luong_khac)

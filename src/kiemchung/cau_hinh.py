@@ -15,6 +15,7 @@ Các điều kiểm:
 - khóa tùy chọn "chi_thuoc_tinh" của một giá trị (cụm chỉ là điều kiện của các thuộc tính liệt kê) là danh sách thuộc tính của
   nhóm có điều kiện đó trong dieu_kien_bat_buoc;
 - mỗi điều kiện dạng số (cach_dien_dat có gia_tri_so) khai báo đơn vị và quan hệ so sánh ở dieu_kien_so;
+- (QT6) khóa tùy chọn "mac_dinh" của dieu_kien_so: {tên cách hiểu: số} cho cách hiểu mặc định dạng số ("toan_man_hinh": 100); hieu_thong_thuong dùng tên đó;
 - (Bước 22) khóa tùy chọn "gia_tri_ngam" của một giá trị (cụm điều kiện dạng số không có con số, như "sạc đầy" = 100): khóa là một
   cụm có trong chính giá trị đó, giá trị là số;
 - (Bước 22) khóa tùy chọn "cap_so_gach_cheo" của một thuộc tính: hai giá trị đã khai báo của điều kiện bo_phan, và thuộc tính có
@@ -172,6 +173,12 @@ def kiem_dieu_kien_so(noi, tt, cach, chung):
             loi.append(f"{noi}.{ten_dk}: quan hệ '{(kb or {}).get('thoa_khi')}' không hợp lệ")
         if "gia_tri_so" not in (cach.get(ten_dk) or {}):
             loi.append(f"{noi}.{ten_dk}: cach_dien_dat thiếu gia_tri_so")
+        if "mac_dinh" in (kb or {}):   # (QT6) cách hiểu mặc định dạng số: {tên: số}, tên dùng ở hieu_thong_thuong
+            md = kb["mac_dinh"]
+            if not isinstance(md, dict) or not md or any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in md.values()):
+                loi.append(f"{noi}.{ten_dk}: mac_dinh phải là bảng {{tên cách hiểu: số}} khác rỗng")
+            elif (tt.get("hieu_thong_thuong") or {}).get(ten_dk) not in md:
+                loi.append(f"{noi}.{ten_dk}: mac_dinh khai báo nhưng hieu_thong_thuong không dùng")
     return loi
 
 
@@ -211,7 +218,8 @@ def kiem_nhom(cau_hinh, van_ban, ma_phat_trien, mau):
                 loi.append(f"{noi}.{ten_dk}: thiếu cach_dien_dat")
             if ten_dk not in htt:
                 loi.append(f"{noi}.{ten_dk}: thiếu hieu_thong_thuong")
-            elif htt[ten_dk] not in dac_biet and htt[ten_dk] not in (cach.get(ten_dk) or {}):
+            elif (htt[ten_dk] not in dac_biet and htt[ten_dk] not in (cach.get(ten_dk) or {})
+                  and htt[ten_dk] not in ((tt.get("dieu_kien_so") or {}).get(ten_dk) or {}).get("mac_dinh", {})):
                 loi.append(f"{noi}.{ten_dk}: cách hiểu '{htt[ten_dk]}' chưa khai báo trong cach_dien_dat")
         loi += [f"{noi}.{k}: có cách hiểu nhưng không phải điều kiện bắt buộc" for k in htt if k not in dk]
         can_cu = tt.get("can_cu")

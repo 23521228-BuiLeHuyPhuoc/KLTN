@@ -846,3 +846,50 @@ def test_tieu_de_muc_man_hinh_khong_phai_dieu_kien_la():
     ra = hieu('Màn hình 6.83" bảo vệ mắt')
     assert ra["dieu_kien_khac"] == [] and ra["bo_qua"] == ['Màn hình 6.83" bảo vệ mắt']
     assert hieu('Màn hình 6.83" chế độ chơi game')["dieu_kien_khac"]   # cụm điều kiện thật vẫn là điều kiện lạ
+
+
+# --- QT6: không nêu diện tích đo thì hiểu là toàn màn hình (100%) ---
+
+def _do_sang_dt(gt, che_do, dien_tich=None, tb=False):
+    dk = {"che_do_hien_thi": che_do}
+    if dien_tich is not None:
+        dk["dien_tich_do"] = {"so": dien_tich, "don_vi": "phan_tram"}
+    return muc("do_sang", gt, "nit", dk, mau="dt-a", ma=None if tb else "dt-a#7", kieu="toi_da" if not tb else "khong_neu")
+
+
+def test_qt6_mac_dinh_dien_tich_do_la_so_100():
+    bc = qd.BoiCanh({"ma_mau": "dt-a", "tuyen_bo": muc("do_sang", 1.0, "nit", ma=None, mau="dt-a"), "bang_chung": []}, CF["dien_thoai"])
+    assert bc.htt["dien_tich_do"] == "toan_man_hinh"
+    assert bc.gia_tri_mac_dinh("dien_tich_do", "toan_man_hinh") == {"so": 100, "don_vi": "phan_tram"}
+    assert bc.gia_tri_mac_dinh("che_do_hien_thi", "tu_tang_sang") == "tu_tang_sang"
+
+
+def test_qt6_xiaomi_khong_neu_dien_tich_ra_d4_bo_dieu_kien():
+    tl = _do_sang_dt(3200.0, "tu_tang_sang", 25)
+    k = chay("dien_thoai", "x", _do_sang_dt(3200.0, "tu_tang_sang", tb=True), [tl], mau="dt-a")
+    assert ket(k) == ("LECH", "D4", "bo_dieu_kien") and "mac_dinh=dien_tich_do" in k["ghi_chu"]
+
+
+def test_qt6_tuyen_bo_neu_25_phan_tram_ra_d3():
+    tl = _do_sang_dt(3200.0, "tu_tang_sang", 25)
+    k = chay("dien_thoai", "x", _do_sang_dt(3200.0, "tu_tang_sang", 25, tb=True), [tl], mau="dt-a")
+    assert ket(k) == ("DUNG", "D3", None) and not any(g.startswith("mac_dinh") for g in k["ghi_chu"])
+
+
+def test_qt6_tuyen_bo_neu_toan_man_hinh_van_d4_doi_dieu_kien():
+    tl = _do_sang_dt(3200.0, "tu_tang_sang", 25)
+    k = chay("dien_thoai", "x", _do_sang_dt(3200.0, "tu_tang_sang", 100, tb=True), [tl], mau="dt-a")
+    assert ket(k) == ("LECH", "D4", "doi_dieu_kien")
+
+
+def test_qt6_iphone_khong_co_dien_tich_thi_khong_ap():
+    tl = _do_sang_dt(3000.0, "ngoai_troi")
+    k = chay("dien_thoai", "x", _do_sang_dt(3000.0, "ngoai_troi", tb=True), [tl], mau="dt-a")
+    assert ket(k) == ("DUNG", "D3", None) and not any("dien_tich_do" in g for g in k["ghi_chu"])
+
+
+@pytest.mark.parametrize("ma", ["V26", "V43", "V51"])
+def test_qt6_ghi_chu_mac_dinh_cua_vi_du(ma):
+    r = next(v for v in VI_DU if v["id"] == ma)
+    md = lambda ds: [g for g in ds if g.startswith("mac_dinh=")]   # noqa: E731
+    assert md(chay_vi_du(r)["ghi_chu"]) == md(r["ghi_chu"])

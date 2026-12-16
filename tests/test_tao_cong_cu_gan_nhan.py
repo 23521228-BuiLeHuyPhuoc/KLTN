@@ -993,9 +993,9 @@ def test_luat_kiem_trang_cac_luat_moi_theo_tung_ca(trang, tmp_path):
     assert kq[2]["loi"] == [tc.THONG_BAO["d2_khang_dinh_la"].format(tu="rất", ds=ds_tu)]
     assert kq[4]["loi"][0].startswith("Dòng D1a phải ghi nguyên nhân") and "che_do_hien_thi" in kq[4]["loi"][0]
     assert kq[5]["loi"] == [] and kq[6]["loi"] == []
-    # dien_tich_do là khóa "như hãng công bố": không ghi được (rà soát 02/11), cộng hai lỗi D1a.
-    assert len(kq[7]["loi"]) == 3 and "không phải khóa ghi được" in kq[7]["loi"][0]
-    assert "mac_dinh=dien_tich_do" in kq[7]["loi"][2] and "Như hãng công bố" in kq[7]["loi"][2]
+    # dien_tich_do có mặc định toàn màn hình (QT6, bản 3): ghi được, nhưng không đủ nguyên nhân D1a (hai lỗi D1a).
+    assert len(kq[7]["loi"]) == 2 and not any("không phải khóa ghi được" in m for m in kq[7]["loi"])
+    assert "mac_dinh=dien_tich_do" in kq[7]["loi"][1] and "Toàn màn hình" in kq[7]["loi"][1]
     assert len(kq[8]["loi"]) == 2 and "Sạc bằng cáp" in kq[8]["loi"][1]
     assert kq[9]["loi"] == [] and kq[9]["nhac"][0] == tc.NHAC["d1_co_mac_dinh"] and kq[10]["nhac"] == []
     assert kq[11]["loi"] == [tc.THONG_BAO["ly_do_ma_doan"].format(ma="dt-apple-iphone17#005")]
