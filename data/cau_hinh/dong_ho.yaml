@@ -80,7 +80,8 @@ cach_dien_dat:
   che_do_nguon:
     thuong:
       tu_tai_lieu: []
-      hieu_biet_chung: ["chế độ thường"]
+      # Bước 16 tiêu chí 3 (16/12/2026): Galaxy Watch Ultra2, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["chế độ thường", "tắt chế độ tiết kiệm pin", "chế độ pin bình thường"]
     nguon_thap:
       tu_tai_lieu: ["Chế Độ Nguồn Điện Thấp"]
       hieu_biet_chung: ["tiết kiệm pin", "nguồn điện thấp"]
@@ -108,6 +109,13 @@ cach_dien_dat:
       phia: tuyen_bo
       tu_tai_lieu: []
       hieu_biet_chung: ["sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng"]
+    # Bước 16 tiêu chí 3 (16/12/2026): Galaxy Watch Ultra2, ket_qua/bao_phu/cum_3_san_pham.json
+    gps_lien_tuc:
+      tu_tai_lieu: []
+      hieu_biet_chung: ["GPS hoạt động liên tục", "bật GPS liên tục"]
+    dan_duong_gpx:
+      tu_tai_lieu: []
+      hieu_biet_chung: ["GPX", "dẫn đường GPX"]
   phien_ban:
     gps:
       tu_tai_lieu: ["(GPS)"]
@@ -122,7 +130,8 @@ cach_dien_dat:
   cap_sac:
     cap_di_kem:
       tu_tai_lieu: ["Cáp Sạc Nhanh Từ Tính"]
-      hieu_biet_chung: ["cáp đi kèm"]
+      # Bước 16 tiêu chí 3 (16/12/2026): Galaxy Watch Ultra2, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["cáp đi kèm", "bộ sạc không dây chuyên dụng", "đế sạc không dây"]
   moc_phan_tram:
     gia_tri_so:
       tu_tai_lieu: ["Sạc lên đến 80%"]
@@ -135,7 +144,8 @@ cach_dien_dat:
   chuan_do_sau:
     iso_22810:
       tu_tai_lieu: ["ISO 22810", "độ sâu 50m", "độ sâu 50 mét"]   # "độ sâu 50 mét" là chữ của chú thích #016 (Bước 28)
-      hieu_biet_chung: ["5ATM", "WR50"]
+      # Bước 16 tiêu chí 3 (16/12/2026): Galaxy Watch Ultra2, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["5ATM", "WR50", "ISO22810", "10ATM", "10 ATM"]
   hoat_dong_cho_phep:
     duoc_phep:
       tu_tai_lieu: ["bơi lội trong bể bơi", "dưới biển", "khi bơi"]   # "(chống nước khi bơi)" của #016 (Bước 28)
@@ -145,6 +155,7 @@ cach_dien_dat:
       hieu_biet_chung: ["lặn sâu"]
   che_do_hien_thi:
     thong_thuong:
+      chi_thuoc_tinh: [do_sang]   # Bước 16 tiêu chí 3: chỉ do_sang có che_do_hien_thi trong dieu_kien_bat_buoc
       tu_tai_lieu: []
       hieu_biet_chung: ["bình thường"]
     # "Độ sáng đỉnh 1000 nit" của Watch SE 3 gắn với một giá trị duy nhất nên là kiểu giá trị toi_da,

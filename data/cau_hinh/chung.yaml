@@ -177,7 +177,8 @@ ngu_canh_khong_quyet_dinh:
     # Bước 22, hướng dẫn mục 11.3: chú thích quy trình thử, người gán coi là ngữ cảnh (Buds3 Pro #038, Watch SE 3 #008).
     - "Thời gian phát được kiểm tra bằng cách ghép nối"
     - "khi không ghép đôi với iPhone và có bật cảm biến nhịp tim"
-  hieu_biet_chung: ["thử nghiệm nội bộ"]
+  # Bước 16 tiêu chí 3 (16/12/2026): OPPO Enco Air5 Pro, ngữ cảnh thử nghiệm ở ket_qua/bao_phu/bao_cao_carbon.md mục 5 ý 2
+  hieu_biet_chung: ["thử nghiệm nội bộ", "cài đặt mặc định", "nhiệt độ phòng"]
 
 # Cụm khen hay nhấn mạnh, không phải điều kiện và không phải từ khẳng định (hướng dẫn mục 2, 6.2, bảng "Từ hay gặp mà không phải
 # từ khẳng định"). Bước trích xuất bỏ một cụm LLM ghi làm điều kiện khi cụm đó, sau chuẩn hóa, trùng hẳn một mục ở đây (không bỏ cụm

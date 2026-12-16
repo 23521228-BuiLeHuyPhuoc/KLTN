@@ -84,10 +84,12 @@ cach_dien_dat:
   che_do_chong_on:
     bat:
       tu_tai_lieu: ["bật ANC", "Tính năng ANC Bật", "BẬT Tính năng ANC", "ANC Bật"]   # "ANC Bật": bảng #042 "(Tính năng ANC Bật)", đảo trật tự của "bật ANC" (Bước 28)
-      hieu_biet_chung: ["bật chống ồn", "bật khử ồn", "khử tiếng ồn chủ động", "chống ồn chủ động"]
+      # Bước 16 tiêu chí 3 (16/12/2026): OPPO Enco Air5 Pro, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["ANC On", "bật chống ồn", "bật khử ồn", "khử tiếng ồn chủ động", "chống ồn chủ động"]
     tat:
       tu_tai_lieu: ["tắt ANC", "Tính năng ANC Tắt", "Tắt Tính năng ANC", "ANC Tắt"]
-      hieu_biet_chung: ["tắt chống ồn", "tắt khử ồn"]
+      # Bước 16 tiêu chí 3 (16/12/2026): OPPO Enco Air5 Pro, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["ANC Off", "tắt chống ồn", "tắt khử ồn"]
     xuyen_am:                              # hãng không công bố số liệu; quảng cáo nêu thì chưa xác định
       tu_tai_lieu: ["Ambient", "Môi trường xung quanh"]
       hieu_biet_chung: ["xuyên âm", "âm thanh xung quanh"]
@@ -105,7 +107,8 @@ cach_dien_dat:
     kem_hop_sac:
       chi_thuoc_tinh: [thoi_luong_pin]
       tu_tai_lieu: ["Tổng thời gian", "tai nghe và hộp tai nghe"]
-      hieu_biet_chung: ["kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng"]
+      # Bước 16 tiêu chí 3 (16/12/2026): OPPO Enco Air5 Pro, ket_qua/bao_phu/cum_3_san_pham.json
+      hieu_biet_chung: ["tai nghe + hộp sạc", "với hộp sạc", "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng"]
   hoat_dong:
     nghe_nhac:
       tu_tai_lieu: ["phát nhạc", "Thời gian phát"]

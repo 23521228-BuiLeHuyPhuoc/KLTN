@@ -863,7 +863,7 @@ Cách dùng (mục 6.8):
 | Chữ gọi mức cao (`tu_goi_muc_cao`) | một giá trị: `toi_da`; nhiều giá trị: `che_do_theo_hang` | "tối đa", "đỉnh", "cực đại" | "peak" |
 | Quan hệ của điều kiện dạng số (`cum_quan_he`) | `toi_thieu` | "trở lên", "hoặc cao hơn" | "tối thiểu", "ít nhất" |
 |  | `toi_da` | "độ sâu tối đa", "tối đa 30 phút", "sâu tới", "trở xuống", "không quá" | – |
-| Chỉ là ngữ cảnh (`ngu_canh_khong_quyet_dinh`) | | "phòng thí nghiệm", "tiền sản xuất", "phần mềm tiền phát hành", "kết quả thực tế", "không phải là các điều kiện vĩnh viễn", "không phải là điều kiện cố định", "cạn pin", "logo Apple xuất hiện", "Thời gian phát được kiểm tra bằng cách ghép nối", "khi không ghép đôi với iPhone và có bật cảm biến nhịp tim" | "thử nghiệm nội bộ" |
+| Chỉ là ngữ cảnh (`ngu_canh_khong_quyet_dinh`) | | "phòng thí nghiệm", "tiền sản xuất", "phần mềm tiền phát hành", "kết quả thực tế", "không phải là các điều kiện vĩnh viễn", "không phải là điều kiện cố định", "cạn pin", "logo Apple xuất hiện", "Thời gian phát được kiểm tra bằng cách ghép nối", "khi không ghép đôi với iPhone và có bật cảm biến nhịp tim" | "thử nghiệm nội bộ", "cài đặt mặc định", "nhiệt độ phòng" |
 
 Từ khẳng định (`tu_khang_dinh`), chỉ tính khi gắn với con số của giá trị (mục 6.2):
 
@@ -883,20 +883,21 @@ Cụm phủ nhiều giá trị (`cum_phu.mau`, mục 6.8): "mọi điều kiện
 |  | `su_dung_lien_tuc` (chỉ phía tài liệu) | "Sử dụng liên tục" | – |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
 |  | `nghe_nhac` | – | "nghe nhạc" |
+|  | `choi_game` (chỉ `thoi_luong_pin`) | – | "chơi game", "MOBA Game", "game MOBA", "Mobile Legends: Bang Bang" |
 | `phien_ban` | `ten_san_pham` | – | – |
 | `bo_tiep_hop` | `gia_tri_so` | "bộ tiếp hợp", "củ sạc", "Bộ sạc" | "cục sạc", "adapter" |
 | `cach_sac` | `cap` | "cáp sạc USB-C" | "sạc có dây", "sạc dây", "qua USB-C" |
 |  | `magsafe` | "MagSafe" | – |
 |  | `khong_day` | "Sạc không dây", "Qi2" | – |
 | `moc_phan_tram` | `gia_tri_so` | "Sạc lên đến 50%", "sạc đầy 100%" | "sạc đầy" |
-| `che_do_hien_thi` | `tieu_chuan` | "(tiêu chuẩn)" | "bình thường" |
-|  | `hdr` | "(HDR)" | "nội dung HDR" |
-|  | `ngoai_troi` | "(ngoài trời)" | "dưới nắng", "ngoài nắng", "ánh nắng", "dưới ánh nắng" |
-|  | `tu_tang_sang` | "Dưới ánh sáng mạnh", "tự động kích hoạt chế độ tăng mức sáng" | – |
+| `che_do_hien_thi` | `tieu_chuan` (chỉ `do_sang`) | "(tiêu chuẩn)" | "bình thường" |
+|  | `hdr` (chỉ `do_sang`) | "(HDR)" | "nội dung HDR" |
+|  | `ngoai_troi` (chỉ `do_sang`) | "(ngoài trời)" | "dưới nắng", "ngoài nắng", "ánh nắng", "dưới ánh nắng" |
+|  | `tu_tang_sang` (chỉ `do_sang`) | "Dưới ánh sáng mạnh", "tự động kích hoạt chế độ tăng mức sáng" | "HBM", "chế độ độ sáng cao" |
 | `dien_tich_do` | `gia_tri_so` | "25% diện tích", "APL 25%" | "toàn màn hình" |
 | `kieu_tan_so` | `toi_da` | "Lên đến 120Hz", "tối đa 120Hz" | – |
-|  | `thich_ung` | "tốc độ làm mới thích ứng" | "tần số quét thích ứng" |
-| `loai_zoom` | `quang_hoc` | "quang học", "Telephoto 2x chất lượng quang học" | "optical", "telephoto" |
+|  | `thich_ung` | "tốc độ làm mới thích ứng" | "tần số quét thích ứng", "thích ứng thông minh" |
+| `loai_zoom` | `quang_hoc` | "quang học", "Telephoto 2x chất lượng quang học" | "optical", "telephoto", "camera tele", "ống kính tele", "zoom quang" |
 |  | `ky_thuat_so` | "kỹ thuật số" | "digital", "zoom số" |
 | `dai_luong` | `do_phong_dai` | "Độ phóng đại" | – |
 |  | `pham_vi` | "phạm vi thu phóng" | "dải zoom" |
@@ -905,7 +906,7 @@ Cụm phủ nhiều giá trị (`cum_phu.mau`, mục 6.8): "mọi điều kiện
 | `chenh_lech_nhiet_do` | `gia_tri_so` | "chênh lệch nhiệt độ" | – |
 | `do_sau` | `gia_tri_so` | "độ sâu tối đa 6 mét", "độ sâu 3 mét", "sâu tới 3 mét" | "ngâm", "dưới nước" |
 | `thoi_gian_ngam` | `gia_tri_so` | "tối đa 30 phút" | – |
-| `loai_nuoc` | `nuoc_ngot` | "nước ngọt tĩnh lặng" | – |
+| `loai_nuoc` | `nuoc_ngot` | "nước ngọt tĩnh lặng" | "nước ngọt" |
 |  | `nuoc_khac` | "nước muối", "nước clo", "nước áp suất cao" | "nước biển", "hồ bơi" |
 | `hoat_dong_bi_cam` | `di_bien_di_boi` | "đi biển", "đi bơi" | "bơi lội", "lặn" |
 | `kieu_dung_luong` | `dien_hinh` | "(thông thường)", "(typ)" | "điển hình" |
@@ -923,12 +924,12 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 
 | Điều kiện | Giá trị | Chữ trong tài liệu (`tu_tai_lieu`) | Cách nói thường gặp (`hieu_biet_chung`) |
 |---|---|---|---|
-| `che_do_chong_on` | `bat` | "bật ANC", "Tính năng ANC Bật", "BẬT Tính năng ANC", "ANC Bật" | "bật chống ồn", "bật khử ồn", "khử tiếng ồn chủ động", "chống ồn chủ động" |
-|  | `tat` | "tắt ANC", "Tính năng ANC Tắt", "Tắt Tính năng ANC", "ANC Tắt" | "tắt chống ồn", "tắt khử ồn" |
+| `che_do_chong_on` | `bat` | "bật ANC", "Tính năng ANC Bật", "BẬT Tính năng ANC", "ANC Bật" | "ANC On", "bật chống ồn", "bật khử ồn", "khử tiếng ồn chủ động", "chống ồn chủ động" |
+|  | `tat` | "tắt ANC", "Tính năng ANC Tắt", "Tắt Tính năng ANC", "ANC Tắt" | "ANC Off", "tắt chống ồn", "tắt khử ồn" |
 |  | `xuyen_am` | "Ambient", "Môi trường xung quanh" | "xuyên âm", "âm thanh xung quanh" |
 | `bo_phan` | `tai_nghe` | "tai nghe" | "riêng tai nghe", "mỗi lần sạc" |
 |  | `hop_sac` | "hộp sạc" | "case" |
-|  | `kem_hop_sac` (chỉ `thoi_luong_pin`) | "Tổng thời gian", "tai nghe và hộp tai nghe" | "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng" |
+|  | `kem_hop_sac` (chỉ `thoi_luong_pin`) | "Tổng thời gian", "tai nghe và hộp tai nghe" | "tai nghe + hộp sạc", "với hộp sạc", "kèm hộp sạc", "tính cả hộp sạc", "cùng hộp sạc", "tổng cộng", "kết hợp hộp sạc", "tổng thời lượng" |
 | `hoat_dong` | `nghe_nhac` | "phát nhạc", "Thời gian phát" | "nghe nhạc", "âm nhạc", "nhạc" |
 |  | `dam_thoai` | "đàm thoại" | "gọi điện", "nghe gọi", "thời gian thoại", "cuộc gọi" |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
@@ -945,20 +946,22 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 
 | Điều kiện | Giá trị | Chữ trong tài liệu (`tu_tai_lieu`) | Cách nói thường gặp (`hieu_biet_chung`) |
 |---|---|---|---|
-| `che_do_nguon` | `thuong` | – | "chế độ thường" |
+| `che_do_nguon` | `thuong` | – | "chế độ thường", "tắt chế độ tiết kiệm pin", "chế độ pin bình thường" |
 |  | `nguon_thap` | "Chế Độ Nguồn Điện Thấp" | "tiết kiệm pin", "nguồn điện thấp" |
 | `hoat_dong` | `su_dung_binh_thuong` | "sử dụng bình thường" | "dùng bình thường", "dùng hằng ngày", "sử dụng thông thường" |
 |  | `tap_luyen` | "tập luyện ngoài trời" | "tập luyện", "tập thể thao" |
 |  | `theo_doi_giac_ngu` | "theo dõi giấc ngủ" | – |
 |  | `chi_mang_di_dong` (chỉ phía tuyên bố) (chỉ `thoi_luong_pin`) | – | "chỉ dùng mạng di động" |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
+|  | `gps_lien_tuc` | – | "GPS hoạt động liên tục", "bật GPS liên tục" |
+|  | `dan_duong_gpx` | – | "GPX", "dẫn đường GPX" |
 | `phien_ban` | `gps` | "(GPS)" | – |
 |  | `gps_cellular` | "(GPS + Cellular)" | "bản di động", "eSIM" |
 | `bo_tiep_hop` | `gia_tri_so` | "Bộ Tiếp Hợp Nguồn USB-C 20W" | "cục sạc", "củ sạc" |
-| `cap_sac` | `cap_di_kem` | "Cáp Sạc Nhanh Từ Tính" | "cáp đi kèm" |
+| `cap_sac` | `cap_di_kem` | "Cáp Sạc Nhanh Từ Tính" | "cáp đi kèm", "bộ sạc không dây chuyên dụng", "đế sạc không dây" |
 | `moc_phan_tram` | `gia_tri_so` | "Sạc lên đến 80%" | "sạc đầy" |
 | `so_phut_sac` | `gia_tri_so` | "Sạc 15 phút", "Sạc 8 phút" | – |
-| `chuan_do_sau` | `iso_22810` | "ISO 22810", "độ sâu 50m", "độ sâu 50 mét" | "5ATM", "WR50" |
+| `chuan_do_sau` | `iso_22810` | "ISO 22810", "độ sâu 50m", "độ sâu 50 mét" | "5ATM", "WR50", "ISO22810", "10ATM", "10 ATM" |
 | `hoat_dong_cho_phep` | `duoc_phep` | "bơi lội trong bể bơi", "dưới biển", "khi bơi" | "bơi lội" |
 |  | `bi_cam` | "lặn với bình dưỡng khí", "lướt ván" | "lặn sâu" |
-| `che_do_hien_thi` | `thong_thuong` | – | "bình thường" |
+| `che_do_hien_thi` | `thong_thuong` (chỉ `do_sang`) | – | "bình thường" |
