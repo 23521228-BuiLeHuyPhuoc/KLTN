@@ -23,7 +23,7 @@ from . import neo_nguon as nn
 from . import truy_hoi as th
 from .cau_hinh import NHOM, THU_MUC, chuan_hoa_chu, doc_cau_hinh, doc_mau, doc_yaml
 from .chuan_hoa import (GiaTri, KieuGiaTri, _cum_cua_muc, _mau_cum, bang_nhau, don_vi_tuong_thich, quy_doi, tim_gia_tri,
-                        tim_kieu_gia_tri, tim_san_pham, tim_so)
+                        tim_kieu_gia_tri, tim_san_pham, tim_so, tu_theo_thuoc_tinh)
 from .doi_chung.b0 import LOI_NOI_DUNG, NHA_CUNG_CAP, NHIET_DO, _doc_json, goi_json
 from .llm import LLMError, LLMResult
 
@@ -403,12 +403,13 @@ def _gon(c):
     return chuan_hoa_chu(re.sub(r"[()]", " ", c))
 
 
-def _cum_kieu(cau_hinh):
+def _cum_kieu(cau_hinh, thuoc_tinh=None):
     """Tập cụm (đã bỏ ngoặc, chuẩn hóa chữ) mà cụm điều kiện LLM ghi trùng hẳn thì là kiểu giá trị, không phải điều kiện (mục 6.3):
-    kieu_gia_tri, tu_khang_dinh (tu, tu_muc_san bỏ "<số>"), tu_goi_muc_cao của chung.yaml, kieu_dung_luong của nhóm."""
+    kieu_gia_tri, tu_khang_dinh (tu, tu_muc_san bỏ "<số>"; tu_theo_thuoc_tinh chỉ của thuoc_tinh đang xét, QT3), tu_goi_muc_cao của
+    chung.yaml, kieu_dung_luong của nhóm."""
     chung = cau_hinh["chung"]
     nguon = [*(_cum_cua_muc(m) for m in chung["kieu_gia_tri"].values()), _cum_cua_muc(chung["tu_khang_dinh"].get("tu")),
-             _cum_cua_muc(chung.get("tu_goi_muc_cao")),
+             tu_theo_thuoc_tinh(chung, thuoc_tinh), _cum_cua_muc(chung.get("tu_goi_muc_cao")),
              *(_cum_cua_muc(m) for m in ((cau_hinh.get("cach_dien_dat") or {}).get("kieu_dung_luong") or {}).values())]
     tu_so = [m.replace(KY_HIEU_SO, " ") for m in chung["tu_khang_dinh"].get("tu_muc_san") or []]
     return {_gon(c) for ds in [*nguon, tu_so] for c in ds if _gon(c)}
@@ -463,7 +464,7 @@ def hieu_dieu_kien(cac_dk, thuoc_tinh, phia, cau_hinh, gia_tri=None):
     cach = cau_hinh.get("cach_dien_dat") or {}
     ung_vien = _ung_vien(cau_hinh, phia, thuoc_tinh)
     ngu_canh_cfg = [chuan_hoa_chu(c) for c in _cum_cua_muc(chung["ngu_canh_khong_quyet_dinh"])]
-    cum_kieu_cfg = _cum_kieu(cau_hinh)
+    cum_kieu_cfg = _cum_kieu(cau_hinh, thuoc_tinh)
     khong_phai = {chuan_hoa_chu(c) for c in chung.get("cum_khong_phai_dieu_kien") or []}
     ra = {"dieu_kien": {}, "dieu_kien_phu": {}, "dieu_kien_khac": [], "ngu_canh": [], "bo_qua": [], "xung_dot": {},
           "trich": {}, "nguon_dieu_kien": {}, "cum_kieu": []}
@@ -628,12 +629,13 @@ def _chon_gia_tri(vung, gt, chung):
     return min(ung, key=lambda g: (vung.khoang_cach(g.dau), g.dau)) if ung else None
 
 
-def _kieu_tu_cum_llm(cac_cum, chung, cum_them):
+def _kieu_tu_cum_llm(cac_cum, chung, cum_them, thuoc_tinh=None):
     """P−NN (mục 9): kiểu giá trị theo cụm kiểu LLM ghi, map qua cấu hình bằng chính tim_kieu_gia_tri (đặt cụm liền trước số 0)."""
     tot = None
     for cum in cac_cum:
         c = chuan_hoa_chu(cum)
-        k = tim_kieu_gia_tri(f"{c} 0", GiaTri(0.0, "", "0", len(c) + 1, len(c) + 2), chung, cum_them)
+        k = tim_kieu_gia_tri(f"{c} 0", GiaTri(0.0, "", "0", len(c) + 1, len(c) + 2), chung, cum_them,
+                              thuoc_tinh=thuoc_tinh)
         if k.kieu == "khang_dinh":
             return k
         if k.kieu != "khong_neu" and tot is None:
@@ -843,7 +845,7 @@ def _xay_muc(muc_tho, nguon, phia, chi_so, ma_doan, thuoc_tinh, ma_mau, cau_hinh
             if la_so:
                 _cap_gach_cheo(muc, vung, gt, phia, chi_so, cau_hinh, thuoc_tinh, bo_sung)
                 g = _chon_gia_tri(vung, gt, chung)
-                ket_qua_kieu = tim_kieu_gia_tri(vung.text, g, chung, cum_them, cho_so_dieu_kien=ma_doan is None) if g else KieuGiaTri("khong_neu", None, False)
+                ket_qua_kieu = tim_kieu_gia_tri(vung.text, g, chung, cum_them, cho_so_dieu_kien=ma_doan is None, thuoc_tinh=thuoc_tinh) if g else KieuGiaTri("khong_neu", None, False)
                 if ket_qua_kieu.kieu == "khong_neu":
                     for i, _ in hieu["cum_kieu"]:
                         _loai(bi_loai, phia, chi_so, f"dieu_kien[{i}]", "kieu_khong_gan_so")
@@ -853,7 +855,7 @@ def _xay_muc(muc_tho, nguon, phia, chi_so, ma_doan, thuoc_tinh, ma_mau, cau_hinh
             muc["san_pham_ma"] = tim_san_pham(sp["chu"], cac_cau_hinh)
             muc["khac_san_pham"] = muc["san_pham_ma"] != ma_mau
     elif la_so:
-        ket_qua_kieu = _kieu_tu_cum_llm([c for _, c in hieu["cum_kieu"]], chung, cum_them)
+        ket_qua_kieu = _kieu_tu_cum_llm([c for _, c in hieu["cum_kieu"]], chung, cum_them, thuoc_tinh)
     if la_so and ket_qua_kieu is None:   # day_du nhưng không dò được vùng (câu trích không có trong nguồn)
         ket_qua_kieu = KieuGiaTri("khong_neu", None, False)
     if ket_qua_kieu is not None:
@@ -955,18 +957,23 @@ def trich_xuat(tuyen_bo, ma_mau, client, mo_hinh, k=5, cach_tach="am_tiet", neo_
     ban_ghi.update(mo_hinh_thuc=tra_ve.actual_model, tra_ve_tho=tra_ve.text, finish_reason=tra_ve.finish_reason,
                    usage=tra_ve.usage, ma_yeu_cau=tra_ve.request_hash, tu_bo_nho_dem=tra_ve.cache_hit,
                    tran_token=tran, thoi_gian_sinh_ms=tra_ve.generation_ms)
-    return _hau_xu_ly(ban_ghi, doan, cau_hinh)
+    return _hau_xu_ly(ban_ghi, doan, cau_hinh, thu_muc_nguon)
 
 
-def _hau_xu_ly(ban_ghi, doan, cau_hinh):
+def _hau_xu_ly(ban_ghi, doan, cau_hinh, thu_muc_nguon=th.THU_MUC_NGUON):
     """Đọc ban_ghi["tra_ve_tho"] rồi xu_ly (theo cờ neo_nguon, kiem_day_du của bản ghi); ghi đè các trường kết quả của bản ghi.
-    JSON không đọc được thì loi khác None và các trường kết quả giữ rỗng."""
+    JSON không đọc được thì loi khác None và các trường kết quả giữ rỗng. Mỗi mục bang_chung có mã đoạn thuộc trang của nguồn thì ghi
+    thêm "trang" ("url" hay "bo_sung"; QT5 bản 3, bộ quyết định ưu tiên trang chính khi hai trang mâu thuẫn); không đổi câu lệnh gửi LLM."""
     du_lieu, loi = _doc_json(ban_ghi["tra_ve_tho"])
     if loi:
         ban_ghi["loi"] = loi
         return ban_ghi
     ban_ghi.update(xu_ly(du_lieu, ban_ghi["chu_tuyen_bo"], doan, ban_ghi["ma_mau"], cau_hinh, tat_ca_cau_hinh(),
                          ban_ghi["neo_nguon"], ban_ghi["kiem_day_du"]))
+    trang = th.doc_trang(ban_ghi["ma_mau"], thu_muc_nguon) if ban_ghi["bang_chung"] else {}
+    for muc in ban_ghi["bang_chung"]:
+        if trang.get(muc.get("ma_doan")):
+            muc["trang"] = trang[muc["ma_doan"]]
     return ban_ghi
 
 
@@ -990,7 +997,7 @@ def xu_ly_lai(ban_ghi, neo_nguon=None, kiem_day_du=None, thu_muc_nguon=th.THU_MU
         moi["kiem_day_du"] = kiem_day_du
     van_ban = dict(th.doc_doan(moi["ma_mau"], thu_muc_nguon))
     moi["loi"] = None
-    return _hau_xu_ly(moi, [(ma, van_ban[ma]) for ma in moi["doan"]], lay_cau_hinh(nhom_cua_mau(moi["ma_mau"])))
+    return _hau_xu_ly(moi, [(ma, van_ban[ma]) for ma in moi["doan"]], lay_cau_hinh(nhom_cua_mau(moi["ma_mau"])), thu_muc_nguon)
 
 
 # --- LLM giả ---

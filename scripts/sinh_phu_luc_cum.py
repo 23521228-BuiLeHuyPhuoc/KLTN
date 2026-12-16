@@ -6,7 +6,7 @@ sửa YAML rồi chạy lại. Các mục khác của hướng dẫn giữ nguy�
 Nội dung sinh ra:
 - lời dẫn đầu mục (cách dùng phụ lục, hằng LOI_DAN_DAU; ngày lấy từ khóa "ngay" của chung.yaml);
 - 13.1 Dùng chung: bảng các nhóm cụm của chung.yaml (kieu_gia_tri, tu_goi_muc_cao, cum_quan_he, ngu_canh_khong_quyet_dinh), rồi
-  từ khẳng định (tu_khang_dinh: tu, tu_muc_san, bo_qua_khi_co) và cụm phủ nhiều giá trị (cum_phu.mau);
+  từ khẳng định (tu_khang_dinh: tu, tu_theo_thuoc_tinh, tu_muc_san, bo_qua_khi_co) và cụm phủ nhiều giá trị (cum_phu.mau);
 - 13.2, 13.3, 13.4: bảng cach_dien_dat của dien_thoai.yaml, tai_nghe.yaml, dong_ho.yaml (điều kiện, giá trị, tu_tai_lieu,
   hieu_biet_chung); giá trị có khóa phia ghi thêm "(chỉ phía tài liệu)" hoặc "(chỉ phía tuyên bố)"; bảng cách gọi độ sáng theo
   hãng của điện thoại.
@@ -32,6 +32,7 @@ TEP_HUONG_DAN = GOC / "data" / "huong_dan_gan_nhan.md"
 
 TIEU_DE_MUC_13 = "## 13. Phụ lục: cụm diễn đạt trong cấu hình"
 COT_CUM = ("Chữ trong tài liệu (`tu_tai_lieu`)", "Cách nói thường gặp (`hieu_biet_chung`)")
+TEN_THUOC_TINH_VI = {"do_sang": "độ sáng"}   # tên thuộc tính trong câu của tu_theo_thuoc_tinh (QT3 bản 3)
 GHI_CHU_PHIA = {"tai_lieu": " (chỉ phía tài liệu)", "tuyen_bo": " (chỉ phía tuyên bố)"}
 
 # Lời dẫn đầu mục 13. {ngay} là ngày của chung.yaml. Viết tay một lần ở đây; tests/test_sinh_phu_luc_cum.py kiểm các mã nhắc tới có
@@ -106,7 +107,9 @@ def bang_dung_chung(chung):
     ra += ["",
            "Từ khẳng định (`tu_khang_dinh`), chỉ tính khi gắn với con số của giá trị (mục 6.2):",
            "",
-           f"- Nhóm chắc chắn (`tu`): {cum(tu_kd['tu'])}.",
+           f"- Nhóm chắc chắn (`tu`): {cum(tu_kd['tu'])}" + "".join(
+               f"; {cum(ds)} chỉ khi cùng cụm với con số {TEN_THUOC_TINH_VI.get(tt, tt)} (`tu_theo_thuoc_tinh.{tt}`, QT3)"
+               for tt, ds in (tu_kd.get("tu_theo_thuoc_tinh") or {}).items()) + ".",
            f"- Nhóm mức sàn (`tu_muc_san`), chỉ khi đứng liền con số của giá trị: {cum(tu_kd['tu_muc_san'])} "
            "(cách nói thường gặp, `hieu_biet_chung`).",
            f"- Bỏ qua khi có (`bo_qua_khi_co`): {cum(tu_kd['bo_qua_khi_co'])}.",

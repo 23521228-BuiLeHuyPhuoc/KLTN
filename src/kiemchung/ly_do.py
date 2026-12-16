@@ -14,7 +14,7 @@ TEN_THUOC_TINH = {
 TEN_DIEU_KIEN = {
     "bo_tiep_hop": "bộ tiếp hợp", "moc_phan_tram": "mốc phần trăm", "so_phut_sac": "số phút sạc", "do_sau": "độ sâu",
     "thoi_gian_ngam": "thời gian ngâm", "dien_tich_do": "diện tích đo", "chenh_lech_nhiet_do": "chênh lệch nhiệt độ",
-    "che_do_hien_thi": "chế độ hiển thị", "kieu_gia_tri": "kiểu giá trị",
+    "che_do_hien_thi": "chế độ hiển thị", "kieu_gia_tri": "kiểu giá trị", "cach_sac_tai_nghe": "cách sạc",
 }
 DON_VI = {"phan_tram": "%", "W": "W", "m": " m", "phut": " phút", "gio": " giờ", "K": "K", "nit": " nit", "mAh": "mAh", "Hz": "Hz", "x": "x"}
 TEN_KIEU = {"toi_da": "tối đa (lên đến)", "dien_hinh": "điển hình", "dinh_muc": "định mức", "thich_ung": "thích ứng",
@@ -48,6 +48,8 @@ def ten_hien_thi(cau_hinh, c, v):
     """Chữ in của (điều kiện c, giá trị chuỗi v): cụm đầu của giá trị trong cach_dien_dat, bỏ ngoặc."""
     if v == TRONG_HOP:
         return "chỉ có đồ trong hộp"
+    if v == "khong_qua_hop":   # cách hiểu mặc định của cach_sac_tai_nghe (QT4), không có cụm nào trong cấu hình
+        return "sạc không qua hộp sạc"
     kb = ((cau_hinh.get("cach_dien_dat") or {}).get(c) or {}).get(v) or {}
     for khoa in ("tu_tai_lieu", "hieu_biet_chung"):
         for cum in kb.get(khoa) or []:

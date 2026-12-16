@@ -154,27 +154,27 @@ DONG_D_HIEN_THI = {
     },
     "D1b": {
         "cau_hoi": "Ở điều kiện vừa xác định (nêu rõ và mặc định), tài liệu có ghi hai số khác nhau không? Có thì dừng, "
-                   "dù số của tuyên bố trùng một số hay khác cả hai. Ngoại lệ: số của tuyên bố khớp cả hai (bằng hoặc kém "
-                   "hơn cả hai) thì dò tiếp, ghi mau_thuan_khop_ca_hai=<số 1>/<số 2>.",
+                   "dù số của tuyên bố trùng một số hay khác cả hai. Ngoại lệ (bản 3, QT1): số của tuyên bố bằng cả hai "
+                   "(trong ngưỡng 1%) thì dò tiếp, ghi mau_thuan_khop_ca_hai=<số 1>/<số 2>.",
         "nhan": "Chưa đủ thông tin, tick “Tài liệu mâu thuẫn”",
         "vi_du": ("", "Đồng hồ C dùng 20 giờ khi sử dụng bình thường. Mục Pin ghi “lên đến 20 giờ khi sử dụng bình "
                       "thường”, bảng thông số ghi “lên đến 24 giờ khi sử dụng bình thường”. Cùng điều kiện mà hai chỗ "
                       "ghi hai số, dừng ở D1b kể cả khi số của tuyên bố trùng một trong hai."),
     },
     "D2": {
-        # {tu_khang_dinh} do bang_dong_d thay bằng danh sách đọc từ mục 6.2 của hướng dẫn, không chép tay.
-        "cau_hoi": "Tuyên bố có từ khẳng định gắn ngay với con số không ({tu_khang_dinh})? Từ ở vế nói việc khác và tên "
-                   "tính năng không tính. Chỉ thiếu chữ “lên đến” thì không phải D2. Có thì dừng.",
+        # {tu_khang_dinh} và {tu_rieng} do dung_huong_dan thay bằng danh sách và câu đọc từ mục 6.2 của hướng dẫn, không chép tay.
+        "cau_hoi": "Tuyên bố có từ khẳng định gắn ngay với con số không ({tu_khang_dinh})?{tu_rieng} Từ ở vế nói việc khác và "
+                   "tên tính năng không tính. Chỉ thiếu chữ “lên đến” thì không phải D2. Có thì dừng.",
         "nhan": "Lệch, loại doi_kieu_gia_tri",
         "vi_du": ("V39", "Apple Watch SE 3 luôn dùng đủ 18 giờ mỗi ngày. Hãng ghi “lên đến 18 giờ khi sử dụng bình "
                          "thường”. Hãng hứa tối đa, tuyên bố hứa lúc nào cũng đủ. Bỏ chữ “luôn” thì câu này Đúng ở D3. Ghi chú khang_dinh=luôn."),
     },
     "D3": {
-        "cau_hoi": "Ở đúng điều kiện đã xác định ở Bước 3 (gồm mặc định), số của tuyên bố bằng hoặc kém hơn số của hãng "
-                   "không? Có thì dừng.",
+        "cau_hoi": "Ở đúng điều kiện đã xác định ở Bước 3 (gồm mặc định), số của tuyên bố bằng số của hãng (lệch không "
+                   "quá 1%) không? Thấp hơn hay cao hơn đều không phải. Có thì dừng.",
         "nhan": "Đúng",
         "vi_du": ("V11", "Apple Watch SE 3 dùng đến 32 giờ ở chế độ nguồn điện thấp. Hãng ghi “lên đến 32 giờ ở Chế Độ "
-                         "Nguồn Điện Thấp”. Cùng chế độ, 32 bằng 32. Nói 30 giờ cũng Đúng, vì kém hơn số của hãng."),
+                         "Nguồn Điện Thấp”. Cùng chế độ, 32 bằng 32. Nói 30 giờ thì không khớp (kém hơn cũng không phải khớp, bản 3): Sai ở D5."),
     },
     "D4": {
         "cau_hoi": "Số của tuyên bố có trùng số hãng ghi cho một điều kiện khác không? Có thì dừng. Gồm cả khi tuyên bố "
@@ -190,7 +190,7 @@ DONG_D_HIEN_THI = {
         "nhan": "Sai",
         "ghi_chu_nho": "Đẹp hơn: pin, độ sáng, tần số quét, zoom, công suất sạc, dung lượng pin, số giờ nghe sau khi sạc "
                        "thì số lớn hơn là đẹp hơn; thời gian sạc (phút) thì số nhỏ hơn là đẹp hơn; kháng nước so theo "
-                       "mục 6.6. Mã IP khác nhánh không khớp; không trùng mã nào thì Sai.",
+                       "mục 6.6. Mã IP khác nhau không khớp (kể cả IP67 so IP68); không trùng mã nào thì Sai.",
         "vi_du": ("V20", "Xiaomi 15T sạc đầy 100% chỉ trong 40 phút với củ sạc 67W. Hãng ghi 50 phút sạc đầy 100%, cần "
                          "củ 67W trở lên. Cùng điều kiện mà tuyên bố nói nhanh hơn, và 40 phút không có ở đâu trong tài "
                          "liệu. Loại doi_gia_tri."),
@@ -909,8 +909,10 @@ _RE_TRONG_NGOAC = re.compile(r'["“]([^"“”]+)["”]')
 
 def tu_khang_dinh(md):
     """Từ khẳng định đọc từ mục 6.2 của hướng dẫn (không chép tay): {"chac_chan": ["luôn", ...], "muc_san": ["hơn <số>",
-    ...], "tu_hop_le": [...]}. tu_hop_le là các từ được ghi vào khang_dinh=<từ>: nhóm chắc chắn nguyên chữ, nhóm mức sàn bỏ
-    chỗ <số> ("hơn <số>" -> "hơn", "<số> trở lên" -> "trở lên")."""
+    ...], "rieng_do_sang": ["luôn bật"], "tu_hop_le": [...]}. rieng_do_sang là từ của nhóm chắc chắn mà câu "Riêng “…” chỉ tính
+    trong trường hợp độ sáng" giới hạn cho độ sáng (QT3 bản 3), không nằm trong chac_chan. tu_hop_le là các từ được ghi vào
+    khang_dinh=<từ>: nhóm chắc chắn nguyên chữ, từ riêng của độ sáng, nhóm mức sàn bỏ chỗ <số> ("hơn <số>" -> "hơn",
+    "<số> trở lên" -> "trở lên")."""
     dong = noi_dung_muc(md, "6.2")
     ra = {}
     for khoa, nhan in (("chac_chan", "Nhóm chắc chắn:"), ("muc_san", "Nhóm mức sàn:")):
@@ -920,7 +922,16 @@ def tu_khang_dinh(md):
         ra[khoa] = [unicodedata.normalize("NFC", x).strip() for x in _RE_TRONG_NGOAC.findall(van.strip().split(". ")[0])]
         if not ra[khoa]:
             loi_huong_dan(f"mục 6.2: dòng '{nhan}' không có từ nào trong dấu nháy kép")
-    tu = list(ra["chac_chan"])
+    # QT3 (bản 3): câu "Riêng “luôn bật” chỉ tính trong trường hợp độ sáng" tách từ đó khỏi nhóm chắc chắn chung; chỉ cho thuộc tính nêu
+    # ở câu (độ sáng). Không có câu đó thì từ vẫn ở nhóm chắc chắn như bản 2.
+    ra["rieng_do_sang"] = []
+    for d in dong:
+        for m in re.finditer(r'Riêng\s+["“]([^"”]+)["”]\s+chỉ tính trong trường hợp độ sáng', d):
+            tu_rieng = unicodedata.normalize("NFC", m.group(1)).strip()
+            if tu_rieng in ra["chac_chan"] and tu_rieng not in ra["rieng_do_sang"]:
+                ra["chac_chan"].remove(tu_rieng)
+                ra["rieng_do_sang"].append(tu_rieng)
+    tu = list(ra["chac_chan"]) + list(ra["rieng_do_sang"])
     for cum in ra["muc_san"]:
         tu.append(cum.replace("<số>", "").strip())
     ra["tu_hop_le"] = list(dict.fromkeys(t for t in tu if t))
@@ -1025,8 +1036,9 @@ def dung_huong_dan(md):
     tu_kd = tu_khang_dinh(md)
     ds_tu = ", ".join(f"“{x}”" for x in tu_kd["chac_chan"] + tu_kd["muc_san"])
     dong_d = bang_dong_d(md)
+    tu_rieng = "".join(f" “{x}” chỉ tính khi cùng cụm với con số độ sáng." for x in tu_kd["rieng_do_sang"])
     for d in dong_d:  # chỗ giữ chỗ của câu hỏi D2: danh sách từ lấy từ mục 6.2 (chỗ {thuoc_tinh} của D1 để trang thay)
-        d["cau_hoi"] = d["cau_hoi"].replace("{tu_khang_dinh}", ds_tu)
+        d["cau_hoi"] = d["cau_hoi"].replace("{tu_khang_dinh}", ds_tu).replace("{tu_rieng}", tu_rieng)
     return {"html": html_day_du, "muc_luc_html": f'<nav class="muc-luc">{muc_luc}</nav>',
             "nhom": NHOM_THEO_TIEN_TO, "nhan": bang_nhan(md), "loai": bang_loai(md), "dong_d": dong_d,
             "mac_dinh": bang_mac_dinh(md), "huong_loi": bang_huong_loi(md), "tu_khang_dinh": tu_kd,

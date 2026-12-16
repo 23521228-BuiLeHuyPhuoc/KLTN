@@ -106,6 +106,12 @@ def kiem_chung(chung, van_ban):
     tu_kd = chung.get("tu_khang_dinh") or {}
     if not tu_kd.get("tu_muc_san"):
         loi.append("chung: tu_khang_dinh thiếu tu_muc_san (nhóm mức sàn: hơn / trên / không dưới / trở lên đứng liền con số)")
+    theo_tt = tu_kd.get("tu_theo_thuoc_tinh") or {}
+    if not isinstance(theo_tt, dict):
+        loi.append("chung.tu_khang_dinh.tu_theo_thuoc_tinh: phải là {thuộc tính: danh sách chuỗi}")
+    else:
+        loi += [f"chung.tu_khang_dinh.tu_theo_thuoc_tinh.{tt}: phải là danh sách chuỗi" for tt, ds in theo_tt.items()
+                if not _la_danh_sach_chuoi(ds)]
     cum_phu = chung.get("cum_phu") or {}
     if not cum_phu.get("mau"):
         loi.append("chung: thiếu cum_phu.mau (danh sách cụm phủ nhiều giá trị)")

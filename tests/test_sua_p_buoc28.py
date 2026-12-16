@@ -6,6 +6,7 @@ JSON LLM tự dựng cho các ví dụ của hướng dẫn (mục 6.3, V08, V23
 (ket_qua/trich_xuat/chinh_*.jsonl, tra_ve_tho). Không dùng bản ghi bộ thử, không gọi LLM, không mở dữ liệu tập kiểm tra.
 """
 import copy
+import hashlib
 import json
 from pathlib import Path
 
@@ -135,12 +136,18 @@ DONG_80 = "Sạc lên đến 80% trong khoảng 45 phút"
 
 
 def test_dang_sac_nhanh_theo_dieu_kien_khong_theo_don_vi_cua_gia_tri():
-    # "sạc 15 phút dùng 90 phút": giá trị tính bằng phút nhưng là dạng 2 (số phút sạc), so với "lên đến 8 giờ" = 480 phút: Đúng
+    # "sạc 15 phút dùng 90 phút": giá trị tính bằng phút nhưng là dạng 2 (số phút sạc), so với "lên đến 8 giờ" = 480 phút: 90 kém hơn 480,
+    # không còn là khớp (QT1 bản 3) nên Sai; "dùng được 480 phút" bằng 8 giờ nên Đúng
     k, x = sac_dong_ho("Apple Watch SE 3 sạc 15 phút với củ sạc 20W dùng được 90 phút", gt("90", "dùng được 90 phút", "phút"),
                        [dk("dieu_kien_do", "sạc 15 phút", "sạc 15 phút"), dk("phu_kien", "củ sạc 20W", "với củ sạc 20W")],
                        [tl(f"{WATCH}#009", gt("8", DONG_15P, "giờ"), [dk("dieu_kien_do", "Sạc 15 phút", DONG_15P)]),
                         tl(f"{WATCH}#009", gt("45", DONG_80, "phút"), [dk("dieu_kien_do", "Sạc lên đến 80%", DONG_80)])])
     assert qd.dang_sac_nhanh(x["tuyen_bo"]) == 2
+    assert ket(k) == ("SAI", "D5", "doi_gia_tri")
+    k, x = sac_dong_ho("Apple Watch SE 3 sạc 15 phút với củ sạc 20W dùng được 480 phút", gt("480", "dùng được 480 phút", "phút"),
+                       [dk("dieu_kien_do", "sạc 15 phút", "sạc 15 phút"), dk("phu_kien", "củ sạc 20W", "với củ sạc 20W")],
+                       [tl(f"{WATCH}#009", gt("8", DONG_15P, "giờ"), [dk("dieu_kien_do", "Sạc 15 phút", DONG_15P)]),
+                        tl(f"{WATCH}#009", gt("45", DONG_80, "phút"), [dk("dieu_kien_do", "Sạc lên đến 80%", DONG_80)])])
     assert ket(k) == ("DUNG", "D3", None) and k["bang_chung"] == [f"{WATCH}#009"]
     # "sạc 80% trong 0,5 giờ": dạng 1 bằng giờ; 30 phút nhanh hơn mọi giá trị công bố (45 phút): Sai
     k, x = sac_dong_ho("Apple Watch SE 3 sạc 80% với củ sạc 20W trong 0,5 giờ", gt("0,5", "trong 0,5 giờ", "giờ"),
@@ -736,3 +743,154 @@ def test_c1_c2_c3_cach_dien_dat_moi():
     assert "cach_sac" not in r["dieu_kien"]
     r = tx.hieu_dieu_kien([dk("bo_phan", "tổng thời lượng", "tổng thời lượng sử dụng")], "thoi_luong_pin", "tuyen_bo", CF["tai_nghe"])
     assert r["dieu_kien"].get("bo_phan") == "kem_hop_sac"
+
+
+# --- Bản 3 (16/12/2026): QT4 sạc nhanh tai nghe trong hộp sạc, QT5 ưu tiên trang chính ---
+
+MA_HOP = f"{BUDS}#901"   # đoạn tự dựng (không có trong nguồn): chữ mô phỏng cách hãng đo sạc nhanh tai nghe trong hộp sạc
+DOAN_HOP = [(MA_HOP, "Sạc nhanh\n5 phút để trong hộp sạc có thể tăng thời gian nghe khoảng 1 giờ\nKhi hộp sạc còn ít nhất 20% pin.")]
+DOAN_KHONG_HOP = [(MA_HOP, "Sạc nhanh\nSạc 5 phút có thể tăng thời gian nghe khoảng 1 giờ")]
+TRICH_HOP = "5 phút để trong hộp sạc có thể tăng thời gian nghe khoảng 1 giờ"
+TRICH_KHONG_HOP = "Sạc 5 phút có thể tăng thời gian nghe khoảng 1 giờ"
+SP_BUDS = {"chu": "Galaxy Buds3 Pro", "trich": "Galaxy Buds3 Pro"}
+
+
+def sac_tai_nghe(chu, gia_tri_tb, dk_tb, ds_doan, trich_tl, gia_tri_tl="1", dk_tl=()):
+    return chay(BUDS, chu, tb("sac_nhanh", gt(gia_tri_tb, gia_tri_tb + " giờ", "giờ"), dk_tb, SP_BUDS),
+                [tl(MA_HOP, gt(gia_tri_tl, trich_tl, "giờ"), dk_tl)], ds_doan)
+
+
+def test_qt4_tuyen_bo_khong_neu_hop_sac_khi_hang_do_trong_hop_la_lech_bo_dieu_kien():
+    k, x = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 1 giờ", "1", [dk("dieu_kien_do", "sạc 5 phút")], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    muc = x["bang_chung"][0]
+    assert muc["dieu_kien"]["cach_sac_tai_nghe"] == "qua_hop" and muc["nguon_dieu_kien"]["cach_sac_tai_nghe"] == "bo_sung"
+    assert ket(k) == ("LECH", "D4", "bo_dieu_kien") and any("cach_sac_tai_nghe" in g for g in k["ghi_chu"] if g.startswith("mac_dinh"))
+    assert k["vet"]["dieu_kien_tuyen_bo"]["cach_sac_tai_nghe"] == "khong_qua_hop"
+
+
+def test_qt4_chu_thich_nhac_hop_sac_cung_tinh():
+    # chỉ chú thích nêu mức pin còn lại của hộp ("Khi hộp sạc còn ít nhất 20% pin"), dòng thông số không nhắc hộp
+    doan_ct = [(MA_HOP, "Sạc nhanh\nSạc 5 phút có thể tăng thời gian nghe khoảng 1 giờ\nKhi hộp sạc còn ít nhất 20% pin.")]
+    k, x = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 1 giờ", "1", [dk("dieu_kien_do", "sạc 5 phút")], doan_ct, TRICH_KHONG_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_KHONG_HOP)])
+    assert x["bang_chung"][0]["dieu_kien"].get("cach_sac_tai_nghe") == "qua_hop"
+    assert ket(k) == ("LECH", "D4", "bo_dieu_kien")
+
+
+@pytest.mark.parametrize("cum", ["trong hộp", "trong hộp sạc", "đặt vào hộp sạc", "với hộp sạc"])
+def test_qt4_cum_cach_sac_trong_hop_cua_tuyen_bo_la_qua_hop(cum):
+    chu = f"Galaxy Buds3 Pro sạc 5 phút {cum} nghe thêm 1 giờ"
+    k, _ = sac_tai_nghe(chu, "1", [dk("dieu_kien_do", "sạc 5 phút"), dk("phu_kien", cum, chu)], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    assert k["vet"]["dieu_kien_tuyen_bo"]["cach_sac_tai_nghe"] == "qua_hop"
+    assert "cach_sac_tai_nghe" not in "".join(g for g in k["ghi_chu"] if g.startswith("mac_dinh"))
+
+
+@pytest.mark.parametrize("cum", ["trong hộp sạc", "đặt vào hộp sạc", "với hộp sạc"])
+def test_qt4_tuyen_bo_neu_cach_sac_trong_hop_la_dung(cum):
+    # các cụm có chữ "hộp sạc" cũng nêu bộ phận hộp sạc của dòng tài liệu (bo_phan=hop_sac), nên khớp cả điều kiện: Đúng.
+    # "trong hộp" trơ trọi chỉ nêu cách sạc; bộ phận của dòng tài liệu vẫn là hộp sạc nên bo_phan mặc định (tai nghe) khác: xem báo cáo.
+    chu = f"Galaxy Buds3 Pro sạc 5 phút {cum} nghe thêm 1 giờ"
+    k, _ = sac_tai_nghe(chu, "1", [dk("dieu_kien_do", "sạc 5 phút"), dk("phu_kien", cum, chu)], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    assert ket(k) == ("DUNG", "D3", None)
+
+
+def test_qt4_am_tai_lieu_khong_nhac_hop_thi_khong_ap():
+    k, x = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 1 giờ", "1", [dk("dieu_kien_do", "sạc 5 phút")], DOAN_KHONG_HOP,
+                        TRICH_KHONG_HOP, dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_KHONG_HOP)])
+    assert "cach_sac_tai_nghe" not in x["bang_chung"][0]["dieu_kien"]
+    assert ket(k) == ("DUNG", "D3", None) and not any("cach_sac_tai_nghe" in g for g in k["ghi_chu"])
+    assert "cach_sac_tai_nghe" not in k["vet"]["dieu_kien_tuyen_bo"]
+
+
+def test_qt4_thieu_so_phut_van_d1a_truoc_va_gia_tri_khac_la_d5():
+    k, _ = sac_tai_nghe("Galaxy Buds3 Pro sạc nhanh nghe thêm 1 giờ", "1", [], DOAN_HOP, TRICH_HOP, dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    assert ket(k) == ("CHUA_DU", "D1a", None) and "mac_dinh=so_phut_sac" in k["ghi_chu"][0]
+    k, _ = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 2 giờ", "2", [dk("dieu_kien_do", "sạc 5 phút")], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    assert ket(k) == ("CHUA_DU", "D6", None)   # không nêu hộp: bộ phận và cách sạc mặc định khác dòng tài liệu, 2 giờ không trùng số nào
+    chu = "Galaxy Buds3 Pro sạc 5 phút trong hộp sạc nghe thêm 2 giờ"
+    k, _ = sac_tai_nghe(chu, "2", [dk("dieu_kien_do", "sạc 5 phút"), dk("phu_kien", "trong hộp sạc", chu)], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    assert ket(k) == ("SAI", "D5", "doi_gia_tri")   # nêu hộp, cùng điều kiện, 2 giờ khác 1 giờ
+
+
+def test_qt4_cau_hinh_khoa_cach_sac_tai_nghe():
+    sac = CF["tai_nghe"]["thuoc_tinh"]["sac_nhanh"]
+    assert sac["hieu_thong_thuong"]["cach_sac_tai_nghe"] == "khong_qua_hop"
+    assert set(CF["tai_nghe"]["cach_dien_dat"]["cach_sac_tai_nghe"]) == {"qua_hop", "khong_qua_hop"}
+    assert "cach_sac_tai_nghe" not in CF["tai_nghe"]["thuoc_tinh"]["thoi_luong_pin"]["dieu_kien_bat_buoc"]   # chỉ cho sac_nhanh
+
+
+def _bg(ma_doan, trang, gia_tri, **kw):
+    u = {"ma_doan": ma_doan, "san_pham_ma": None, "khac_san_pham": False, "thuoc_tinh": "thoi_luong_pin", "gia_tri": gia_tri, "don_vi": "gio",
+         "dieu_kien": {"che_do_chong_on": "bat", "bo_phan": "tai_nghe", "hoat_dong": "nghe_nhac"}, "kieu_gia_tri": "toi_da", "cum_kieu": "lên đến",
+         "goi_muc_cao": False, "dieu_kien_khac": [], "dieu_kien_phu": {}, "ngu_canh": [], "bo_qua": [], "xung_dot": {},
+         "trich": {"gia_tri": f"Bật ANC: lên đến {gia_tri:g} giờ"}, "nguon_dieu_kien": {}, **kw}
+    if trang:
+        u["trang"] = trang
+    return u
+
+
+def _ban_ghi_qt5(gia_tri_tb, *muc):
+    tbo = {"ma_doan": None, "san_pham_ma": "tn-samsung-buds3pro", "khac_san_pham": False, "thuoc_tinh": "thoi_luong_pin", "gia_tri": gia_tri_tb,
+           "don_vi": "gio", "dieu_kien": {"hoat_dong": "nghe_nhac"}, "kieu_gia_tri": "khong_neu", "cum_kieu": None, "goi_muc_cao": False,
+           "dieu_kien_khac": [], "dieu_kien_phu": {}, "ngu_canh": [], "bo_qua": [], "xung_dot": {}, "trich": {"gia_tri": f"{gia_tri_tb:g} giờ"}}
+    return {"id": "t", "ma_mau": BUDS, "chu_tuyen_bo": "Galaxy Buds3 Pro nghe nhạc 30 giờ", "loi": None, "tuyen_bo": tbo, "bang_chung": list(muc)}
+
+
+def test_qt5_trang_chinh_thang_trang_bo_sung_khong_ra_d1b():
+    cf = CF["tai_nghe"]
+    chinh, phu = _bg(f"{BUDS}#044", "url", 26.0), _bg(f"{BUDS}#900", "bo_sung", 30.0)
+    k = qd.quyet_dinh(_ban_ghi_qt5(26.0, chinh, phu), cf)
+    assert ket(k) == ("DUNG", "D3", None) and k["bang_chung"] == [f"{BUDS}#044"] and f"uu_tien_trang_chinh={BUDS}#900" in k["ghi_chu"]
+    # giá trị bị bác không dùng để dò D4: tuyên bố 30 giờ ở đúng điều kiện chỉ trùng giá trị của trang bổ sung nên là Sai (D5), không phải Lệch
+    k = qd.quyet_dinh(_ban_ghi_qt5(30.0, chinh, phu), cf)
+    assert ket(k) == ("SAI", "D5", "doi_gia_tri") and k["tai_lieu_mau_thuan"] is False
+    # không có trang (đầu vào cũ) hay hai mục cùng trang bổ sung: mâu thuẫn như cũ, D1b
+    k = qd.quyet_dinh(_ban_ghi_qt5(26.0, _bg(f"{BUDS}#044", None, 26.0), _bg(f"{BUDS}#900", None, 30.0)), cf)
+    assert ket(k) == ("CHUA_DU", "D1b", None) and k["tai_lieu_mau_thuan"] is True
+    k = qd.quyet_dinh(_ban_ghi_qt5(26.0, _bg(f"{BUDS}#900", "bo_sung", 26.0), _bg(f"{BUDS}#901", "bo_sung", 30.0)), cf)
+    assert k["dong_d"] == "D1b"
+
+
+def test_qt5_mau_thuan_trong_trang_chinh_van_d1b_va_trang_bo_sung_khac_dieu_kien_khong_bi_bac():
+    cf = CF["tai_nghe"]
+    # Buds3 Pro #044: 26 và 30 giờ cùng "bật ANC" cùng trang chính
+    k = qd.quyet_dinh(_ban_ghi_qt5(26.0, _bg(f"{BUDS}#044", "url", 26.0), _bg(f"{BUDS}#044", "url", 30.0), _bg(f"{BUDS}#900", "bo_sung", 26.0)), cf)
+    assert ket(k) == ("CHUA_DU", "D1b", None) and k["tai_lieu_mau_thuan"] is True
+    # giá trị trang bổ sung ở điều kiện khác (tắt ANC) không mâu thuẫn với trang chính: giữ để dò D4
+    khac = _bg(f"{BUDS}#900", "bo_sung", 30.0)
+    khac["dieu_kien"] = {**khac["dieu_kien"], "che_do_chong_on": "tat"}
+    k = qd.quyet_dinh(_ban_ghi_qt5(30.0, _bg(f"{BUDS}#044", "url", 26.0), khac), cf)
+    assert k["dong_d"] == "D4" and not any(g.startswith("uu_tien_trang_chinh") for g in k["ghi_chu"])
+
+
+def test_qt3_luon_bat_do_sang_la_d2_khang_dinh_luon_bat():
+    cf = CF["dong_ho"]
+    tl_ = {"ma_doan": "dh-a#1", "san_pham_ma": None, "khac_san_pham": False, "thuoc_tinh": "do_sang", "gia_tri": 1000.0, "don_vi": "nit",
+           "dieu_kien": {}, "kieu_gia_tri": "toi_da", "cum_kieu": "đỉnh", "goi_muc_cao": True, "dieu_kien_khac": [], "dieu_kien_phu": {},
+           "ngu_canh": [], "bo_qua": [], "xung_dot": {}, "trich": {"gia_tri": "Độ sáng đỉnh 1000 nit"}, "nguon_dieu_kien": {}}
+    tbo = {**tl_, "ma_doan": None, "san_pham_ma": "dh-apple-watchse3", "kieu_gia_tri": "khang_dinh", "cum_kieu": "luôn bật", "goi_muc_cao": False,
+           "trich": {"gia_tri": "sáng tới 1000 nit"}}
+    bg = {"id": "t", "ma_mau": WATCH, "chu_tuyen_bo": "màn hình Retina Luôn Bật sáng tới 1000 nit", "loi": None, "tuyen_bo": tbo, "bang_chung": [{**tl_, "ma_doan": f"{WATCH}#008"}]}
+    k = qd.quyet_dinh(bg, cf)
+    assert ket(k) == ("LECH", "D2", "doi_kieu_gia_tri") and "khang_dinh=luôn bật" in k["ghi_chu"]
+    bg["tuyen_bo"] = {**tbo, "kieu_gia_tri": "khong_neu", "cum_kieu": None}   # "Luôn Bật" là tên tính năng (thuộc tính khác): D3
+    assert ket(qd.quyet_dinh(bg, cf)) == ("DUNG", "D3", None)
+
+
+def test_qt5_xu_ly_lai_ghi_trang_vao_muc_bang_chung():
+    """Bản ghi thật của tập chính chạy lại hậu xử lý: mục bằng chứng có trường trang theo doan.jsonl; câu lệnh gửi LLM không đổi."""
+    goc = [json.loads(d) for d in CHINH_TRICH_XUAT.read_text(encoding="utf-8-sig").splitlines() if d.strip()]
+    ban_ghi = next(b for b in goc if b["ma_mau"] == XIAOMI and b.get("tra_ve_tho"))
+    moi = tx.xu_ly_lai(ban_ghi)
+    trang = th.doc_trang(XIAOMI)
+    assert moi["bang_chung"] and all(m.get("trang") == trang[m["ma_doan"]] for m in moi["bang_chung"] if m["ma_doan"] in trang)
+    assert any(m.get("trang") for m in moi["bang_chung"])
+    assert moi["ma_bam_cau_lenh"] == ban_ghi["ma_bam_cau_lenh"]
+    van = dict(th.doc_doan(XIAOMI))
+    cau_lenh = tx.ghep_cau_lenh("dien_thoai", CF["dien_thoai"], ban_ghi["chu_tuyen_bo"], [(m, van[m]) for m in ban_ghi["doan"]])
+    assert hashlib.sha256(cau_lenh.encode("utf-8")).hexdigest() == ban_ghi["ma_bam_cau_lenh"]

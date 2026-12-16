@@ -118,11 +118,11 @@ CAU_HOI = {
            "(2) chữ của tuyên bố trỏ tới nhiều chế độ; (3) cụm điều kiện không giải được (mục 6.7, 6.8). Ghi nguyên nhân vào "
            "ghi chú.",
     "D1b": "Ở điều kiện vừa xác định (nêu rõ và mặc định), tài liệu có ghi hai số khác nhau không? Có thì dừng, dù số của "
-           "tuyên bố trùng một số hay khác cả hai. Ngoại lệ: số của tuyên bố khớp cả hai (bằng hoặc kém hơn cả hai) thì dò "
-           "tiếp, ghi mau_thuan_khop_ca_hai=<số 1>/<số 2>.",
-    "D2": "Tuyên bố có từ khẳng định gắn ngay với con số không ({tu_khang_dinh})? Từ ở vế nói việc khác và tên tính năng không "
-          "tính. Chỉ thiếu chữ “lên đến” thì không phải D2. Có thì dừng.",
-    "D3": "Ở đúng điều kiện đã xác định ở Bước 3 (gồm mặc định), số của tuyên bố bằng hoặc kém hơn số của hãng không? Có thì dừng.",
+           "tuyên bố trùng một số hay khác cả hai. Ngoại lệ (bản 3, QT1): số của tuyên bố bằng cả hai (trong ngưỡng 1%) "
+           "thì dò tiếp, ghi mau_thuan_khop_ca_hai=<số 1>/<số 2>.",
+    "D2": "Tuyên bố có từ khẳng định gắn ngay với con số không ({tu_khang_dinh})?{tu_rieng} Từ ở vế nói việc khác và tên tính "
+          "năng không tính. Chỉ thiếu chữ “lên đến” thì không phải D2. Có thì dừng.",
+    "D3": "Ở đúng điều kiện đã xác định ở Bước 3 (gồm mặc định), số của tuyên bố bằng số của hãng (lệch không quá 1%) không? Thấp hơn hay cao hơn đều không phải. Có thì dừng.",
     "D4": "Số của tuyên bố có trùng số hãng ghi cho một điều kiện khác không? Có thì dừng. Gồm cả khi tuyên bố không nêu điều "
           "kiện và cách hiểu mặc định khác điều kiện của con số (loại bo_dieu_kien).",
     "D5": "Số của tuyên bố có đẹp hơn số hãng ghi ở cùng điều kiện, hoặc đẹp hơn mọi số hãng ghi không? Có thì dừng.",
@@ -150,7 +150,7 @@ def test_bang_suy_nhan_tu_dong_d(md):
         if d["vi_du_ma"]:  # ví dụ thật: mã V có thật trong hướng dẫn
             assert f"**{d['vi_du_ma']} ·" in md, ma
     assert dong_d["D5"]["ghi_chu_nho"].startswith("Đẹp hơn: pin, độ sáng, tần số quét, zoom, công suất sạc, dung lượng pin, ")
-    assert dong_d["D5"]["ghi_chu_nho"].endswith("kháng nước so theo mục 6.6. Mã IP khác nhánh không khớp; không trùng mã nào thì Sai.")
+    assert dong_d["D5"]["ghi_chu_nho"].endswith("kháng nước so theo mục 6.6. Mã IP khác nhau không khớp (kể cả IP67 so IP68); không trùng mã nào thì Sai.")
     assert all(d["ghi_chu_nho"] == "" for ma, d in dong_d.items() if ma != "D5")
     assert "Loại bo_dieu_kien, ghi chú mac_dinh=che_do_nguon,hoat_dong." in dong_d["D4"]["vi_du"]
     assert dong_d["D1"]["vi_du"].startswith("Tai nghe B nghe nhạc 8 giờ.")
@@ -709,8 +709,12 @@ def test_tu_khang_dinh_doc_tu_muc_6_2(md):
     # S7, S17: danh sách từ khẳng định đọc từ hướng dẫn, không chép tay.
     tu = tc.tu_khang_dinh(md)
     assert tu["chac_chan"] == ["luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc"]
+    assert tu["rieng_do_sang"] == ["luôn bật"]   # QT3 bản 3: "Riêng “luôn bật” chỉ tính trong trường hợp độ sáng"
     assert tu["muc_san"] == ["hơn <số>", "trên <số>", "không dưới <số>", "<số> trở lên"]
-    assert tu["tu_hop_le"] == ["luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc", "hơn", "trên", "không dưới", "trở lên"]
+    assert tu["tu_hop_le"] == ["luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc", "luôn bật", "hơn", "trên", "không dưới", "trở lên"]
+    # câu "Riêng ..." bỏ đi thì "luôn bật" ở lại nhóm chắc chắn chung như bản 2; câu nhắc từ không có trong nhóm thì không đổi gì
+    tu0 = tc.tu_khang_dinh(sua(md, "Riêng \"luôn bật\" chỉ tính trong trường hợp độ sáng dưới đây (QT3).", "Hết."))
+    assert tu0["rieng_do_sang"] == [] and tu0["chac_chan"][-1] == "luôn bật"
     md2 = sua(sua(md, 'Nhóm chắc chắn: "luôn", "đảm bảo"', 'Nhóm chắc chắn: "luôn", "chắc chắn", "đảm bảo"'),
               '"<số> trở lên".', '"<số> trở lên", "vượt <số>".')
     tu2 = tc.tu_khang_dinh(md2)
@@ -729,6 +733,7 @@ def test_cau_hoi_d1_d2_trong_huong_dan_nhung(md):
     assert "{tu_khang_dinh}" not in dong["D2"]["cau_hoi"]
     assert dong["D2"]["cau_hoi"].startswith("Tuyên bố có từ khẳng định gắn ngay với con số không (“luôn”, “đảm bảo”, “bảo đảm”, "
                                            "“ít nhất”, “mọi lúc”, “hơn <số>”, “trên <số>”, “không dưới <số>”, “<số> trở lên”)?")
+    assert "“luôn bật” chỉ tính khi cùng cụm với con số độ sáng." in dong["D2"]["cau_hoi"]   # QT3 bản 3
     assert "{thuoc_tinh}" in dong["D1"]["cau_hoi"] and "{thuoc_tinh}" not in "".join(d["cau_hoi"] for m, d in dong.items() if m != "D1")
 
 
@@ -977,9 +982,13 @@ def test_luat_kiem_trang_cac_luat_moi_theo_tung_ca(trang, tmp_path):
           luat("D1", "mac_dinh=hoat_dong", "dt|thoi_luong_pin"), luat("D1", ""),                                    # 9-10 (S19)
           luat("D3", "", ly_do="Khớp với tài liệu: “dt-apple-iphone17#005”."),                                      # 11 (S14)
           luat("D3", "", trich="Độ sáng đỉnh 120Hz"), luat("D3", "", trich="Độ sáng đỉnh 1000 nit"),                # 12-13 (S15)
-          luat("D4", "", loai="bo_dieu_kien")]                                                                      # 14
+          luat("D4", "", loai="bo_dieu_kien"),                                                                      # 14
+          luat("D2", "khang_dinh=luôn bật"),                                                                        # 15 (QT3 bản 3)
+          luat("D1a", "mac_dinh=so_phut_sac,cach_sac_tai_nghe", "tn|sac_nhanh"),                                    # 16 (QT4 bản 3)
+          luat("D4", "mac_dinh=bo_phan,cach_sac_tai_nghe", "tn|sac_nhanh", loai="bo_dieu_kien"),                    # 17
+          luat("D4", "mac_dinh=cach_sac_tai_nghe", "tn|thoi_luong_pin", loai="bo_dieu_kien")]                       # 18: khóa không thuộc thời lượng pin
     kq = chay_khoi_node(trang, ca, tmp_path)
-    ds_tu = "luôn, đảm bảo, bảo đảm, ít nhất, mọi lúc, hơn, trên, không dưới, trở lên"
+    ds_tu = "luôn, đảm bảo, bảo đảm, ít nhất, mọi lúc, luôn bật, hơn, trên, không dưới, trở lên"
     assert kq[0]["loi"] == [tc.THONG_BAO["d2_thieu_khang_dinh"].format(ds=ds_tu)] and kq[1]["loi"] == [] and kq[3]["loi"] == []
     assert kq[2]["loi"] == [tc.THONG_BAO["d2_khang_dinh_la"].format(tu="rất", ds=ds_tu)]
     assert kq[4]["loi"][0].startswith("Dòng D1a phải ghi nguyên nhân") and "che_do_hien_thi" in kq[4]["loi"][0]
@@ -992,6 +1001,8 @@ def test_luat_kiem_trang_cac_luat_moi_theo_tung_ca(trang, tmp_path):
     assert kq[11]["loi"] == [tc.THONG_BAO["ly_do_ma_doan"].format(ma="dt-apple-iphone17#005")]
     assert kq[12]["nhac"] == [tc.NHAC["trich_thieu_don_vi"].format(thuoc_tinh="do_sang", don_vi="nit")] and kq[13]["nhac"] == []
     assert kq[14]["nhac"] == [tc.NHAC["bo_dieu_kien_thieu_mac_dinh"]] and kq[12]["loi"] == [] and kq[13]["loi"] == []
+    assert kq[15]["loi"] == [] and kq[16]["loi"] == [] and kq[17]["loi"] == []
+    assert "không phải khóa ghi được" in kq[18]["loi"][0]   # cach_sac_tai_nghe chỉ là khóa của sạc nhanh tai nghe
 
 
 def test_ham_thuan_s16_s20_s21_trong_node(trang, tmp_path):

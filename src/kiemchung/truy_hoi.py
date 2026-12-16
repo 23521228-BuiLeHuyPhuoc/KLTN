@@ -77,6 +77,23 @@ def doc_doan(ma_mau, thu_muc_nguon=THU_MUC_NGUON):
     return doan
 
 
+def doc_trang(ma_mau, thu_muc_nguon=THU_MUC_NGUON):
+    """{mã đoạn: trang} của đúng mẫu ma_mau, từ trường "trang" của doan.jsonl: "url" là trang thông số chính, "bo_sung" là trang bổ
+    sung (QT5 bản 3: mâu thuẫn giữa hai loại trang thì lấy trang chính). Đoạn không có trường trang thì không có trong dict; tệp
+    không có (nguồn giả của thử nghiệm) thì dict rỗng."""
+    duong = Path(thu_muc_nguon) / ma_mau / "doan.jsonl"
+    if not ma_mau or Path(ma_mau).name != ma_mau or ma_mau == ".." or not duong.is_file():
+        return {}
+    ra = {}
+    with open(duong, encoding="utf-8") as f:
+        for dong in f:
+            if dong.strip():
+                d = json.loads(dong)
+                if d.get("trang"):
+                    ra[d["id"]] = d["trang"]
+    return ra
+
+
 class ChiMuc:
     """Chỉ mục BM25 của một mẫu với một cách tách."""
 

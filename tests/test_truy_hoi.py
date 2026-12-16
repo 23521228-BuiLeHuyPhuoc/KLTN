@@ -322,3 +322,16 @@ def test_do_recall_ghi_chu_theo_tep_nhan():
     assert do_recall.ghi_chu_theo_nhan([{"luot": 1, "nguoi_gan": "phuoc"}], "data/nhan/thu.jsonl") == do_recall.GHI_CHU
     chu = do_recall.ghi_chu_theo_nhan([{"luot": 2, "nguoi_gan": "claude"}, {"luot": 2, "nguoi_gan": "phuoc"}], "x.jsonl")
     assert chu == "Số tạm: bằng chứng chuẩn lấy từ x.jsonl (lượt 2, người gán claude, phuoc)."
+
+
+# --- QT5 (bản 3): trang của đoạn ---
+
+def test_doc_trang_cua_nguon_that_va_nguon_thieu(tmp_path):
+    assert th.doc_trang("tn-samsung-buds3pro")["tn-samsung-buds3pro#044"] == "url"   # Buds3 Pro chỉ có trang thông số chính
+    trang = th.doc_trang("dt-xiaomi-15t")                                           # Xiaomi 15T có cả trang bổ sung (url_bo_sung)
+    assert set(trang.values()) == {"url", "bo_sung"}
+    assert th.doc_trang("tn-khong-co", tmp_path) == {}            # nguồn giả của thử nghiệm: không có tệp thì không có trang
+    (tmp_path / "m").mkdir()
+    (tmp_path / "m" / "doan.jsonl").write_text('{"id": "m#001", "ma_mau": "m", "noi_dung": "x", "chu_thich": []}\n', encoding="utf-8")
+    assert th.doc_trang("m", tmp_path) == {}                      # đoạn không có trường trang
+    assert th.doc_trang("../m", tmp_path) == {}

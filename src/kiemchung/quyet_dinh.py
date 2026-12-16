@@ -138,8 +138,10 @@ def so_sanh(tb, u, bc):
 
 
 def khop_gia_tri(tb, u, bc):
-    """Đặc tả mục 6, HD 3 "Khớp giá trị": bằng hoặc kém thuận lợi hơn."""
-    return so_sanh(tb, u, bc) in ("bang", "kem_hon")
+    """HD 6.1 (QT1 bản 3, 16/12/2026) "Khớp giá trị": chỉ là bằng nhau sau chuẩn hóa trong ngưỡng 1%. Giá trị kém thuận lợi hơn
+    (tuyên bố thấp hơn mức tối đa, IP67 so IP68, 5ATM so 10ATM) không còn là khớp: cùng điều kiện thì D5 Sai (doi_gia_tri), khác
+    điều kiện mà bằng giá trị thì D4. Mã IP: các chữ số được công bố phải bằng nhau ("X" là không xét); ISO 22810 quy về mét rồi so bằng."""
+    return so_sanh(tb, u, bc) == "bang"
 
 
 def bang(tb, u, bc):
@@ -151,6 +153,18 @@ def thuan_loi_hon_moi_gia_tri(tb, cung_bp, bc):
     """Đặc tả mục 6 D5 (HD 7 D5): tuyên bố thuận lợi hơn mọi giá trị khẳng định của cùng bộ phận, phiên bản."""
     khang = [u for u in cung_bp if u["gia_tri"] != "khong"]
     return bool(khang) and all(so_sanh(tb, u, bc) == "tot_hon" for u in khang)
+
+
+def bo_gia_tri_trang_bo_sung(cung_dk, bc):
+    """QT5 (bản 3, HD mục 4, 7 D1b): ở cùng sản phẩm, thuộc tính và điều kiện của tuyên bố (cung_dk), mục từ đoạn trang bổ sung
+    (trang == "bo_sung") mà giá trị mâu thuẫn với mọi mục từ trang thông số chính (trang == "url") thì bị bác: lấy giá trị của trang
+    chính. Trả danh sách mục bị bác (đối tượng của cung_dk); rỗng khi không có đủ cả hai loại trang. Mục bổ sung bằng một giá trị của
+    trang chính không bị bác. Hai giá trị khác nhau ngay trong trang chính không được giải ở đây (vẫn là D1b)."""
+    chinh = [u for u in cung_dk if u.get("trang") == "url"]
+    phu = [u for u in cung_dk if u.get("trang") == "bo_sung"]
+    if not chinh or not phu:
+        return []
+    return [u for u in phu if not any(bang_doi_xung(u, v, bc) for v in chinh)]
 
 
 def bang_doi_xung(u, v, bc):
@@ -860,6 +874,12 @@ def quyet_dinh(ban_ghi, cau_hinh, doi_chieu=True, luat_chung_cho_nhieu_gia_tri=N
             return _ket_qua(cau_hinh, CHUA_DU, "D1a", None, khop or cung_tt, ghi_chu,
                             vet={**base, "dong": "D1a", "nguyen_nhan": r["d1a"]})
         cung_dk = [u for u in cung_tt if khop_dieu_kien(dk, u, bc)]
+        bi_bac = bo_gia_tri_trang_bo_sung(cung_dk, bc)   # QT5: mâu thuẫn giữa trang chính và trang bổ sung thì lấy trang chính
+        if bi_bac:
+            cung_dk = [u for u in cung_dk if not any(u is v for v in bi_bac)]
+            cung_tt = [u for u in cung_tt if not any(u is v for v in bi_bac)]
+            ghi_chu.append("uu_tien_trang_chinh=" + ",".join(dict.fromkeys(str(u.get("ma_doan")) for u in bi_bac)))
+            base["bo_trang_bo_sung"] = [{"ma_doan": u.get("ma_doan"), "gia_tri": u["gia_tri"]} for u in bi_bac]
         khac_dk = [u for u in cung_tt if u not in cung_dk]
         # Luật chặn điều kiện lạ
         gop = []
