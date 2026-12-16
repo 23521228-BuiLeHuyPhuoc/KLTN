@@ -295,10 +295,10 @@ def test_luat_chan_tinh_huong_1_hai_gia_tri_khac_nhau_o_dieu_kien_la():
         k = chay("tai_nghe", "x", tb_nghe_nhac(gt), kho, luat_chung_cho_nhieu_gia_tri=False)
         assert ket(k) == ("CHUA_DU", "D1a", None)
         assert k["ghi_chu"][-1].startswith("chua_xac_dinh=dieu_kien_la:")
-    # luật chung bật: lấy giá trị kém thuận lợi nhất (8): 10 giờ Lệch, 8 giờ Đúng
+    # luật chung bật: lấy giá trị kém thuận lợi nhất (8): 10 giờ Lệch, 8 giờ Đúng; 7 giờ (kém hơn 8) không còn là khớp (QT1 bản 3): Sai
     assert ket(chay("tai_nghe", "x", tb_nghe_nhac(10.0), kho, luat_chung_cho_nhieu_gia_tri=True))[:2] == ("LECH", "D4")
     assert ket(chay("tai_nghe", "x", tb_nghe_nhac(8.0), kho, luat_chung_cho_nhieu_gia_tri=True)) == ("DUNG", "D3", None)
-    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(7.0), kho, luat_chung_cho_nhieu_gia_tri=True)) == ("DUNG", "D3", None)
+    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(7.0), kho, luat_chung_cho_nhieu_gia_tri=True)) == ("SAI", "D5", "doi_gia_tri")
 
 
 def test_luat_chan_tinh_huong_2_mot_gia_tri_kem_dieu_kien_la():
@@ -337,11 +337,15 @@ def test_d1b_hai_gia_tri_khac_nhau_o_cung_dieu_kien():
 
 
 def test_d1b_ngoai_le_khop_ca_hai_qd13():
+    # QT1 bản 3: ngoại lệ chỉ còn khi con số bằng cả hai giá trị mâu thuẫn (hai giá trị cách nhau hơn 1% mà con số trong 1% của cả hai)
+    kho = [pin(99.2, tn_dk(), ma="tn-b#001", ck="lên đến", kieu="toi_da"), pin(101.0, tn_dk(), ma="tn-b#002", ck="lên đến", kieu="toi_da")]
+    k = chay("tai_nghe", "x", tb_nghe_nhac(100.0), kho)
+    assert ket(k) == ("DUNG", "D3", None) and "mau_thuan_khop_ca_hai=99.2/101" in k["ghi_chu"] and k["tai_lieu_mau_thuan"] is False
+    # kém hơn một giá trị (hay cả hai) không còn là khớp: D1b như thường
     kho = hai_gia_tri()
-    k = chay("tai_nghe", "x", tb_nghe_nhac(7.0), kho)   # 7 bằng 7 và kém hơn 9
-    assert ket(k) == ("DUNG", "D3", None) and "mau_thuan_khop_ca_hai=9/7" in k["ghi_chu"] and k["tai_lieu_mau_thuan"] is False
-    k = chay("tai_nghe", "x", tb_nghe_nhac(5.0), kho)
-    assert ket(k) == ("DUNG", "D3", None) and "mau_thuan_khop_ca_hai=9/7" in k["ghi_chu"]
+    for gt in (7.0, 5.0):   # 7 bằng 7 và kém hơn 9; 5 kém hơn cả hai
+        k = chay("tai_nghe", "x", tb_nghe_nhac(gt), kho)
+        assert ket(k) == ("CHUA_DU", "D1b", None) and k["tai_lieu_mau_thuan"] is True, gt
 
 
 def test_d1b_khong_tinh_khi_trong_nguong_bang_hoac_khac_dieu_kien():
@@ -365,8 +369,9 @@ def test_d2_muc_san_hon():
     kho = kho_tai_nghe_b()
     k = chay("tai_nghe", "x", {**tb_nghe_nhac(6.0), "kieu_gia_tri": "khang_dinh", "cum_kieu": "hơn"}, kho)
     assert k["dong_d"] == "D2" and "khang_dinh=hơn" in k["ghi_chu"]
-    # bỏ chữ "hơn" thì Đúng ở D3
-    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(6.0), kho))[:2] == ("DUNG", "D3")
+    # bỏ chữ "hơn" thì không dừng ở D2; 6 giờ kém hơn 7 giờ (bật chống ồn) không còn là khớp (QT1 bản 3), trùng 6 giờ đàm thoại: D4
+    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(6.0), kho))[:2] == ("LECH", "D4")
+    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(7.0), kho))[:2] == ("DUNG", "D3")
 
 
 def test_d2_khong_ap_khi_khong_chac_chan_hoac_cao_hon_muc_toi_da():
@@ -386,15 +391,23 @@ def test_d2_khong_ap_khi_khong_chac_chan_hoac_cao_hon_muc_toi_da():
 
 # --- D3 ---
 
-def test_d3_bang_kem_hon_va_ma_ip():
+def test_d3_chi_khi_bang_nhau_va_ma_ip():
+    # QT1 (bản 3): khớp giá trị chỉ là bằng nhau trong ngưỡng 1%; thấp hơn mức công bố ở cùng điều kiện là D5 Sai
     kho = kho_tai_nghe_b()
     assert ket(chay("tai_nghe", "x", tb_nghe_nhac(7.0), kho)) == ("DUNG", "D3", None)    # bằng giá trị bật chống ồn
-    k = chay("tai_nghe", "x", tb_nghe_nhac(5.0), kho)                                       # kém thuận lợi hơn
-    assert ket(k) == ("DUNG", "D3", None) and k["bang_chung"] == ["tn-b#003"]
-    ip68 = {"bui": 6, "nuoc": 8}
-    tl = muc("khang_nuoc", ip68, None, mau="dt-a", ma="dt-a#7")
-    for ip in ({"bui": 6, "nuoc": 8}, {"bui": 6, "nuoc": 7}, {"bui": None, "nuoc": 7}):   # IP68, IP67 (kém hơn), IPX7
-        assert chay("dien_thoai", "x", muc("khang_nuoc", ip, None, ma=None, mau="dt-a"), [tl], mau="dt-a")["dong_d"] == "D3"
+    assert ket(chay("tai_nghe", "x", tb_nghe_nhac(7.05), kho)) == ("DUNG", "D3", None)   # trong 1%
+    k = chay("tai_nghe", "x", tb_nghe_nhac(5.0), kho)                                       # kém thuận lợi hơn: không khớp
+    assert ket(k) == ("SAI", "D5", "doi_gia_tri") and k["bang_chung"] == ["tn-b#003"]
+    # mã IP: các chữ số được công bố phải bằng nhau, "X" là không xét
+    tl = muc("khang_nuoc", {"bui": 6, "nuoc": 8}, None, mau="dt-a", ma="dt-a#7")   # máy công bố IP68
+    for ip, dong in (({"bui": 6, "nuoc": 8}, "D3"), ({"bui": None, "nuoc": 8}, "D3"), ({"bui": 6, "nuoc": None}, "D3"),   # IP68, IPX8, IP6X
+                     ({"bui": 6, "nuoc": 7}, "D5"), ({"bui": None, "nuoc": 7}, "D5"), ({"bui": 5, "nuoc": 8}, "D5")):   # IP67, IPX7, IP58
+        assert chay("dien_thoai", "x", muc("khang_nuoc", ip, None, ma=None, mau="dt-a"), [tl], mau="dt-a")["dong_d"] == dong, ip
+    # đồng hồ ISO 22810: giá trị đã quy về mét lúc trích xuất (5ATM = WR50 = 50 m), rồi so bằng; 30 m (kém hơn) và 100 m (hơn) đều Sai
+    tl50 = muc("khang_nuoc", 50.0, "m", mau="dh-a", ma="dh-a#1")
+    for gt, dv, dong in ((50.0, "m", "D3"), (50.4, "m", "D3"), (30.0, "m", "D5"), (100.0, "m", "D5")):
+        k = chay("dong_ho", "x", muc("khang_nuoc", gt, dv, ma=None, mau="dh-a"), [tl50], mau="dh-a")
+        assert k["dong_d"] == dong, (gt, dv, k["ly_do"])
 
 
 def test_d3_ghi_chu_bo_len_den_va_dieu_kien_so():
@@ -558,7 +571,7 @@ def test_qd15_chep_dung_nhan():
     xem = {"hoat_dong": "chua_ro_loai_video"}
     k = qd15("Điện thoại A xem video 22 giờ", 22.0, xem)
     assert ket(k) == ("DUNG", "D3", None) and "chep_nhan=xem video" in k["ghi_chu"] and not any(g.startswith("mac_dinh") for g in k["ghi_chu"])
-    assert ket(qd15("Điện thoại A xem video 20 giờ", 20.0, xem)) == ("DUNG", "D3", None)    # thấp hơn
+    assert ket(qd15("Điện thoại A xem video 20 giờ", 20.0, xem)) == ("SAI", "D5", "doi_gia_tri")    # thấp hơn: không còn là khớp (QT1 bản 3)
     assert ket(qd15("Điện thoại A xem video 22 giờ", 22.0, xem))[0] == "DUNG"             # số bằng
     assert ket(qd15("Điện thoại A xem video 25 giờ", 25.0, xem)) == ("SAI", "D5", "doi_gia_tri")   # cao hơn
     k = qd15("Pin Điện thoại A dùng 22 giờ", 22.0, {"hoat_dong": "chua_ro_hoat_dong"})   # không trùng chữ nhãn nào: mặc định
@@ -613,6 +626,8 @@ def test_p_tru_dk_khong_bao_gio_ra_d1a_d1b_d4():
     k = chay("tai_nghe", "x", tb_nghe_nhac(12.0), hai_gia_tri(), doi_chieu=False)   # P có D1b ở đây, P−ĐK thì không
     assert k["dong_d"] == "D5"
     k = chay("tai_nghe", "x", tb_nghe_nhac(5.0), hai_gia_tri(), doi_chieu=False)
+    assert k["dong_d"] == "D5"   # kém hơn mọi giá trị không còn là khớp (QT1 bản 3)
+    k = chay("tai_nghe", "x", tb_nghe_nhac(7.0), hai_gia_tri(), doi_chieu=False)
     assert k["dong_d"] == "D3"
 
 

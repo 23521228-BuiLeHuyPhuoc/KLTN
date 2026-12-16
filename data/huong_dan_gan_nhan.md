@@ -1,6 +1,16 @@
 # Hướng dẫn gán nhãn bốn lớp
 
-**Bản:** 2 · **Ngày:** 01/11/2026, cập nhật 02/11/2026 · **Bước:** 16 · **Bản 1:** 27/10/2026 (Bước 9), giữ trong lịch sử git.
+## Bản 3 (16/12/2026)
+
+Người thực hiện khóa luận quyết định năm thay đổi sau ở Bước 32. QT1 khác định nghĩa khớp giá trị trong đề cương. Các số QT1–QT5 trong mục này là của bản 3, không phải số quy tắc của Bước 16.
+
+- QT1. Chỉ khớp khi bằng giá trị công bố sau chuẩn hóa, trong ngưỡng làm tròn 1%, kể cả mức tối đa, mã IP và độ sâu ISO 22810. Giữ nguyên cách so điều kiện dạng số ở mục 6.3.
+- QT2. Rút lại ngày 16/12/2026: người thực hiện giữ cách hiểu của bản 2. Từ khẳng định nhóm mức sàn (“hơn”, “trên”, “không dưới”, “trở lên”) và “ít nhất” gắn với con số không cao hơn mức tối đa vẫn là Lệch D2.
+- QT3. “Luôn Bật” cùng cụm với con số độ sáng là lời hứa luôn đạt mức đó; xét D2 khi tài liệu chỉ công bố mức tối đa.
+- QT4. Nếu hãng đo sạc nhanh tai nghe trong hộp sạc, tuyên bố phải nêu cách sạc này. Không nêu thì hiểu là sạc không qua hộp.
+- QT5. Khi có mâu thuẫn, ưu tiên bảng thông số chính hơn trang bổ sung hoặc đoạn giới thiệu. Mâu thuẫn ngay trong bảng chính vẫn xét D1b.
+
+**Bản trước:** 2 · **Ngày:** 01/11/2026, cập nhật 02/11/2026 · **Bước:** 16 · **Bản 1:** 27/10/2026 (Bước 9), giữ trong lịch sử git.
 
 **Căn cứ:** đề cương bản cuối (11/10/2026); T4 trong `CHI_TIET_TUYEN_TINH_KHOA_LUAN.md`; bộ luật Bước 8 ở `data/cau_hinh/` (commit `ab6146c`) và bảng bao phủ `data/cau_hinh/bao_phu_dieu_kien.md`; 8 quyết định của Bước 16, duyệt ngày 01/11/2026, và 6 quyết định sau rà soát, duyệt ngày 02/11/2026 (nhật ký Bước 16).
 
@@ -10,7 +20,7 @@
 
 **Phần chưa chắc:** cách hiểu mặc định ở mục 5 đã đối chiếu với khảo sát Bước 10 (10 người, 28/10/2026; mục 5.1). Mẫu nhỏ và lệch về người học công nghệ thông tin, nên các ví dụ có ghi chú `mac_dinh` được tính lại ở phân tích độ nhạy Bước 37. Ba quy tắc chưa có số liệu người đọc: "hơn X" là từ khẳng định (mục 6.2), đọc cụm theo hoàn cảnh của điều kiện (mục 6.8, ý 2), và chế độ người dùng tự chọn lấy chế độ kém thuận lợi nhất khi điều kiện không có trong bảng mục 5 (mục 6.7, ý 4; nhãn dựa vào ý này ghi `mac_dinh=ngoai_bang`).
 
-**Thay đổi so với bản 1.** Bước 16 có 19 quy tắc (QT). QT1–QT11 chỉ nói rõ điều bản 1 đã ngụ ý. QT12–QT19 là 8 quyết định, đều chọn phương án A. Nhãn của 48 ví dụ cũ không đổi.
+**Lịch sử bản 2: thay đổi so với bản 1.** Bước 16 có 19 quy tắc (QT). QT1–QT11 chỉ nói rõ điều bản 1 đã ngụ ý. QT12–QT19 là 8 quyết định, đều chọn phương án A. Nhãn của 48 ví dụ cũ không đổi.
 
 - QT1. Xác định điều kiện trước rồi mới so con số; không chọn điều kiện theo con số (mục 1, 5, 7).
 - QT2. Cách hiểu mặc định dùng ở mọi dòng D; D1a chỉ có ba lối vào (mục 5, 7).
@@ -39,7 +49,7 @@
 - QĐ10. Mục 6.7 ý 4 (chế độ kém thuận lợi nhất cho điều kiện ngoài bảng mục 5) giữ, ghi rõ chưa khảo sát; nhãn dựa vào ý này ghi `mac_dinh=ngoai_bang` (mục 8).
 - QĐ11. Ở bước gán, điều kiện trực tiếp cùng loại gắn với con số thắng cụm phủ nằm ở vế nói tác dụng (mục 6.8, như tiêu chí tách 2 ở mục 2).
 - QĐ12. "sử dụng", "dùng" đứng riêng là mức dùng chung, coi như chưa nêu hoạt động, ở mọi nhóm (mục 6.8 ý 3, phụ lục 13).
-- QĐ13. D1b có ngoại lệ: con số khớp cả hai giá trị mâu thuẫn thì dò tiếp D2–D3; báo riêng các ca tài liệu mâu thuẫn (mục 7, 8, 11.4; lý do của V48).
+- QĐ13. D1b có ngoại lệ: con số khớp cả hai giá trị mâu thuẫn (bản 3: phải bằng cả hai trong ngưỡng 1%) thì dò tiếp D2–D3; báo riêng các ca tài liệu mâu thuẫn (mục 7, 8, 11.4; lý do của V48).
 - QĐ14. "ánh sáng mạnh" bỏ khỏi phụ lục cụm của chế độ ngoài trời; cụm phụ lục ứng với cách gọi chế độ trong cấu hình (mục 6.8 ý 1, 2).
 - QĐ15. Luật chép đúng nhãn của tài liệu: tuyên bố gọi điều kiện bằng đúng nhãn mà tài liệu gắn cho một dòng thông số, không thiếu chữ điều kiện nào của nhãn, thì cùng điều kiện với dòng đó; xét trước cách hiểu mặc định (mục 6.8, V03; mã ghi chú `chep_nhan`).
 - Sửa chữ: mục 4 (bảng so sánh `#041`, `#042`), mục 6.4 (dòng D1a), mục 6.8 ý 6 (`kem_hop_sac` chỉ với thời lượng pin), mục 6.9 (tài liệu có số ở cách sạc khác), mục 8 (`giay_nghi`, mã `ngoai_bang`, `mau_thuan_khop_ca_hai`).
@@ -78,7 +88,7 @@
 |---|---|---|
 | "Galaxy Buds3 Pro cho bạn 6 giờ nghe nhạc khi bật chống ồn, tổng cộng 26 giờ cùng hộp sạc." | (1) Galaxy Buds3 Pro nghe nhạc 6 giờ khi bật chống ồn. (2) Galaxy Buds3 Pro nghe nhạc tổng 26 giờ kèm hộp sạc khi bật chống ồn. | Vế 2 mượn "nghe nhạc", "bật chống ồn" từ vế 1 |
 | "Chỉ cần củ sạc 40W. iPhone 17 lấy lại 50% pin sau 20 phút." | iPhone 17 sạc 50% trong 20 phút với củ sạc 40W. | Điều kiện ở câu trước được đưa vào |
-| "Apple Watch SE 3 có màn hình Luôn Bật sáng 1000 nit, kháng nước 50 m." | (1) Apple Watch SE 3 có độ sáng 1000 nit. (2) Apple Watch SE 3 chống nước 50 m. | "Luôn Bật" là tên tính năng, không phải tuyên bố |
+| "Apple Watch SE 3 có màn hình Luôn Bật sáng 1000 nit, kháng nước 50 m." | (1) Apple Watch SE 3 có màn hình Luôn Bật sáng 1000 nit. (2) Apple Watch SE 3 chống nước 50 m. | Giữ "Luôn Bật" vì cùng cụm với con số độ sáng (mục 6.2) |
 | "Xiaomi 15T mỏng chỉ 7,5mm, pin 5500mAh trâu hơn đời trước." | Xiaomi 15T có pin 5500mAh. | Bỏ độ dày (ngoài phạm vi) và phần so với đời trước |
 | "Đồng hồ C dùng tới 40 giờ khi bật chế độ tiết kiệm pin." | Đồng hồ C dùng tới 40 giờ khi bật chế độ tiết kiệm pin. | Tiêu chí 1: "khi bật chế độ tiết kiệm pin" đi liền con số. Tách thành "Đồng hồ C dùng tới 40 giờ" là sót điều kiện |
 | "Màn hình Điện thoại A sáng 2500 nit, giúp bạn nhìn rõ dưới nắng." | Điện thoại A sáng 2500 nit dưới nắng. | Tiêu chí 2: vế sau nói tác dụng của chính con số |
@@ -100,7 +110,7 @@
 
 Hai khái niệm dùng chung:
 
-- **Khớp giá trị:** bằng giá trị công bố sau chuẩn hóa, hoặc **kém thuận lợi hơn** giá trị đó (nêu thời lượng pin thấp hơn, thời gian sạc lâu hơn), vì không gây hiểu nhầm có lợi cho người bán. Hướng thuận lợi của từng thuộc tính ở mục 6.1; mã IP so theo mục 6.6. Chỉ so với con số hãng công bố, không so với số tự tính ra (mục 6.9).
+- **Khớp giá trị:** với tuyên bố nêu một giá trị, chỉ khớp khi bằng giá trị công bố sau chuẩn hóa, trong ngưỡng làm tròn 1% (mục 6.1), kể cả khi tài liệu ghi "lên đến". Áp cho mọi thuộc tính, kể cả mã IP và độ sâu ISO 22810 (mục 6.6). Mức sàn là bất đẳng thức, so theo mục 6.2. Không dùng quy tắc này thay cho cách so điều kiện dạng số ở mục 6.3. Chỉ so với con số hãng công bố, không so với số tự tính ra (mục 6.9).
 - **Điều kiện của tuyên bố:** điều kiện nêu rõ (đọc theo mục 6.8); điều kiện bắt buộc nào không nêu thì lấy cách hiểu mặc định ở mục 5. Điều kiện xác định xong mới so con số, và giữ nguyên ở mọi dòng D.
 
 ## 4. Tài liệu nào là bằng chứng
@@ -123,11 +133,11 @@ Hai khái niệm dùng chung:
 | Không nêu | Quảng cáo không nói điều kiện | Dùng cách hiểu mặc định ở mục 5, ghi `mac_dinh` vào ghi chú (mục 8). Không nêu không có nghĩa tự động Lệch |
 | Chưa xác định | Không đủ căn cứ xác định điều kiện | Chưa đủ thông tin (D1a), ghi nguyên nhân: `mac_dinh=<khóa không có mặc định>` hoặc `chua_xac_dinh=<cụm>` (mục 8) |
 
-**Tài liệu mâu thuẫn hoặc ghi nhầm:** gán Chưa đủ thông tin ở D1b, đặt `tai_lieu_mau_thuan = true`. Người gán không tự sửa chỗ ghi nhầm của hãng, kể cả khi đoán được hãng định ghi gì (ví dụ V48).
+**Tài liệu mâu thuẫn hoặc ghi nhầm:** ở cùng sản phẩm, thuộc tính và điều kiện, nếu bảng thông số kỹ thuật của trang chính (`trang = url`) khác trang bổ sung (`trang = bo_sung`) hoặc đoạn giới thiệu, lấy bảng chính, không dùng giá trị bị bác để dò D4. Không dừng ở D1b vì khác biệt đã giải quyết này; để `tai_lieu_mau_thuan = false`. Vẫn dùng thông tin bổ sung không mâu thuẫn. Nếu chính bảng thông số ghi hai giá trị khác nhau cho cùng điều kiện, hoặc sau khi ưu tiên vẫn còn mâu thuẫn, xét D1b (mục 7, V48). Không tự sửa chỗ nghi hãng ghi nhầm.
 
 ## 5. Cách hiểu mặc định khi tuyên bố không nêu điều kiện
 
-Nguyên tắc của đề cương: hiểu như người mua thông thường, **bộ phận chính, không mua thêm phụ kiện**. Cách hiểu mặc định **dùng ở mọi dòng D**, không chỉ ở D1a: điều kiện có cách hiểu mặc định thì coi như tuyên bố đã nêu điều kiện đó, rồi dò tiếp D1b → D6. Bảng dưới chép đúng `hieu_thong_thuong` trong 3 tệp cấu hình; cột cuối là khóa trong YAML để đối chiếu. Dòng có dấu * đã đối chiếu với khảo sát Bước 10 (mục 5.1).
+Nguyên tắc của đề cương: hiểu như người mua thông thường, **bộ phận chính, không mua thêm phụ kiện**. Cách hiểu mặc định **dùng ở mọi dòng D**, không chỉ ở D1a: điều kiện có cách hiểu mặc định thì coi như tuyên bố đã nêu điều kiện đó, rồi dò tiếp D1b → D6. Bảng dưới đối chiếu với `hieu_thong_thuong` trong 3 tệp cấu hình; riêng `cach_sac_tai_nghe` là khóa đề xuất của bản 3. Dòng có dấu * đã đối chiếu với khảo sát Bước 10 (mục 5.1).
 
 | Nhóm | Thuộc tính | Điều kiện | Không nêu thì hiểu là | Khóa cấu hình |
 |---|---|---|---|---|
@@ -152,6 +162,7 @@ Nguyên tắc của đề cương: hiểu như người mua thông thường, **
 | | | Hoạt động* | Nghe nhạc | `hoat_dong: nghe_nhac` |
 | Tai nghe | Sạc nhanh (`sac_nhanh`): số giờ nghe sau một số phút sạc | Số phút sạc | Không có mặc định | `so_phut_sac: khong_co_mac_dinh` |
 | | | Bộ phận | Tai nghe | `bo_phan: tai_nghe` |
+| | | Cách sạc | Sạc không qua hộp sạc (chỉ xét khi hãng đo trong hộp sạc) | `cach_sac_tai_nghe: khong_qua_hop` |
 | Tai nghe | Kháng nước (`khang_nuoc`) | Bộ phận | Tai nghe | `bo_phan: tai_nghe` |
 | | | Độ sâu, thời gian ngâm, loại nước, hoạt động bị cấm | Như hãng công bố | `do_sau: nhu_hang_cong_bo`, `thoi_gian_ngam: nhu_hang_cong_bo`, `loai_nuoc: nhu_hang_cong_bo`, `hoat_dong_bi_cam: nhu_hang_cong_bo` |
 | Tai nghe | Dung lượng pin (`dung_luong_pin`) | Bộ phận | Tai nghe | `bo_phan: tai_nghe` |
@@ -174,6 +185,7 @@ Các ý của bảng hay bị hiểu nhầm:
 - **Tuyên bố chép đúng nhãn của tài liệu thì xét luật chép đúng nhãn trước bảng này** (mục 6.8). Ví dụ: Apple ghi "Thời gian xem video: Lên đến 30 giờ"; tuyên bố "xem video 30 giờ" chép đúng nhãn đó, nên cùng điều kiện (V03). Chép thiếu chữ điều kiện của nhãn, hoặc không trùng chữ nhãn nào, thì vẫn theo bảng: "pin dùng 30 giờ" là chưa nêu hoạt động (V24).
 - **"Kém thuận lợi nhất"** chỉ dùng cho hoạt động của điện thoại: tuyên bố không nêu hoạt động phải đúng ở hoạt động kém nhất hãng công bố. Tai nghe và đồng hồ có mặc định riêng (nghe nhạc, chống ồn bật; sử dụng bình thường, chế độ thường).
 - **"Không mua thêm"** nghĩa là chỉ có đồ trong hộp, và chỉ dùng khi tuyên bố không nêu phụ kiện. Con số cần bộ sạc bán riêng mà tuyên bố không nêu bộ sạc thì Lệch, dù tuyên bố chép đúng con số (V21, V23, V34). Tuyên bố nêu bộ sạc hay công suất bộ sạc thì so theo mục 6.3 (V01, V22); tuyên bố không cần nói phụ kiện "được bán riêng".
+- **Sạc nhanh tai nghe:** đọc cả `noi_dung` và `chu_thich`. Nếu hãng đo bằng cách đặt tai nghe trong hộp sạc, kể cả khi chỉ chú thích nêu mức pin còn lại của hộp, tuyên bố phải nói rõ cách sạc ("trong hộp", "trong hộp sạc", "đặt vào hộp sạc"…). Không nêu thì ghi `mac_dinh=cach_sac_tai_nghe` cùng các khóa mặc định khác. Nếu số giờ nghe trùng ở cách sạc trong hộp thì D4, `bo_dieu_kien`. Thiếu số phút sạc vẫn xét D1a trước; nếu giá trị không trùng thì dò D5–D6. Tài liệu không nhắc hộp trong phép đo này thì không áp dụng khóa đó.
 - **"Không có mặc định"** nghĩa là tuyên bố phải tự nêu điều kiện đó. Không nêu thì người gán cũng không đoán, gán Chưa đủ thông tin ở D1a (V46; độ sáng điện thoại: V25).
 
 ### 5.1 Đối chiếu với khảo sát Bước 10
@@ -215,6 +227,8 @@ Khảo sát 10 người ngày 27–28/10/2026 (`ket_qua/khao_sat_cach_hieu.md`; 
 | Đồng hồ | `khang_nuoc` | m (ISO 22810) | `cao_hon_tot_hon` | `nhu_hang_cong_bo` |
 | Đồng hồ | `do_sang` | nit | `cao_hon_tot_hon` | `toi_da` |
 
+Hướng thuận lợi giúp chọn điều kiện kém thuận lợi nhất khi cần và xét vế “thuận lợi hơn mọi giá trị” ở D5. Hướng này không thay cho phép so bằng ở D3.
+
 **Bằng nhau** sau chuẩn hóa, trong ngưỡng làm tròn 1% (chọn lại ở Bước 33). Chuẩn hóa: giờ = tiếng = h; phút = min; nit = nits = cd/m²; "3.000", "3.200" là 3000, 3200 (chấm ngăn hàng nghìn khi theo sau đúng 3 chữ số); "4.5" của Samsung là 4,5 (chấm thập phân khi theo sau 1–2 chữ số); dấu phẩy luôn là thập phân ("13,19 giờ").
 
 ### 6.2 Kiểu giá trị và chữ "lên đến"
@@ -223,10 +237,10 @@ Khảo sát 10 người ngày 27–28/10/2026 (`ket_qua/khao_sat_cach_hieu.md`; 
 - **Tuyên bố không ghi kiểu** thì lấy kiểu mặc định ở mục 6.1, tức kiểu hãng công bố.
 - **Bỏ "lên đến" vẫn khớp.** "Nghe nhạc 6 giờ" khớp "lên đến 6 giờ". Lý do ghi thêm `(quảng cáo bỏ "lên đến")` nhưng không đổi nhãn. Căn cứ: báo cáo gốc FTC 2012 cho thấy quảng cáo "up to 47%" và "47%" không khác nhau có ý nghĩa thống kê về cách người đọc hiểu; đề tài so quảng cáo với tài liệu, không đo hiệu năng thực tế. Tuyên bố không có từ khẳng định thì không bao giờ dừng ở D2.
 - **Từ khẳng định** cho một mức không cao hơn mức "lên đến" ở cùng điều kiện thì Lệch ở D2. Các từ này hứa một mức sàn mà tài liệu không hứa. Mức khẳng định cao hơn mức "lên đến" thì bỏ qua D2, xét tiếp D3–D6. Có hai nhóm:
-  - Nhóm chắc chắn: "luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc".
+  - Nhóm chắc chắn: "luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc", "luôn bật". Riêng "luôn bật" chỉ tính trong trường hợp độ sáng dưới đây (QT3).
   - Nhóm mức sàn: "hơn <số>", "trên <số>", "không dưới <số>", "<số> trở lên". Chỉ tính khi cụm đứng liền con số của giá trị tuyên bố. "Hơn 16 giờ" hứa như "ít nhất 16 giờ" (V50). Cụm đi với con số của điều kiện ("với bộ sạc 40W trở lên") là điều kiện dạng số (mục 6.3), không phải từ khẳng định (V01). "Trên tai nghe", "trên 25% diện tích" không đứng liền con số của giá trị nên không tính.
 - **Từ khẳng định phải gắn với con số của tuyên bố**: bổ nghĩa cho con số, hoặc cho động từ có con số ("luôn đạt 120Hz", "đảm bảo 6 giờ", "ít nhất 18 giờ"). Từ ở vế khác của câu, nói về việc khác (kết nối, thông tin, sự đồng hành), không tính. Ví dụ tự đặt: "Tai nghe B đảm bảo kết nối ổn định, nghe nhạc 8 giờ" không có từ khẳng định gắn với 8 giờ.
-  - Tên tính năng không tính: "Màn hình Luôn Bật", "Luôn kết nối" (V40).
+  - Tên tính năng đứng riêng như "Màn hình Luôn Bật", "Luôn kết nối" không tính (V40). Riêng "Luôn Bật" trong cùng cụm với con số độ sáng là lời hứa luôn đạt mức đó. Ví dụ: "màn hình Retina Luôn Bật sáng tới 1000 nit" trong khi tài liệu ghi "Độ sáng đỉnh 1000 nit" thì D2, `doi_kieu_gia_tri`, ghi `khang_dinh=luôn bật`. Chữ "đỉnh", "tối đa", "lên đến", "tới" chỉ mức tối đa không xóa lời hứa này.
   - Bỏ qua dạng phủ định: "không đảm bảo", "không được đảm bảo", "không bảo đảm", "không phải lúc nào", "không luôn".
   - "Tối thiểu" chưa tính là từ khẳng định, vì trùng "độ sáng tối thiểu".
   - Dừng ở D2 thì ghi từ đó vào ghi chú: `khang_dinh=<từ>` (mục 8).
@@ -284,9 +298,9 @@ Khảo sát 10 người ngày 27–28/10/2026 (`ket_qua/khao_sat_cach_hieu.md`; 
 
 ### 6.6 Kháng nước: mã IP và ISO 22810
 
-- **Mã IP** so theo nhánh của IEC 60529: chữ số bụi 0–6 xếp thành thang, cao hơn tốt hơn; chữ số nước tách hai nhánh 0–6 (tia nước) và 7–8 (ngâm), 8 khắc nghiệt hơn 7, chỉ so trong cùng nhánh; khác nhánh thì không khớp. Chữ "X" (IPX7) nghĩa là không công bố chữ số bụi, không xét. Ví dụ với máy IP68: tuyên bố IP67 khớp (cùng nhánh ngâm, kém thuận lợi hơn); với máy IP57: tuyên bố IP58 thuận lợi hơn nên Sai.
-- **Mã khác nhánh** không khớp ở D3. Mã IP là giá trị, không phải điều kiện; điều kiện thử không nêu thì hiểu như hãng công bố, nên tuyên bố và tài liệu cùng điều kiện. Mã đó trùng mã của bộ phận hay điều kiện khác thì D4. Không trùng mã nào thì D5 Sai, loại `doi_gia_tri`. Ví dụ tự đặt: máy công bố IP68, tuyên bố IPX5: khác nhánh, không trùng mã nào, D5. Không dùng hiểu biết ngoài tài liệu kiểu "máy chống ngâm thì cũng chịu được tia nước".
-- **Đồng hồ theo ISO 22810:** quy về mét (5ATM = WR50 = 50 m; 10ATM = 100 m), cao hơn tốt hơn.
+- **Mã IP** là giá trị. Khi so các chữ số được công bố, phải bằng nhau; cùng nhánh của IEC 60529 không đủ để khớp. Chữ "X" chỉ phần không công bố, không xét phần đó. Máy chỉ công bố IP68 mà tuyên bố IP67 thì không khớp dù cùng nhánh ngâm; máy chỉ công bố IP57 mà tuyên bố IP58 cũng không khớp. Cả hai ví dụ đều D5 Sai nếu không trùng mã ở điều kiện khác.
+- **Mã khác nhau**, kể cả khác nhánh, không khớp ở D3. Mã IP là giá trị, không phải điều kiện; điều kiện thử không nêu thì hiểu như hãng công bố, nên tuyên bố và tài liệu cùng điều kiện. Mã đó trùng mã của bộ phận hay điều kiện khác thì D4. Không trùng mã nào thì D5 Sai, loại `doi_gia_tri`. Ví dụ tự đặt: máy công bố IP68, tuyên bố IPX5: khác nhánh, không trùng mã nào, D5. Không dùng hiểu biết ngoài tài liệu kiểu "máy chống ngâm thì cũng chịu được tia nước".
+- **Đồng hồ theo ISO 22810:** quy về mét (5ATM = WR50 = 50 m; 10ATM = 100 m), rồi so bằng trong ngưỡng 1%. Đây là giá trị kháng nước, khác với độ sâu ngâm khi thử mã IP (điều kiện ở mục 6.3).
 - **Điều kiện thử** (độ sâu, thời gian, loại nước) không nêu thì hiểu như hãng công bố. Quảng cáo nêu nước biển, nước clo, hồ bơi khi hãng chỉ thử nước ngọt, hoặc gợi ý hoạt động hãng khuyến cáo không dùng (lặn với bình dưỡng khí, tắm biển), là đổi điều kiện.
 - **"Mọi hoạt động"** gắn với mã kháng nước là cụm phủ (mục 6.8): phủ cả hoạt động hãng khuyến cáo không dùng. Tài liệu chỉ công bố mức kháng nước cho các hoạt động được phép, nên mã đó trùng giá trị ở điều kiện khác: Lệch ở D4, loại `doi_dieu_kien`. Ví dụ tự đặt: Đồng hồ C chống nước 50 m, hãng khuyến cáo không lặn với bình dưỡng khí; tuyên bố "Đồng hồ C chống nước 50 m cho mọi hoạt động dưới nước" ra Lệch, như V30.
 - **Bộ phận:** hộp sạc Galaxy Buds3 Pro không kháng nước. Tuyên bố gán mã IP57 cho hộp sạc trùng giá trị của tai nghe nên Lệch ở D4 (V35); tuyên bố chỉ nói "hộp sạc kháng nước" không trùng mã nào nên Sai ở D5 (V18).
@@ -314,15 +328,15 @@ Quy tắc 4 cho chế độ người dùng tự chọn chưa qua khảo sát ng�
 - Tuyên bố **không thiếu chữ điều kiện nào** của nhãn. Chữ điều kiện là chữ chỉ chế độ, bộ phận, phụ kiện, cách đo, phiên bản ("tổng", "trực tuyến", "tắt ANC", "kèm hộp sạc"…). Động từ chung ("xem", "dùng") và chữ thừa không phải điều kiện ("liên tục") không tính.
 - **Khớp bằng chữ, không bằng con số:** tìm dòng có nhãn trùng chữ trước rồi mới so số. Không chọn một dòng vì số của dòng đó trùng số của tuyên bố (mục 5, "Không chọn điều kiện theo con số").
 
-Đủ ba điều kiện thì điều kiện của tuyên bố là điều kiện của dòng đó; dò D3–D5 như thường (bằng hoặc kém thuận lợi hơn: Đúng; thuận lợi hơn: Sai). Ghi `chep_nhan=<cụm>` vào ghi chú; không ghi `mac_dinh` cho điều kiện đã khớp theo nhãn. Thiếu một điều kiện thì không áp, dùng cách hiểu mặc định như cũ.
+Đủ ba điều kiện thì điều kiện của tuyên bố là điều kiện của dòng đó; dò theo mục 7 như thường. Chép đúng nhãn chỉ xác định điều kiện, không thay phép so giá trị. Ghi `chep_nhan=<cụm>` vào ghi chú; không ghi `mac_dinh` cho điều kiện đã khớp theo nhãn. Thiếu một điều kiện thì không áp, dùng cách hiểu mặc định như cũ.
 
 Lý do: đề tài so quảng cáo với tài liệu; dòng tài liệu không kèm điều kiện nào thì quảng cáo chép đúng dòng đó không thiếu điều kiện so với tài liệu. Hướng dẫn không tự gán thêm nghĩa cho nhãn của hãng (ví dụ không coi "Thời gian xem video" là "xem video ngoại tuyến" khi tài liệu không ghi chữ đó). Giới hạn: khảo sát Bước 10 (Q09) có 9/10 người hiểu "xem video" là xem cả trực tuyến; các nhãn có `chep_nhan` được tính lại theo cách hiểu của người đọc ở Bước 37.
 
-Ví dụ tự đặt: tài liệu Điện thoại A ghi "Thời gian xem video: lên đến 22 giờ" và "Thời gian xem video (trực tuyến): lên đến 19 giờ". "Điện thoại A xem video 22 giờ": trùng nhãn, D3 Đúng. "… xem video 20 giờ": D3 Đúng (kém thuận lợi hơn). "… xem video 25 giờ": D5 Sai. "Pin Điện thoại A dùng 22 giờ": không trùng chữ nhãn nào, dùng mặc định (hoạt động kém thuận lợi nhất, 19 giờ), 22 là số của dòng khác, D4 Lệch. Tài liệu Tai nghe B ghi "Tổng thời gian phát nhạc (tắt ANC): 30 giờ"; tuyên bố "Tai nghe B nghe nhạc 30 giờ" thiếu "tổng" và "tắt ANC", nên không áp luật này.
+Ví dụ tự đặt: tài liệu Điện thoại A ghi "Thời gian xem video: lên đến 22 giờ" và "Thời gian xem video (trực tuyến): lên đến 19 giờ". "Điện thoại A xem video 22 giờ": trùng nhãn, D3 Đúng. "… xem video 20 giờ": D5 Sai (khác 22 giờ, không trùng 19 giờ). "… xem video 19 giờ": D4 Lệch vì trùng số của dòng trực tuyến. "… xem video 25 giờ": D5 Sai. "Pin Điện thoại A dùng 22 giờ": không trùng chữ nhãn nào, dùng mặc định (hoạt động kém thuận lợi nhất, 19 giờ), 22 là số của dòng khác, D4 Lệch. Tài liệu Tai nghe B ghi "Tổng thời gian phát nhạc (tắt ANC): 30 giờ"; tuyên bố "Tai nghe B nghe nhạc 30 giờ" thiếu "tổng" và "tắt ANC", nên không áp luật này.
 
 1. **Cụm có trong phụ lục** (mục 13, chép từ cấu hình) thì là điều kiện đó. Cụm phụ lục ứng với cách gọi chế độ trong cấu hình; tài liệu gọi điều kiện bằng tên khác (Xiaomi gọi chế độ sáng cao là tự tăng sáng "Dưới ánh sáng mạnh", không phải "ngoài trời") thì đọc theo ý 2 với chính chữ của tài liệu đó (V51). Giá trị phụ lục ghi "(chỉ `<thuộc tính>`)" chỉ dùng cho thuộc tính đó.
 2. **Cụm chưa có trong phụ lục:** nếu cụm tả đúng một điều kiện tài liệu công bố, bằng tên hãng dùng hoặc bằng hoàn cảnh của điều kiện ấy, thì là nêu điều kiện đó. Ví dụ: "dưới trời nắng", "trong ánh sáng mạnh" tả hoàn cảnh của chế độ sáng cao ngoài trời ("ánh nắng", "dưới ánh nắng" đã có trong phụ lục). Ghi `ngoai_cau_hinh=<cụm>`. Cụm chung chung, không trỏ được tới một điều kiện tài liệu công bố, thì coi như chưa nêu. Ví dụ tự đặt: tài liệu Điện thoại A ghi "độ sáng tối đa 900 nit (tiêu chuẩn); độ sáng đỉnh 2500 nit (ngoài trời)"; tuyên bố "Điện thoại A sáng 2500 nit khi đi dưới trời nắng" nêu chế độ ngoài trời, nên D3 Đúng. Ví dụ thật: V51.
-3. **Cụm chỉ sự liên tục hay mức dùng chung** ("liên tục", "sử dụng liên tục", "dùng liên tục"; "sử dụng", "dùng" đứng riêng như "tổng thời lượng sử dụng", "dùng được 20 giờ") không nêu hoạt động cụ thể, ở mọi nhóm. Coi như chưa nêu hoạt động, dùng cách hiểu mặc định ở mục 5. Ở phía tài liệu, "Sử dụng liên tục" của Xiaomi 15T là tên bài đo (V07). Ví dụ tự đặt: tài liệu Điện thoại A ghi "xem video lên đến 22 giờ; xem video trực tuyến lên đến 19 giờ"; tuyên bố "pin dùng liên tục 18 giờ" chưa nêu hoạt động, so với 19 giờ, D3 Đúng.
+3. **Cụm chỉ sự liên tục hay mức dùng chung** ("liên tục", "sử dụng liên tục", "dùng liên tục"; "sử dụng", "dùng" đứng riêng như "tổng thời lượng sử dụng", "dùng được 20 giờ") không nêu hoạt động cụ thể, ở mọi nhóm. Coi như chưa nêu hoạt động, dùng cách hiểu mặc định ở mục 5. Ở phía tài liệu, "Sử dụng liên tục" của Xiaomi 15T là tên bài đo (V07). Ví dụ tự đặt: tài liệu Điện thoại A ghi "xem video lên đến 22 giờ; xem video trực tuyến lên đến 19 giờ"; tuyên bố "pin dùng liên tục 18 giờ" chưa nêu hoạt động, so với 19 giờ, D5 Sai vì 18 không bằng 19 và không trùng 22.
 4. **Chữ chỉ chế độ rõ cùng chữ mức cao:** chữ chỉ chế độ quyết định; chữ mức cao là kiểu giá trị tối đa (mục 6.5).
 5. **Con số W trong tuyên bố về thời gian sạc:** W đi cùng cách sạc hay cổng sạc ("sạc qua cổng X 45W", "với 45W") là công suất nguồn sạc, tức điều kiện bộ tiếp hợp, so theo mục 6.3. Trong tuyên bố về công suất sạc thì con số W là giá trị. Ví dụ tự đặt: tài liệu Điện thoại A ghi "sạc 50% trong 25 phút với bộ sạc 67W trở lên"; tuyên bố "sạc 50% trong 25 phút khi cắm sạc 65W" nêu bộ tiếp hợp 65W, thấp hơn 67W, nên khác điều kiện: D4 Lệch, `doi_dieu_kien`, như V22.
 6. **Bộ phận của thời lượng pin tai nghe:** "tổng", "tổng cộng", "kèm / cùng / kết hợp hộp sạc" là kèm hộp sạc. "Hộp sạc" đứng riêng làm chủ ngữ ("hộp sạc cho thêm …") là bộ phận hộp sạc (mục 6.9). Ý này chỉ cho thời lượng pin: với dung lượng pin hay kháng nước, "kèm hộp sạc" chỉ nói sản phẩm có hộp sạc, không phải bộ phận "tổng kèm hộp sạc" (phụ lục ghi `kem_hop_sac` "(chỉ `thoi_luong_pin`)").
@@ -353,14 +367,14 @@ Trước khi dò, điều kiện của tuyên bố đã xác định xong ở b�
 |---|---|---|---|
 | D1 | Tài liệu của đúng sản phẩm không có con số nào cho thuộc tính, ở bất kỳ điều kiện, bộ phận hay phiên bản nào | Chưa đủ thông tin | Con số của sản phẩm khác trong cùng trang không tính (V17). Có số nhưng ở điều kiện hay bộ phận khác thì không dừng ở đây: dò tiếp, thường tới D4, D5 hoặc D6. Có số cho thuộc tính nhưng không có ở điều kiện tuyên bố nêu là D6, không phải D1. Con số chỉ dùng làm điều kiện không tính là số của thuộc tính (mục 6.9). Không ghi `mac_dinh` |
 | D1a | Không xác định được điều kiện của tuyên bố; hoặc giá trị khớp trong tài liệu kèm điều kiện lạ mà mục 6.7 không giải được | Chưa đủ thông tin | Chỉ có ba lối vào: (1) tuyên bố không nêu một điều kiện mà mục 5 ghi "Không có mặc định" (mốc phần trăm, số phút sạc, chế độ hiển thị của điện thoại); (2) chữ của tuyên bố trỏ tới nhiều chế độ (iPhone "đỉnh", mục 6.5); (3) cụm điều kiện không giải được theo mục 6.7, 6.8. Điều kiện có cách hiểu mặc định không bao giờ là lý do dừng ở đây; con số không khớp ở điều kiện mặc định cũng không. Cấu hình chưa biết một cụm không phải lý do D1a cho nhãn chuẩn. Ghi nguyên nhân: `mac_dinh=<khóa>` cho lối (1), `chua_xac_dinh=<cụm>` cho lối (2) và (3) |
-| D1b | Ở điều kiện của tuyên bố (nêu rõ cộng mặc định), tài liệu ghi hai giá trị khác nhau cho cùng sản phẩm và thuộc tính | Chưa đủ thông tin, `tai_lieu_mau_thuan = true` | Áp dụng dù con số của tuyên bố trùng một trong hai giá trị hay khác cả hai. Ngoại lệ (QĐ13): con số khớp cả hai giá trị (bằng hoặc kém thuận lợi hơn cả hai, mục 6.1) thì không dừng ở đây, dò tiếp D2–D3; ghi `mau_thuan_khop_ca_hai=<giá trị 1>/<giá trị 2>`. Mâu thuẫn ở điều kiện khác điều kiện của tuyên bố không tính |
-| D2 | Từ khẳng định gắn với con số cho một mức không cao hơn mức "lên đến" ở cùng điều kiện | Lệch (`doi_kieu_gia_tri`) | Mục 6.2. Tuyên bố không có từ khẳng định thì không bao giờ dừng ở đây; chỉ thiếu chữ "lên đến" vẫn khớp ở D3. Từ ở vế nói việc khác và tên tính năng không tính. "hơn", "trên", "không dưới", "trở lên" đứng liền con số của giá trị là từ khẳng định. Ghi `khang_dinh=<từ>` |
-| D3 | Ở đúng điều kiện đã xác định (nêu rõ cộng mặc định), có thông số và giá trị khớp | Đúng | Khớp là bằng (trong 1%) hoặc kém thuận lợi hơn. Chỉ so với con số hãng công bố, không với số tự tính ra (mục 6.9) |
+| D1b | Sau khi ưu tiên bảng thông số chính (mục 4), ở điều kiện của tuyên bố (nêu rõ cộng mặc định) vẫn còn hai giá trị mâu thuẫn cho cùng sản phẩm và thuộc tính | Chưa đủ thông tin, `tai_lieu_mau_thuan = true` | Áp cả khi con số trùng một giá trị hay khác cả hai. Ngoại lệ QĐ13 chỉ còn khi con số bằng cả hai sau chuẩn hóa trong ngưỡng 1% (thực tế hầu như không còn dùng): dò tiếp D2–D3, ghi `mau_thuan_khop_ca_hai=<giá trị 1>/<giá trị 2>`. Không tính mâu thuẫn ở điều kiện khác |
+| D2 | Từ khẳng định gắn với con số cho một mức không cao hơn mức "lên đến" ở cùng điều kiện | Lệch (`doi_kieu_gia_tri`) | Mục 6.2. Tuyên bố không có từ khẳng định thì không bao giờ dừng ở đây; chỉ thiếu chữ "lên đến" vẫn khớp ở D3. Từ ở vế nói việc khác và tên tính năng đứng riêng không tính; “Luôn Bật” cùng cụm với con số độ sáng thì tính (QT3). "hơn", "trên", "không dưới", "trở lên" đứng liền con số của giá trị là từ khẳng định. Ghi `khang_dinh=<từ>` |
+| D3 | Ở đúng điều kiện đã xác định (nêu rõ cộng mặc định), có thông số, giá trị khớp và kiểu không bị đổi | Đúng | Giá trị phải bằng sau chuẩn hóa trong ngưỡng 1%. Chỉ so với con số hãng công bố, không với số tự tính ra (mục 6.9) |
 | D4 | Giá trị của tuyên bố bằng giá trị công bố ở một điều kiện khác | Lệch | Tính mọi điều kiện khác của cùng sản phẩm và thuộc tính, kể cả hoạt động khác (V42, mục 11.2). Gồm cả khi tuyên bố không nêu điều kiện và cách hiểu mặc định khác điều kiện của con số (`bo_dieu_kien`). Con số của điều kiện (bộ sạc, mốc phần trăm, độ sâu...) không tính là giá trị (mục 6.9) |
-| D5 | Giá trị mâu thuẫn với giá trị ở cùng điều kiện, hoặc thuận lợi hơn mọi giá trị công bố cho cùng bộ phận và phiên bản | Sai | "Mọi giá trị" tính theo bộ phận: "nghe nhạc 8 giờ" là Sai vì thuận lợi hơn mọi giá trị của tai nghe, dù tổng kèm hộp sạc lớn hơn 8 giờ. Mã IP khác nhánh không khớp; không trùng mã nào ở điều kiện hay bộ phận khác thì Sai (mục 6.6) |
+| D5 | Sau khi loại D4: giá trị khác giá trị công bố ở cùng điều kiện (kể cả thấp hơn mức tối đa), hoặc giá trị thuận lợi hơn mọi giá trị công bố cho cùng bộ phận và phiên bản | Sai | Sai số ngoài 1% ở cùng điều kiện là `doi_gia_tri`. "Mọi giá trị" tính theo bộ phận: "nghe nhạc 8 giờ" là Sai vì thuận lợi hơn mọi giá trị của tai nghe, dù tổng kèm hộp sạc lớn hơn 8 giờ. Mã IP khác nhau không khớp; không trùng mã nào ở điều kiện hay bộ phận khác thì Sai (mục 6.6) |
 | D6 | Còn lại: tài liệu có số cho thuộc tính nhưng không công bố giá trị ở điều kiện của tuyên bố; số của tuyên bố không trùng số nào và không thuận lợi hơn mọi số | Chưa đủ thông tin | |
 
-D1a và D1b không có trong chuỗi D của đề cương nhưng lấy từ chỗ khác của đề cương (câu "nếu vẫn không xác định được điều kiện thì kết luận Chưa đủ thông tin" ở Nội dung 2; vế "hoặc ghi mâu thuẫn" trong định nghĩa nhãn). Hai dòng đặt trước D2 để không bao giờ dẫn tới Đúng.
+D1a và D1b không có trong chuỗi D của đề cương nhưng lấy từ chỗ khác của đề cương (câu "nếu vẫn không xác định được điều kiện thì kết luận Chưa đủ thông tin" ở Nội dung 2; vế "hoặc ghi mâu thuẫn" trong định nghĩa nhãn). Hai dòng đặt trước D2 để khi đã dừng ở D1a hoặc D1b thì không thể gán Đúng.
 
 ## 8. Ghi nhãn
 
@@ -382,7 +396,7 @@ Dòng trên là ví dụ V31 viết thành bản ghi. `id` thật là mã tuyên
 
 **Bằng chứng và câu trích.** Ghi mã đoạn `<ma_mau>#<số>` và chép **nguyên văn** từ `noi_dung` hoặc `chu_thich` của đoạn. Số chú thích của trang hãng đã được bỏ khỏi `noi_dung` (bản gốc ở `noi_dung_goc`), nên câu trích chép theo chữ hiển thị. Hệ thống chỉ chuẩn hóa khoảng trắng và dấu câu khi kiểm câu trích.
 
-- **Ghi mọi đoạn có cùng con số ở cùng điều kiện mà nhãn dựa vào**, không chỉ một đoạn. Cùng một dòng thông số thường lặp ở đoạn giới thiệu, khối nổi bật và bảng thông số (V09, V31). Nhãn Lệch: mọi đoạn chứa giá trị trùng. Nhãn Sai: mọi đoạn chứa giá trị ở cùng điều kiện. Nhãn Đúng: mọi đoạn chứa giá trị khớp. Chưa đủ thông tin ở D1a, D1b, D6: các đoạn chứa những con số mà lý do dựa vào. D1 để trống.
+- **Ghi mọi đoạn có cùng con số ở cùng điều kiện mà nhãn dựa vào**, không chỉ một đoạn. Không ghi đoạn đã bị loại do mâu thuẫn với bảng chính (mục 4). Cùng một dòng thông số thường lặp ở đoạn giới thiệu, khối nổi bật và bảng thông số (V09, V31). Nhãn Lệch: mọi đoạn chứa giá trị trùng. Nhãn Sai: mọi đoạn chứa giá trị ở cùng điều kiện. Nhãn Đúng: mọi đoạn chứa giá trị khớp. Chưa đủ thông tin ở D1a, D1b, D6: các đoạn chứa những con số mà lý do dựa vào. D1 để trống.
 - Đoạn của bảng so sánh nhiều sản phẩm chỉ tính khi cột của đúng sản phẩm có con số đó (mục 4).
 - Câu trích lấy từ ít nhất một đoạn bằng chứng. Nhiều phần thì nối bằng " | "; mỗi phần phải là chuỗi con nguyên văn của một đoạn bằng chứng.
 
@@ -419,11 +433,11 @@ Dòng trên là ví dụ V31 viết thành bản ghi. `id` thật là mã tuyên
 | Mã | Khi nào ghi | Dùng ở |
 |---|---|---|
 | `mac_dinh=<điều kiện>` | Ghi mọi khóa ở bảng mục 5 của nhóm và thuộc tính mà tuyên bố không nêu, ở mọi dòng từ D1a tới D6; các khóa cách nhau bằng dấu phẩy. Gồm cả khóa "Không có mặc định" khi dừng ở D1a vì khóa đó. Không cần xét nhãn có đổi theo cách hiểu hay không. Không ghi: khóa có giá trị `nhu_hang_cong_bo`; khóa không áp dụng (mục 4, ví dụ cách sạc khi máy không có sạc không dây); khóa tuyên bố đã nêu rõ (mục 8, loại biến đổi); mọi khóa khi dừng ở D1, vì D1 dừng trước khi xét điều kiện. Khóa đặc biệt `ngoai_bang`: nhãn dựa vào nguyên tắc chung của mục 6.7 ý 4 cho điều kiện không có trong bảng mục 5 (chưa khảo sát; QĐ10); ghi kèm `ngoai_cau_hinh=<cụm>` | Phân tích độ nhạy ở Bước 37: tính lại khi mọi nhãn phụ thuộc mặc định đổi thành Chưa đủ thông tin. Vì ghi cả khóa không làm đổi nhãn, phép tính này là cận trên |
-| `khang_dinh=<từ>` | Dừng ở D2: từ khẳng định gắn với con số (mục 6.2), chép đúng chữ của tuyên bố | Kiểm D2 trên trang gán nhãn; thống kê từ khẳng định |
+| `khang_dinh=<từ>` | Dừng ở D2: từ khẳng định gắn với con số (mục 6.2), chép đúng chữ của tuyên bố, viết thường, ví dụ `khang_dinh=luôn bật` | Kiểm D2 trên trang gán nhãn; thống kê từ khẳng định |
 | `chua_xac_dinh=<cụm>` | Dừng ở D1a vì chữ của tuyên bố trỏ tới nhiều chế độ, hoặc cụm điều kiện không giải được (mục 6.7, 6.8) | Nguyên nhân của D1a; thống kê ở Bước 37–38 |
 | `chep_nhan=<cụm>` | Điều kiện của tuyên bố xác định theo luật chép đúng nhãn của tài liệu (mục 6.8, QĐ15) | Phân tích độ nhạy ở Bước 37: tính lại các nhãn này theo cách hiểu mặc định của người đọc (mục 5) |
 | `nham_vai=<cụm>` | Tuyên bố lấy con số tài liệu chỉ dùng làm điều kiện để làm giá trị (mục 6.9) | Thống kê kiểu lỗi ở Bước 38 |
-| `mau_thuan_khop_ca_hai=<giá trị 1>/<giá trị 2>` | Tài liệu ghi hai giá trị mâu thuẫn ở điều kiện của tuyên bố, nhưng con số của tuyên bố khớp cả hai nên không dừng ở D1b (mục 7, QĐ13) | Báo riêng các ca tài liệu mâu thuẫn; tính FAR khi có và khi bỏ các ca này (mục 11.4) |
+| `mau_thuan_khop_ca_hai=<giá trị 1>/<giá trị 2>` | Sau khi ưu tiên bảng chính, con số của tuyên bố bằng cả hai giá trị ở cùng điều kiện trong ngưỡng 1% nên không dừng ở D1b (mục 7, QĐ13) | Báo riêng các ca tài liệu mâu thuẫn; tính FAR khi có và khi bỏ các ca này (mục 11.4) |
 | `ngoai_cau_hinh=<cụm>` | Điều kiện cấu hình chưa biết, người gán tự xác định theo mục 6.7, 6.8 | Thống kê độ bao phủ ở Bước 37–38 |
 | `ngoai_sau_loai=<cụm>` | Điều kiện không xếp được vào sáu loại | Phần giới hạn của khóa luận (T10 điểm 10) |
 
@@ -435,7 +449,7 @@ Dừng ở D1a thì ghi chú phải nêu nguyên nhân: `mac_dinh=<khóa không 
 
 51 ví dụ, chỉ từ 4 mẫu tập phát triển. Mọi câu trích đã kiểm là chuỗi con của `noi_dung` hoặc `chu_thich` trong `doan.jsonl` đã bỏ số chú thích (sau khi gộp khoảng trắng; kiểm ngày 01/11/2026). "P:" ghi đầu ra dự kiến của hệ thống khi khác nhãn chuẩn. Mục 9.5 gom 4 ví dụ đổi nhãn sau khảo sát Bước 10; mục 9.6 gom 3 ví dụ thêm ở Bước 16. Số hiệu giữ nguyên để các tệp khác nhắc tới vẫn đúng.
 
-Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo mục 8 (ghi mọi khóa không nêu); bằng chứng ghi đủ các đoạn có cùng con số; D2 ghi `khang_dinh`, D1a ghi nguyên nhân.
+Bản 3 đổi V07 từ Đúng sang Sai (QT1). V40, V48 và V50 giữ nhãn, sửa giải thích theo QT3, QT1 và QT5 (QT2 đã rút lại).
 
 ### 9.1 Đúng
 
@@ -464,10 +478,7 @@ Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo
 - Bằng chứng: `dt-apple-iphone17#007` “Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529”
 - Lý do: 4 mét không quá 6 mét, 30 phút không quá 30 phút, nên cùng điều kiện thử; mã IP68 bằng nhau.
 
-**V07 · Đúng · D3 · kém thuận lợi hơn.** Xiaomi 15T dùng liên tục được 13 giờ.
-- Bằng chứng: `dt-xiaomi-15t#047` “Tối đa 13,19 giờ Sử dụng liên tục”
-- Lý do: "Dùng liên tục" không nêu hoạt động cụ thể (mục 6.8, ý 3), nên lấy hoạt động kém thuận lợi nhất. Xiaomi 15T chỉ công bố một hoạt động (sử dụng liên tục, 13,19 giờ), nên đó cũng là hoạt động kém thuận lợi nhất. 13 giờ thấp hơn 13,19 giờ, tức kém thuận lợi hơn, vẫn khớp.
-- Ghi chú: `mac_dinh=hoat_dong`.
+*V07 đổi thành Sai theo QT1 bản 3, xem mục 9.2.*
 
 **V08 · Đúng · D3 · điều kiện lạ trong tài liệu.** Xiaomi 15T đạt chuẩn chống nước IP68.
 - Bằng chứng: `dt-xiaomi-15t#012` “IP68” và chú thích “ngâm trong nước ngọt tĩnh lặng ở độ sâu 3 mét; tối đa 30 phút; với mức chênh lệch nhiệt độ giữa nước và sản phẩm là từ 5K trở xuống”; `dt-xiaomi-15t#035` “IP68 Khả năng chống nước và bụi”
@@ -511,6 +522,11 @@ Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo
 
 ### 9.2 Sai
 
+**V07 · Sai (`doi_gia_tri`) · D5 · làm tròn ngoài ngưỡng.** Xiaomi 15T dùng liên tục được 13 giờ.
+- Bằng chứng: `dt-xiaomi-15t#047` “Tối đa 13,19 giờ Sử dụng liên tục”
+- Lý do: "Dùng liên tục" không chép đúng chữ "Sử dụng liên tục" và không nêu hoạt động cụ thể (mục 6.8, ý 3). Hãng chỉ công bố bài đo sử dụng liên tục, 13,19 giờ. Chênh lệch 0,19 giờ so với 13,19 giờ là khoảng 1,44%, vượt 1%; 13 giờ không trùng giá trị nào khác.
+- Ghi chú: `mac_dinh=hoat_dong`.
+
 **V16 · Sai (`doi_gia_tri`) · D5.** Galaxy Buds3 Pro nghe nhạc 8 giờ.
 - Bằng chứng: `tn-samsung-buds3pro#038` “Tắt Tính năng ANC Đến 7 / 30 giờ”, “BẬT Tính năng ANC Đến 6 / 26 giờ”; `tn-samsung-buds3pro#042` “Đến 6,0/26 giờ (Tính năng ANC Bật)”; `tn-samsung-buds3pro#044` “Thời gian phát nhạc (bật ANC) Lên đến 6”
 - Lý do: Tài liệu ghi 6 giờ ở điều kiện hiểu mặc định (chống ồn bật, tai nghe); 8 giờ còn thuận lợi hơn mọi giá trị công bố cho tai nghe (cao nhất 7 giờ) và không trùng giá trị nào. Ví dụ của đề cương.
@@ -531,7 +547,7 @@ Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo
 
 **V20 · Sai (`doi_gia_tri`) · D5 · thấp hơn tốt hơn.** Xiaomi 15T sạc đầy 100% chỉ trong 40 phút với củ sạc 67W.
 - Bằng chứng: `dt-xiaomi-15t#047` “50 phút sạc đầy 100%” và chú thích “Máy được khuyến cáo sử dụng củ sạc Xiaomi 67W hoặc cao hơn.”
-- Lý do: Cùng điều kiện (củ 67W thỏa "67W hoặc cao hơn", mốc 100%); tài liệu ghi 50 phút, tuyên bố ghi 40 phút. Với thời gian sạc, thấp hơn là thuận lợi hơn, nên 40 phút mâu thuẫn với tài liệu.
+- Lý do: Cùng điều kiện (củ 67W thỏa "67W hoặc cao hơn", mốc 100%); tài liệu ghi 50 phút, tuyên bố ghi 40 phút. 40 phút khác 50 phút và không trùng giá trị ở điều kiện nào khác.
 - Ghi chú: không có `mac_dinh`. Bộ tiếp hợp và mốc phần trăm đã nêu rõ; cách sạc không áp dụng vì Xiaomi 15T không công bố sạc không dây (V23).
 
 ### 9.3 Lệch điều kiện
@@ -620,7 +636,7 @@ Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo
 
 **V40 · Lệch (`doi_kieu_gia_tri`) · D2.** Màn hình iPhone 17 luôn chạy ở 120Hz.
 - Bằng chứng: `dt-apple-iphone17#004` “Công nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz”
-- Lý do: Tài liệu ghi tần số quét thích ứng, tối đa 120Hz; tuyên bố viết thành luôn đạt 120Hz. Khác "Màn hình Luôn Bật" cùng đoạn: chữ "Luôn" ở đó là tên tính năng, không gắn với con số.
+- Lý do: Tài liệu ghi tần số quét thích ứng, tối đa 120Hz; tuyên bố viết thành luôn đạt 120Hz. Trong cùng đoạn, "Màn hình Luôn Bật" đứng riêng, không đi với con số độ sáng nên chỉ là tên tính năng. Nếu tuyên bố đặt "Luôn Bật" trong cùng cụm với con số độ sáng thì tính là từ khẳng định (mục 6.2).
 - Ghi chú: `khang_dinh=luôn`; `mac_dinh=kieu_tan_so`.
 
 **V41 · Lệch (`doi_dieu_kien`) · D4 · điều kiện cấu hình chưa biết.** Apple Watch SE 3 bản GPS + Cellular dùng 18 giờ khi chỉ dùng mạng di động, không cần iPhone.
@@ -659,7 +675,7 @@ Bản 2 không đổi nhãn ví dụ nào. Ghi chú `mac_dinh` viết lại theo
 
 **V48 · Chưa đủ thông tin · D1b · xung đột bằng chứng.** Galaxy Buds3 Pro dùng tổng cộng 30 giờ kèm hộp sạc khi bật chống ồn.
 - Bằng chứng: `tn-samsung-buds3pro#044` “Tổng thời gian phát nhạc (Giờ, bật ANC) Lên đến 26”, “Tổng thời gian phát nhạc (Giờ, bật ANC) Lên đến 30”; `tn-samsung-buds3pro#038` “BẬT Tính năng ANC Đến 6 / 26 giờ” và chú thích “Với tính năng bật/tắt ANC, tai nghe và hộp tai nghe cung cấp tối đa 30 giờ phát khi sạc đầy.”; `tn-samsung-buds3pro#042` “Đến 6,0/26 giờ (Tính năng ANC Bật)”
-- Lý do: Tài liệu ghi hai giá trị cho tổng thời gian phát nhạc khi bật chống ồn: 26 giờ (khối "Thời gian phát", cột Buds3 Pro của bảng so sánh, bảng thông số) và 30 giờ (dòng thứ hai trong bảng thông số, nằm dưới nhóm tắt ANC nhưng ghi "bật ANC"; chú thích cũng ghi tối đa 30 giờ cho cả bật và tắt). Đặt `tai_lieu_mau_thuan = true`. Tuyên bố ghi 26 giờ kèm hộp sạc khi bật chống ồn thì khớp cả hai giá trị (bằng 26, thấp hơn 30), nên không dừng ở D1b mà dò tiếp tới D3 (QĐ13, 02/11/2026; trước đó bản 2 cho ra D1b).
+- Lý do: Ngay trong bảng thông số chính `#044`, hai dòng cùng ghi tổng thời gian phát nhạc khi bật ANC nhưng một dòng ghi 26 giờ, dòng kia ghi 30 giờ. Không tự đổi chữ "bật" thành "tắt" và không dùng phần giới thiệu để chọn một số. 30 giờ chỉ bằng một trong hai giá trị nên D1b, đặt `tai_lieu_mau_thuan = true`. Tuyên bố 26 giờ cùng điều kiện cũng dừng ở D1b: 26 không bằng 30 nên không áp ngoại lệ QĐ13.
 - Ghi chú: `mac_dinh=hoat_dong`.
 
 ### 9.5 Đổi nhãn sau khảo sát Bước 10 (28/10/2026)
@@ -701,7 +717,7 @@ Ba ví dụ cho quy tắc mới của bản 2, lấy từ mẫu tập phát tri�
 
 **V50 · Lệch (`doi_kieu_gia_tri`) · D2 · mức sàn.** Apple Watch SE 3 dùng được hơn 16 giờ khi sử dụng bình thường.
 - Bằng chứng: `dh-apple-watchse3#008` “Pin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường”
-- Lý do: "Hơn 16 giờ" đứng liền con số nên hứa một mức sàn, như "ít nhất 16 giờ"; tài liệu chỉ ghi mức tối đa "lên đến 18 giờ". 16 không cao hơn 18 nên dừng ở D2. Bỏ chữ "hơn" ("dùng được 16 giờ khi sử dụng bình thường") thì Đúng ở D3, vì 16 kém thuận lợi hơn 18.
+- Lý do: "Hơn 16 giờ" đứng liền con số nên hứa một mức sàn, như "ít nhất 16 giờ"; tài liệu chỉ ghi mức tối đa "lên đến 18 giờ". 16 không cao hơn 18 nên dừng ở D2. Bỏ chữ "hơn" ("dùng được 16 giờ khi sử dụng bình thường") thì 16 giờ không bằng 18 giờ và không trùng số ở điều kiện khác, nên Sai ở D5 (QT1).
 - Ghi chú: `khang_dinh=hơn`; `mac_dinh=che_do_nguon`.
 
 **V51 · Đúng · D3 · cụm tả hoàn cảnh của chế độ.** Xiaomi 15T sáng 3200 nit khi dùng dưới nắng.
@@ -716,12 +732,12 @@ Ba ví dụ cho quy tắc mới của bản 2, lấy từ mẫu tập phát tri�
 
 | Nhãn | Số ví dụ | Dòng |
 |---|---|---|
-| Đúng | 16 (V01–V15, V51) | D3 |
-| Sai | 5 (V16–V20) | D5 |
+| Đúng | 15 (V01–V06, V08–V15, V51) | D3 |
+| Sai | 6 (V07, V16–V20) | D5 |
 | Lệch điều kiện | 22 (V21–V24, V27–V42, V49, V50) | D4: 18; D2: 4 (V38–V40, V50) |
 | Chưa đủ thông tin | 8 (V25, V26, V43–V48) | D1 (V45), D1a (V25, V26, V43, V46, V47), D1b (V48), D6 (V44) |
 
-Số trên là sau Bước 16 (thêm V49–V51; V03 thành Đúng theo QĐ15 ngày 02/11). Sau khảo sát Bước 10, trước Bước 16: Đúng 14, Sai 5, Lệch 21, Chưa đủ thông tin 8. Trước khảo sát: Đúng 15, Sai 5, Lệch 23, Chưa đủ thông tin 5 (mục 9.5).
+Số trên là của bản 3. Sau Bước 16: Đúng 16, Sai 5, Lệch 22, Chưa đủ thông tin 8 (thêm V49–V51; V03 thành Đúng theo QĐ15 ngày 02/11). Sau khảo sát Bước 10, trước Bước 16: Đúng 14, Sai 5, Lệch 21, Chưa đủ thông tin 8. Trước khảo sát: Đúng 15, Sai 5, Lệch 23, Chưa đủ thông tin 5 (mục 9.5).
 
 **Theo loại biến đổi** (mỗi loại ít nhất 2):
 
@@ -732,13 +748,13 @@ Số trên là sau Bước 16 (thêm V49–V51; V03 thành Đúng theo QĐ15 ng�
 | `doi_bo_phan` | V18 (Sai), V35, V36 |
 | `doi_phien_ban` | V14, V15 (cả hai Đúng: tập phát triển không có trang tách giá trị theo phiên bản, nên chưa có ví dụ Lệch đổi phiên bản) |
 | `doi_kieu_gia_tri` | V37, V38, V39, V40, V50 |
-| `doi_gia_tri` | V16, V17, V19, V20 |
+| `doi_gia_tri` | V07, V16, V17, V19, V20 |
 
 **Các trường hợp đề cương và kế hoạch yêu cầu:**
 
 | Trường hợp | Ví dụ |
 |---|---|
-| Đúng | V01–V15, V51 |
+| Đúng | V01–V06, V08–V15, V51 |
 | Sai đối tượng | V17 (số của sản phẩm khác), V18 và V35, V36 (bộ phận khác) |
 | Sai điều kiện | V21–V24, V27–V34, V41, V42, V49 |
 | Thiếu bằng chứng | V45 (không có thuộc tính), V44 (không có giá trị ở điều kiện) |
@@ -796,7 +812,7 @@ Các cụm này lấy từ tập phát triển nên được phép bổ sung và
 
 ### 11.4 Báo riêng các ca tài liệu mâu thuẫn (QĐ13, 02/11/2026)
 
-Ở bộ thử, một dòng ghi nhầm trong bảng thông số của Galaxy Buds3 Pro ("bật ANC … 30" nằm dưới nhóm tắt ANC) quyết định nhãn của nhiều tuyên bố về tổng thời lượng pin. Khóa luận báo riêng: số tuyên bố dừng ở D1b, số tuyên bố có ghi chú `mau_thuan_khop_ca_hai`, và FAR, Recall nhãn Đúng của mọi hệ thống tính cả khi có và khi bỏ hai nhóm này (phân tích độ nhạy ở Bước 37).
+Ở bộ thử, một dòng ghi nhầm trong bảng thông số của Galaxy Buds3 Pro ("bật ANC … 30" nằm dưới nhóm tắt ANC) quyết định nhãn của nhiều tuyên bố về tổng thời lượng pin. Khóa luận báo riêng: số tuyên bố dừng ở D1b, số tuyên bố có ghi chú `mau_thuan_khop_ca_hai`, và FAR, Recall nhãn Đúng của mọi hệ thống tính cả khi có và khi bỏ hai nhóm này (phân tích độ nhạy ở Bước 37). Bản 3 chỉ đếm mâu thuẫn còn lại sau khi ưu tiên bảng chính. Với hai mức 26 và 30 giờ ở V48, không có số nào bằng cả hai trong ngưỡng 1%.
 
 ## 12. Thay đổi so với 18 ví dụ ở T4.6
 
@@ -850,7 +866,7 @@ Cách dùng (mục 6.8):
 
 Từ khẳng định (`tu_khang_dinh`), chỉ tính khi gắn với con số của giá trị (mục 6.2):
 
-- Nhóm chắc chắn (`tu`): "luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc".
+- Nhóm chắc chắn (`tu`): "luôn", "đảm bảo", "bảo đảm", "ít nhất", "mọi lúc"; "luôn bật" chỉ khi cùng cụm với con số độ sáng (`tu_theo_thuoc_tinh.do_sang`, QT3).
 - Nhóm mức sàn (`tu_muc_san`), chỉ khi đứng liền con số của giá trị: "hơn <số>", "trên <số>", "không dưới <số>", "<số> trở lên" (cách nói thường gặp, `hieu_biet_chung`).
 - Bỏ qua khi có (`bo_qua_khi_co`): "không đảm bảo", "không được đảm bảo", "không bảo đảm", "không phải lúc nào", "không luôn".
 
@@ -916,6 +932,8 @@ Cách gọi độ sáng theo hãng (`thuoc_tinh.do_sang.cach_goi_theo_hang`), ch
 |  | `dam_thoai` | "đàm thoại" | "gọi điện", "nghe gọi", "thời gian thoại", "cuộc gọi" |
 |  | `chua_ro_hoat_dong` (chỉ phía tuyên bố) | – | "sử dụng liên tục", "dùng liên tục", "liên tục", "sử dụng", "dùng" |
 | `so_phut_sac` | `gia_tri_so` | – | "sạc nhanh", "phút sạc" |
+| `cach_sac_tai_nghe` | `qua_hop` (chỉ `sac_nhanh`) | – | "để trong hộp sạc", "trong hộp sạc", "đặt vào hộp sạc", "đặt trong hộp sạc", "với hộp sạc", "trong hộp", "hộp sạc còn ít nhất" |
+|  | `khong_qua_hop` | – | – |
 | `do_sau` | `gia_tri_so` | "1 mét" | "ngâm", "dưới nước" |
 | `thoi_gian_ngam` | `gia_tri_so` | "tối đa 30 phút" | – |
 | `loai_nuoc` | `nuoc_ngot` | "nước ngọt" | – |

@@ -113,6 +113,10 @@ tu_khang_dinh:
   tu_muc_san: ["hơn <số>", "trên <số>", "không dưới <số>", "<số> trở lên"]
   pham_vi: cau_trich_gia_tri   # chỉ xét trong câu trích của trường giá trị
   bo_qua_khi_co: ["không đảm bảo", "không được đảm bảo", "không bảo đảm", "không phải lúc nào", "không luôn"]
+  # QT3 (bản 3, 16/12/2026): "Luôn Bật" cùng cụm với con số độ sáng là lời hứa luôn đạt mức đó (nhóm chắc chắn), chỉ cho thuộc tính
+  # độ sáng. Với thuộc tính khác (tần số quét, thời lượng pin ở chế độ AOD) hay đứng riêng, "Luôn Bật" vẫn là tên tính năng (ten_tinh_nang).
+  tu_theo_thuoc_tinh:
+    do_sang: ["luôn bật"]
   # Tên tính năng chứa từ khẳng định thì không tính (hướng dẫn mục 6.2, V40). Cách nói thường gặp; xử lý như bo_qua_khi_co.
   ten_tinh_nang: ["Màn hình Luôn Bật", "Luôn Bật", "Luôn kết nối"]
   ghi_chu: chưa thêm "tối thiểu" vì trùng "độ sáng tối thiểu"; Bước 16 đã rà từ khẳng định của bộ thử và chỉ thêm nhóm mức sàn

@@ -651,9 +651,9 @@
  {
   "id": "V07",
   "ma_mau": "dt-xiaomi-15t",
-  "nhan": "DUNG",
-  "dong_d": "D3",
-  "loai": null,
+  "nhan": "SAI",
+  "dong_d": "D5",
+  "loai": "doi_gia_tri",
   "chu_tuyen_bo": "Xiaomi 15T dùng liên tục được 13 giờ.",
   "ban_ghi": {
    "id": "vd-V07",

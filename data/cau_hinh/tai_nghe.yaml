@@ -32,11 +32,14 @@ thuoc_tinh:
     dieu_kien_bat_buoc:
       so_phut_sac: dieu_kien_do
       bo_phan: bo_phan
+      cach_sac_tai_nghe: phu_kien           # QT4 (bản 3): hãng đo bằng cách để tai nghe trong hộp sạc thì tuyên bố phải nêu cách sạc này
     hieu_thong_thuong:
       so_phut_sac: khong_co_mac_dinh
       bo_phan: tai_nghe
+      cach_sac_tai_nghe: khong_qua_hop      # không nêu thì hiểu là sạc không qua hộp; chỉ xét khi tài liệu đo trong hộp sạc
     pham_vi_ap_dung:
       bo_phan: tai nghe có hộp sạc
+      cach_sac_tai_nghe: tài liệu đo con số bằng cách để tai nghe trong hộp sạc (đọc cả noi_dung và chu_thich của đoạn)
     dieu_kien_so:                          # sạc lâu hơn mức hãng ghi thì vẫn đạt số giờ đó
       so_phut_sac: {don_vi: phut, thoa_khi: tuyen_bo_lon_hon_hoac_bang}
     can_cu: hieu_biet_chung                # Buds3 Pro không công bố sạc nhanh
@@ -120,6 +123,17 @@ cach_dien_dat:
     gia_tri_so:
       tu_tai_lieu: []
       hieu_biet_chung: ["sạc nhanh", "phút sạc"]
+  # QT4 (bản 3): sạc nhanh của tai nghe đo trong hộp sạc ("5 phút để trong hộp sạc", chú thích "Khi hộp sạc còn ít nhất 20% pin").
+  # Phía tài liệu: chữ ở dòng hay ở chú thích của đoạn (_bo_sung_dieu_kien đọc cả văn bản đoạn cho điều kiện loại phu_kien).
+  # Phía tuyên bố: tuyên bố nêu cách sạc trong hộp. khong_qua_hop là cách hiểu mặc định, không có cụm nào.
+  cach_sac_tai_nghe:
+    qua_hop:
+      chi_thuoc_tinh: [sac_nhanh]
+      tu_tai_lieu: []
+      hieu_biet_chung: ["để trong hộp sạc", "trong hộp sạc", "đặt vào hộp sạc", "đặt trong hộp sạc", "với hộp sạc", "trong hộp", "hộp sạc còn ít nhất"]
+    khong_qua_hop:
+      tu_tai_lieu: []
+      hieu_biet_chung: []
   do_sau:
     gia_tri_so:
       tu_tai_lieu: ["1 mét"]

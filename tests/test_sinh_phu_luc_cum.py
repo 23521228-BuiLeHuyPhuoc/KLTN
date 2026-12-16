@@ -110,6 +110,10 @@ def test_tu_khang_dinh_cua_muc_6_2_khop_chung_yaml(md, yaml_cau_hinh):
     tu = tc.tu_khang_dinh(md)
     kd = yaml_cau_hinh["chung"]["tu_khang_dinh"]
     assert tu["chac_chan"] == kd["tu"] and tu["muc_san"] == kd["tu_muc_san"]
+    # QT3 (bản 3): "luôn bật" chỉ cho độ sáng, ở hướng dẫn (câu "Riêng ...") và ở cấu hình (tu_theo_thuoc_tinh) cùng một từ
+    assert kd["tu_theo_thuoc_tinh"] == {"do_sang": tu["rieng_do_sang"]} == {"do_sang": ["luôn bật"]}
+    assert '"luôn bật" chỉ khi cùng cụm với con số độ sáng (`tu_theo_thuoc_tinh.do_sang`, QT3)' in "\n".join(
+        spl.bang_dung_chung(yaml_cau_hinh["chung"]))
 
 
 def test_cum_phu_cua_muc_6_8_khop_chung_yaml(md, yaml_cau_hinh):

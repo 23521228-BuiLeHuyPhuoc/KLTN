@@ -766,3 +766,39 @@ def test_don_vi_dinh_chu_thuong_hoac_chu_hoa_don_van_khong_doc(chung):
         da_co = [(g.so, g.don_vi) for g in h.tim_gia_tri(chu, chung)]
         assert da_co == {"tần số 120Hz": [(120.0, "Hz")]}.get(chu, []), chu
     assert h.tim_gia_tri("67W Hỗ trợ", chung)[0].don_vi == "W"
+
+
+# --- QT3 (bản 3, 16/12/2026): "Luôn Bật" cùng cụm với con số độ sáng là từ khẳng định ---
+
+def _kieu_tt(chung, cau, don_vi, thuoc_tinh):
+    g = next(g for g in h.tim_gia_tri(cau, chung) if g.chu.endswith(don_vi) or g.don_vi.lower() == don_vi)
+    return h.tim_kieu_gia_tri(cau, g, chung, thuoc_tinh=thuoc_tinh)
+
+
+@pytest.mark.parametrize("cau", [
+    "Apple Watch SE 3 có màn hình Retina Luôn Bật sáng tới 1000 nit",   # ví dụ của hướng dẫn mục 6.2
+    "Màn hình Luôn Bật sáng 1000 nit",                                    # mục 3: "Giữ 'Luôn Bật' vì cùng cụm với con số độ sáng"
+    "Màn hình luôn bật đạt độ sáng 1000 nit",
+])
+def test_qt3_luon_bat_cung_cum_voi_do_sang_la_khang_dinh(chung, cau):
+    k = _kieu_tt(chung, cau, "nit", "do_sang")
+    assert (k.kieu, k.cum) == ("khang_dinh", "luôn bật")
+    assert chung["tu_khang_dinh"]["tu_theo_thuoc_tinh"] == {"do_sang": ["luôn bật"]}
+
+
+@pytest.mark.parametrize("cau,don_vi,thuoc_tinh", [
+    ("iPhone 17 có Màn hình Luôn Bật sáng tới 1000 nit", "nit", None),                 # không biết thuộc tính: vẫn là tên tính năng
+    ("Màn hình Luôn Bật có tần số quét 120Hz", "hz", "tan_so_quet"),                  # thuộc tính khác
+    ("Màn hình Luôn Bật cho pin 18 giờ", "giờ", "thoi_luong_pin"),                    # thời lượng pin ở chế độ AOD
+    ("Màn hình Luôn Bật sáng tới 1000 nit, tần số quét 120Hz", "hz", "tan_so_quet"),
+])
+def test_qt3_luon_bat_khac_thuoc_tinh_van_la_ten_tinh_nang(chung, cau, don_vi, thuoc_tinh):
+    assert _kieu_tt(chung, cau, don_vi, thuoc_tinh).kieu != "khang_dinh"
+
+
+def test_qt3_luon_bat_xa_con_so_do_sang_khong_tinh(chung):
+    # "Luôn Bật" ở vế khác, bị con số khác cắt: không gắn với con số độ sáng
+    cau = "Màn hình Luôn Bật 60Hz, sáng tới 1000 nit"
+    assert _kieu_tt(chung, cau, "nit", "do_sang").kieu != "khang_dinh"
+    # "luôn" chung vẫn là nhóm chắc chắn ở mọi thuộc tính
+    assert _kieu_tt(chung, "Màn hình luôn đạt 120Hz", "hz", "tan_so_quet").cum == "luôn"
