@@ -115,6 +115,10 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Rà soát T-03 (giữ `data/nhan/thu.jsonl`)
+
+- Người thực hiện chốt giữ `data/nhan/thu.jsonl` (trùng từng byte `thu_luot1.jsonl`, nhãn lượt 1 đã hủy) và ghi chú, không xóa. Ghi chú ở `data/nhan/GHI_CHU.md`. Không script nào còn đọc tệp này làm nhãn; hai chỗ nhắc tên chỉ là chú thích và chuỗi trong test.
+
 ## 16/12/2026 — Bước 29 (việc 29.2: so tách tự động với tách tay trên tập phát triển)
 
 - Người thực hiện đồng ý chạy. `scripts/chay_tach_tu_dong.py --mo-hinh gpt-oss:120b` (Ollama, `--nghi-giay 5 --timeout 180`) trên 40 bài của 4 mẫu tập phát triển: 40 lần gọi đều thành công, khoảng 56 nghìn token vào và 42 nghìn token ra; 0 bài `LOI`. Bộ nhớ đệm ở `ket_qua/llm_cache`.
