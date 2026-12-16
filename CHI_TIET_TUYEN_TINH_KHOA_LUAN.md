@@ -49,7 +49,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [x] [Bước 26](#b26) · 16/11 · Ghi chính thức cách chia tập, gửi việc cho người gán thứ hai
 - [x] [Bước 27](#b27) · 17/11 – 19/11 · Cài bộ quyết định A–D, sinh lý do, kiểm thử
 - [ ] [Bước 28](#b28) · 20/11 · Ghép phương pháp P, đo độ đúng trích xuất
-- [ ] [Bước 29](#b29) · 21/11 · Tách và lọc tuyên bố tự động
+- [x] [Bước 29](#b29) · 21/11 · Tách và lọc tuyên bố tự động
 - [x] [Bước 30](#b30) · 22/11 – 23/11 · Cài đặt đối chứng B1, B2, B3
 - [x] [Bước 31](#b31) · 24/11 · Làm hai bản bỏ thành phần P−ĐK, P−NN
 - [x] [Bước 32](#b32) · 24/11 – 25/11 · Đo độ tin cậy nhãn: gán lại 20%, tính kappa
@@ -787,7 +787,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 **Việc cần làm**
 
 - [x] Viết câu lệnh tách từ khung T12.5 ở [T12](#t12); Python giữ tuyên bố có thuộc tính trong tệp cấu hình. *(08/11: câu lệnh lần thử 1 của Opus ở `luan_van/buoc29_30_thiet_ke_cau_lenh.md` mục 5; Codex cài `src/kiemchung/tach_tuyen_bo.py`, `scripts/chay_tach_tu_dong.py`, Opus chạy test.)*
-- [ ] So với tuyên bố tách thủ công của tập phát triển: hai tuyên bố được coi là trùng khi cùng thuộc tính và cùng giá trị sau chuẩn hóa. Tính Precision và Recall.
+- [x] So với tuyên bố tách thủ công của tập phát triển: hai tuyên bố được coi là trùng khi cùng thuộc tính và cùng giá trị sau chuẩn hóa. Tính Precision và Recall. *(16/12: `gpt-oss:120b` qua Ollama, 40 bài của 4 mẫu tập phát triển, so với 109 tuyên bố tách tay (`thu.jsonl` và 43 dòng tập phát triển của `chinh.jsonl`, gộp ở `ket_qua/tach_tu_dong/phat_trien.jsonl`). Máy tách 113, ghép 101: Precision 89,4%, Recall 92,7%; bảng theo chế độ, LLM sinh, nhóm ở `ket_qua/tach_tu_dong/tach_phat_trien_gpt-oss_120b.md`. Hai cặp sạc nhanh Buds3 Pro không ghép vì bộ đọc giá trị lấy nhầm "5 phút" của câu tách tay; xem nhật ký.)*
 
 **Làm ra:** `src/kiemchung/tach_tuyen_bo.py`.
 
