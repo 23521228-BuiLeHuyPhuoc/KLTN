@@ -787,14 +787,31 @@ def test_qt4_cum_cach_sac_trong_hop_cua_tuyen_bo_la_qua_hop(cum):
     assert "cach_sac_tai_nghe" not in "".join(g for g in k["ghi_chu"] if g.startswith("mac_dinh"))
 
 
-@pytest.mark.parametrize("cum", ["trong hộp sạc", "đặt vào hộp sạc", "với hộp sạc"])
+@pytest.mark.parametrize("cum", ["trong hộp", "trong hộp sạc", "đặt vào hộp sạc", "với hộp sạc"])
 def test_qt4_tuyen_bo_neu_cach_sac_trong_hop_la_dung(cum):
-    # các cụm có chữ "hộp sạc" cũng nêu bộ phận hộp sạc của dòng tài liệu (bo_phan=hop_sac), nên khớp cả điều kiện: Đúng.
-    # "trong hộp" trơ trọi chỉ nêu cách sạc; bộ phận của dòng tài liệu vẫn là hộp sạc nên bo_phan mặc định (tai nghe) khác: xem báo cáo.
+    # Việc 32.5: chữ "hộp sạc" trong cụm cách sạc qua hộp chỉ nêu cách sạc, không sinh bo_phan=hop_sac ở cả hai phía; bộ phận đều là
+    # tai nghe, nên "trong hộp" trơ trọi cũng khớp dòng tài liệu "để trong hộp sạc": Đúng.
     chu = f"Galaxy Buds3 Pro sạc 5 phút {cum} nghe thêm 1 giờ"
     k, _ = sac_tai_nghe(chu, "1", [dk("dieu_kien_do", "sạc 5 phút"), dk("phu_kien", cum, chu)], DOAN_HOP, TRICH_HOP,
                         dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
     assert ket(k) == ("DUNG", "D3", None)
+
+
+def test_qt4_chu_hop_sac_trong_cum_cach_sac_khong_sinh_bo_phan_hop_sac():
+    # Việc 32.5: dòng tài liệu "5 phút để trong hộp sạc ...": cụm cách sạc phủ chữ "hộp sạc", nên không có bo_phan=hop_sac (số giờ nghe là của tai nghe)
+    _, x = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 1 giờ", "1", [dk("dieu_kien_do", "sạc 5 phút")], DOAN_HOP, TRICH_HOP,
+                        dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
+    muc = x["bang_chung"][0]["dieu_kien"]
+    assert muc.get("cach_sac_tai_nghe") == "qua_hop" and muc.get("bo_phan") != "hop_sac"
+
+
+def test_qt4_am_hop_sac_la_bo_phan_duoc_do_van_la_hop_sac():
+    # ca âm: dòng nói về pin của hộp sạc (không có cụm cách sạc phủ chữ "hộp sạc") vẫn mang bo_phan=hop_sac
+    doan_pin = [(MA_HOP, "Hộp sạc: tổng thời gian nghe lên đến 30 giờ")]
+    trich = "Hộp sạc: tổng thời gian nghe lên đến 30 giờ"
+    _, x = chay(BUDS, "Galaxy Buds3 Pro hộp sạc nghe 30 giờ", tb("thoi_luong_pin", gt("30", "30 giờ", "giờ"), [], SP_BUDS),
+                [tl(MA_HOP, gt("30", trich, "giờ"), [dk("bo_phan", "Hộp sạc", trich)])], doan_pin)
+    assert x["bang_chung"][0]["dieu_kien"].get("bo_phan") == "hop_sac"
 
 
 def test_qt4_am_tai_lieu_khong_nhac_hop_thi_khong_ap():
@@ -810,7 +827,10 @@ def test_qt4_thieu_so_phut_van_d1a_truoc_va_gia_tri_khac_la_d5():
     assert ket(k) == ("CHUA_DU", "D1a", None) and "mac_dinh=so_phut_sac" in k["ghi_chu"][0]
     k, _ = sac_tai_nghe("Galaxy Buds3 Pro sạc 5 phút nghe thêm 2 giờ", "2", [dk("dieu_kien_do", "sạc 5 phút")], DOAN_HOP, TRICH_HOP,
                         dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
-    assert ket(k) == ("CHUA_DU", "D6", None)   # không nêu hộp: bộ phận và cách sạc mặc định khác dòng tài liệu, 2 giờ không trùng số nào
+    # Việc 32.5 (16/12/2026): trước đây ra D6 vì chữ "hộp sạc" trong cụm cách sạc làm dòng tài liệu mang nhầm bo_phan=hop_sac.
+    # Nay dòng tài liệu là bộ phận tai nghe như tuyên bố; 2 giờ thuận lợi hơn mọi giá trị công bố cho tai nghe (1 giờ): Sai theo D5
+    # của hướng dẫn ("thuận lợi hơn mọi giá trị công bố cho cùng bộ phận và phiên bản").
+    assert ket(k) == ("SAI", "D5", "doi_gia_tri")
     chu = "Galaxy Buds3 Pro sạc 5 phút trong hộp sạc nghe thêm 2 giờ"
     k, _ = sac_tai_nghe(chu, "2", [dk("dieu_kien_do", "sạc 5 phút"), dk("phu_kien", "trong hộp sạc", chu)], DOAN_HOP, TRICH_HOP,
                         dk_tl=[dk("dieu_kien_do", "5 phút", TRICH_HOP)])
