@@ -26,7 +26,7 @@ Có 4 chỗ mình kết luận khác Carbon:
 |---|---|---|
 | T-01, T-09, T-10, T-20, T-21, T-22 | ✅ Đã sửa | P trên 108 tuyên bố: Recall Đúng 23/64 → 59/64, FAR 0/44, Macro-F1 0,42 → 0,80 (đo offline, `scripts/do_p_phat_trien.py`) |
 | T-06 | ✅ Đã sửa | P và B1 trả `LOI` khi lỗi kỹ thuật LLM |
-| T-03 | ✅ Đã sửa | Script và kế hoạch trỏ `thu_luot2.jsonl`; `data/nhan/thu.jsonl` vẫn giữ (trùng `thu_luot1.jsonl`), chờ bạn quyết có xóa không |
+| T-03 | ✅ Đã sửa | Script và kế hoạch trỏ `thu_luot2.jsonl`; `data/nhan/thu.jsonl` vẫn giữ (trùng `thu_luot1.jsonl`). 16/12: người thực hiện chốt giữ, ghi chú ở `data/nhan/GHI_CHU.md` |
 | T-12 | ✅ Đã sửa | B1 nhận đủ đầu vào như bộ quyết định của P; trần token 8192. Kết quả B0 cũ phải chạy lại vì đổi khóa bộ nhớ đệm |
 | T-23 | ✅ Đã sửa | 1446 test đạt, cả khi không đặt `PYTHONUTF8`; 70 test đầu–cuối mới |
 | T-24 | ✅ Đã sửa | Ngưỡng 1% cố định; "Xong khi" Bước 37 |
