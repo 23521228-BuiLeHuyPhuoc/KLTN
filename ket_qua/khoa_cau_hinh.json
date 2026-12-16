@@ -1,0 +1,349 @@
+{
+  "cau_lenh": {
+    "dau_van_tay": {
+      "B0": "a06af64f203fa18f8745ab1423bc2350d278dfd5069816bbca3d685b05e472c0",
+      "B1": "040350dcab58167823036c5a9b648e8ed494346bdef9fffe422c45b8a79dd3f0",
+      "B2": "f9265b80328b7461da288ade7f20e3624d7ef17d20efd7306250a7ccb51f1cb7",
+      "P": "6690ba10383c00a13a9b41d37b2c58303024e7f1dbee329e8231ef353881cca6",
+      "tach_tu_dong": "9cd035dc9160233be71ebeb743b6aa395213629342edcc577f4da332e027e125"
+    },
+    "dau_vao_gia": {
+      "doan": [
+        [
+          "mau-gia#001",
+          "Dung lượng pin: 5000 mAh"
+        ],
+        [
+          "mau-gia#002",
+          "Sạc nhanh: 45W"
+        ]
+      ],
+      "huong_dan_b1_b2": "(hướng dẫn giả)",
+      "nhom": "dien_thoai",
+      "tuyen_bo": "Pin 5000 mAh, sạc nhanh 45W."
+    },
+    "ma_bam_tep": {
+      "B0": {
+        "src/kiemchung/doi_chung/b0.py": {
+          "blob_git": "71eb9e2e34fff244a312aea6e57aef3dc37283f7",
+          "sha256": "cf1e6bb0353dbc6f99bc22f054a2e6b99065fdc6c3eeec636789fa36aee33859"
+        }
+      },
+      "B1": {
+        "data/huong_dan_gan_nhan.md": {
+          "blob_git": "f8dc29d5bb271cb33fa85ff6fa5de4f20f7961ef",
+          "sha256": "b77760e1296d38b224d94c97d1c80765ba2e5a425eff7cac462b6677d3f3e08a"
+        },
+        "src/kiemchung/doi_chung/b1.py": {
+          "blob_git": "0b8c685ba675a84da3911a216c33a3e7b3ba85d7",
+          "sha256": "ca39f429f5b693df5a99b59e4f3dfa2498b5c35a876b7c2abc47466ed53bf4fc"
+        },
+        "src/kiemchung/doi_chung/chung.py": {
+          "blob_git": "c7c5c952dd751c3f9e277fac9d4e222419d9f0c8",
+          "sha256": "8ed391abcdb74e9095f124d5f9448305ab400cc690cb9e6eceb47a09f2cd90b9"
+        },
+        "src/kiemchung/doi_chung/huong_dan.py": {
+          "blob_git": "ad6ec7079b977816ee3630c2b548f1b5d29181e5",
+          "sha256": "94e45f7c8ce9d2313b2e294b1fed26c99dfd27d741d3a90bdf43039430873edc"
+        }
+      },
+      "B2": {
+        "data/huong_dan_gan_nhan.md": {
+          "blob_git": "f8dc29d5bb271cb33fa85ff6fa5de4f20f7961ef",
+          "sha256": "b77760e1296d38b224d94c97d1c80765ba2e5a425eff7cac462b6677d3f3e08a"
+        },
+        "src/kiemchung/doi_chung/b2.py": {
+          "blob_git": "afb2422db9e8bf2f4f23bbc1566c2aca11901787",
+          "sha256": "c296600383e2824b05f1f889bb009c04c9cbbb7b13e5a7040df91d88f4ba4a3c"
+        },
+        "src/kiemchung/doi_chung/chung.py": {
+          "blob_git": "c7c5c952dd751c3f9e277fac9d4e222419d9f0c8",
+          "sha256": "8ed391abcdb74e9095f124d5f9448305ab400cc690cb9e6eceb47a09f2cd90b9"
+        },
+        "src/kiemchung/doi_chung/huong_dan.py": {
+          "blob_git": "ad6ec7079b977816ee3630c2b548f1b5d29181e5",
+          "sha256": "94e45f7c8ce9d2313b2e294b1fed26c99dfd27d741d3a90bdf43039430873edc"
+        }
+      },
+      "P": {
+        "data/cau_hinh/chung.yaml": {
+          "blob_git": "d9ca22c03bd0c054adf4dd851fbd008601ea59a1",
+          "sha256": "22c2ca629ad9c0cd56a135565a26f3e8126272896ccc3d2116add233d03490d6"
+        },
+        "data/cau_hinh/dien_thoai.yaml": {
+          "blob_git": "0be0b6603d43698df2ca3fe8ad9c294fe49c3195",
+          "sha256": "a06d8d875ffe18a0e3c10f51b016727a63c8e22f8c2c3b00dee33fc91a05a510"
+        },
+        "data/cau_hinh/dong_ho.yaml": {
+          "blob_git": "263bab5c4f98b3a58eb312edbf47c44e9374f87d",
+          "sha256": "4401528de5e79fba8f6085d0d1cc96cbff657cbaac10d224b7bd1602c5a1c715"
+        },
+        "data/cau_hinh/tai_nghe.yaml": {
+          "blob_git": "efa425d51b018ef24ac524511767d250fdb509dc",
+          "sha256": "287d8e5b9fa95433782809d1e83306ef851269eed4cae23c9e3098589a9e03f1"
+        },
+        "src/kiemchung/trich_xuat.py": {
+          "blob_git": "dbc8346382a7d6ebac7f71a53ab3183ae312a3d0",
+          "sha256": "d66e921796fc699f4cc2c343e92dfc5e39ad5704083169d2cb8f9572803df2e8"
+        }
+      },
+      "tach_tu_dong": {
+        "data/cau_hinh/chung.yaml": {
+          "blob_git": "d9ca22c03bd0c054adf4dd851fbd008601ea59a1",
+          "sha256": "22c2ca629ad9c0cd56a135565a26f3e8126272896ccc3d2116add233d03490d6"
+        },
+        "data/cau_hinh/dien_thoai.yaml": {
+          "blob_git": "0be0b6603d43698df2ca3fe8ad9c294fe49c3195",
+          "sha256": "a06d8d875ffe18a0e3c10f51b016727a63c8e22f8c2c3b00dee33fc91a05a510"
+        },
+        "data/cau_hinh/dong_ho.yaml": {
+          "blob_git": "263bab5c4f98b3a58eb312edbf47c44e9374f87d",
+          "sha256": "4401528de5e79fba8f6085d0d1cc96cbff657cbaac10d224b7bd1602c5a1c715"
+        },
+        "data/cau_hinh/tai_nghe.yaml": {
+          "blob_git": "efa425d51b018ef24ac524511767d250fdb509dc",
+          "sha256": "287d8e5b9fa95433782809d1e83306ef851269eed4cae23c9e3098589a9e03f1"
+        },
+        "src/kiemchung/tach_tuyen_bo.py": {
+          "blob_git": "a97845bbd08b6bb1e3bdd1bec74b44022cdc834d",
+          "sha256": "1c7b6fee9620f787666f78fb0b65bb7caf8da733fc170df748388f351af06ac2"
+        },
+        "src/kiemchung/trich_xuat.py": {
+          "blob_git": "dbc8346382a7d6ebac7f71a53ab3183ae312a3d0",
+          "sha256": "d66e921796fc699f4cc2c343e92dfc5e39ad5704083169d2cb8f9572803df2e8"
+        }
+      }
+    }
+  },
+  "commit_head": "fbdd56e65612e3d79a93357a1f3cd0052f190303",
+  "ghi_chu_tag": "tag `khoa-cau-hinh` gắn vào commit chứa tệp này",
+  "hang_so": {
+    "b3": {
+      "cach_dua": "ghep",
+      "do_dai_toi_da": 256,
+      "k": 5,
+      "mo_hinh": "SemViQA/tc-infoxlm-viwikifc"
+    },
+    "max_token_ra_mac_dinh": 8192,
+    "max_token_ra_p": 8192,
+    "max_token_ra_tach": 4096,
+    "nguong_sai_so": 0.01,
+    "nhiet_do": 0,
+    "tham_so_goi_ollama": {
+      "max_output_tokens": 8192,
+      "reasoning_effort": "medium",
+      "temperature": 0
+    },
+    "truy_hoi": {
+      "cach_tach_b0": "am_tiet",
+      "cach_tach_b2": "am_tiet",
+      "cach_tach_p": "am_tiet",
+      "k_b0": 5,
+      "k_b2": 5,
+      "k_p": 5,
+      "phuong_phap": "BM25Okapi (rank-bm25, tham số mặc định)"
+    }
+  },
+  "llm": {
+    "ban_ghi_gan_nhat": {
+      "actual_model": "gpt-oss:120b",
+      "max_retries": 2,
+      "mode": "live",
+      "parameters": {
+        "max_output_tokens": 8192,
+        "reasoning_effort": "medium",
+        "temperature": 0
+      },
+      "provider": "ollama",
+      "timeout_s": 180.0,
+      "timestamp": "2026-12-16T16:21:19.614990+00:00"
+    },
+    "he_dung": [
+      "P",
+      "B0",
+      "B1",
+      "B2",
+      "tach_tu_dong"
+    ],
+    "mo_hinh": "gpt-oss:120b",
+    "nguoi_chot": "người thực hiện, 15/12",
+    "nha_cung_cap_that": "Ollama Cloud"
+  },
+  "niem_phong": {
+    "data/cap_toi_thieu.jsonl": {
+      "blob_git": "04fa44fa2907d88843d2357a1f9ddef7d3e20d98",
+      "sha256": "34b110e6fc29584f81311ffac0d9c272e43c8bc1671369d16123769bd363ff8b"
+    },
+    "data/nhan/cap_toi_thieu_nhan.jsonl": {
+      "blob_git": "db3569b71f1c4626e30021961d5911d2f8f9e76f",
+      "sha256": "3a3f6c54a60d9284b64964590ea18d38f79f0d5acf4b529fa382d227bde1a67c"
+    },
+    "data/nhan/chinh.jsonl": {
+      "blob_git": "82fd3e13aced2da62e95d3e9f7bb3f52803c9ade",
+      "sha256": "f1031a80bb5fc8f8b0117b1824f2bccc9b645492d400edba44091ba54cd7e241"
+    },
+    "data/nhan/chinh_kiem_tra.jsonl": {
+      "blob_git": "52a373d8f88b5a892f38060d1341c7715369b02b",
+      "sha256": "a26bb3b464b160e22bd83727b817b6b486ba78237bc9e23908885047577eac4c"
+    },
+    "data/nhan/thu_luot2.jsonl": {
+      "blob_git": "d19fb3a91ce386e3c991e3d11bacbc2bc0b74c28",
+      "sha256": "e428080ec420540316bb9d13b88b97dc46875ffb4992ec9a0f7c209a646a052e"
+    },
+    "data/tuyen_bo/chinh.jsonl": {
+      "blob_git": "af55fae10d7723fdc0f38a714ec40de02cb6b60d",
+      "sha256": "fb4ea99c0de10e72eadd4d53a2f1f20212f9b048aec8468286a20c13a86d26d9"
+    },
+    "data/tuyen_bo/thu.jsonl": {
+      "blob_git": "a944d035c51e838a36a15f6100f40dd53c00af81",
+      "sha256": "ad7e06a005536ce3f820239d7a711d9d102e2b6bb13787e80353be384bd51a52"
+    }
+  },
+  "phien_ban_cau_hinh": {
+    "data/cau_hinh/chung.yaml": {
+      "blob_git": "d9ca22c03bd0c054adf4dd851fbd008601ea59a1",
+      "sha256": "22c2ca629ad9c0cd56a135565a26f3e8126272896ccc3d2116add233d03490d6"
+    },
+    "data/cau_hinh/dien_thoai.yaml": {
+      "blob_git": "0be0b6603d43698df2ca3fe8ad9c294fe49c3195",
+      "sha256": "a06d8d875ffe18a0e3c10f51b016727a63c8e22f8c2c3b00dee33fc91a05a510"
+    },
+    "data/cau_hinh/dong_ho.yaml": {
+      "blob_git": "263bab5c4f98b3a58eb312edbf47c44e9374f87d",
+      "sha256": "4401528de5e79fba8f6085d0d1cc96cbff657cbaac10d224b7bd1602c5a1c715"
+    },
+    "data/cau_hinh/tai_nghe.yaml": {
+      "blob_git": "efa425d51b018ef24ac524511767d250fdb509dc",
+      "sha256": "287d8e5b9fa95433782809d1e83306ef851269eed4cae23c9e3098589a9e03f1"
+    },
+    "data/chia_tap.json": {
+      "blob_git": "5c865e8ceecd119339e6e1667371fd87163c2e1a",
+      "sha256": "39179aeca0b631b5629a2f2bba295aeff12ec03aa63894c2b37ed366bf52a267"
+    },
+    "data/huong_dan_gan_nhan.md": {
+      "blob_git": "f8dc29d5bb271cb33fa85ff6fa5de4f20f7961ef",
+      "sha256": "b77760e1296d38b224d94c97d1c80765ba2e5a425eff7cac462b6677d3f3e08a"
+    },
+    "data/mau_san_pham.csv": {
+      "blob_git": "fbed8068bfa1e15d756b275ca344d301a679fe0a",
+      "sha256": "9f44937436f149d33ece3061a26061c916c94c731c48b448e3a302ac56ec278e"
+    }
+  },
+  "recall_phat_trien": {
+    "bo_thu": {
+      "am_tiet": {
+        "1": [
+          62,
+          64
+        ],
+        "3": [
+          63,
+          64
+        ],
+        "5": [
+          64,
+          64
+        ],
+        "8": [
+          64,
+          64
+        ]
+      },
+      "tu": {
+        "1": [
+          64,
+          64
+        ],
+        "3": [
+          64,
+          64
+        ],
+        "5": [
+          64,
+          64
+        ],
+        "8": [
+          64,
+          64
+        ]
+      }
+    },
+    "chinh_phat_trien": {
+      "am_tiet": {
+        "1": [
+          34,
+          43
+        ],
+        "3": [
+          41,
+          43
+        ],
+        "5": [
+          42,
+          43
+        ],
+        "8": [
+          43,
+          43
+        ]
+      },
+      "tu": {
+        "1": [
+          34,
+          43
+        ],
+        "3": [
+          40,
+          43
+        ],
+        "5": [
+          43,
+          43
+        ],
+        "8": [
+          43,
+          43
+        ]
+      }
+    },
+    "gop_phat_trien": {
+      "am_tiet": {
+        "1": [
+          96,
+          107
+        ],
+        "3": [
+          104,
+          107
+        ],
+        "5": [
+          106,
+          107
+        ],
+        "8": [
+          107,
+          107
+        ]
+      },
+      "tu": {
+        "1": [
+          98,
+          107
+        ],
+        "3": [
+          104,
+          107
+        ],
+        "5": [
+          107,
+          107
+        ],
+        "8": [
+          107,
+          107
+        ]
+      }
+    }
+  },
+  "thoi_diem_sinh": "2026-12-17T00:12:33+07:00"
+}

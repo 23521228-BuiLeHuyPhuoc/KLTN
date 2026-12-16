@@ -115,6 +115,15 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 33 (khóa cấu hình, niêm phong nhãn)
+
+- Người thực hiện bảo không cần soạn thư CBHD, làm tiếp. Ô xin CBHD duyệt T6.6 và ô gửi CBHD tệp khóa để người thực hiện tự lo.
+- Agent `coder` viết `scripts/khoa_cau_hinh.py` và 7 test; Claude kiểm, điền lý do chọn, chạy bản đầy đủ. Tệp khóa `ket_qua/khoa_cau_hinh.md` (kèm `.json`): `gpt-oss:120b` qua Ollama Cloud cho P, B0, B1, B2 và tách tự động (nhiệt độ 0, `reasoning_effort` medium, trần token ra 8192, tách tự động 4096); dấu vân tay câu lệnh của 5 hệ; BM25 k = 5, tách âm tiết; ngưỡng 1%; B3 `SemViQA/tc-infoxlm-viwikifc` ghép 5 đoạn; mã băm 4 tệp YAML, hướng dẫn, `chia_tap.json`, `mau_san_pham.csv`; niêm phong 7 tệp tuyên bố và nhãn.
+- Mã băm tính trên nội dung đã commit (`git cat-file blob HEAD:<tệp>`), kèm mã blob git, vì máy dùng core.autocrlf=true nên byte trên đĩa đổi CRLF/LF theo lần checkout. Script dừng nếu tệp được băm còn thay đổi chưa commit.
+- Chọn k và cách tách từ (kế hoạch để tới Bước 33): Recall@k trên 107 tuyên bố tập phát triển có bằng chứng, âm tiết 96/104/106/107, tách từ (pyvi) 98/104/107/107 ở k = 1/3/5/8. Giữ k = 5, âm tiết: chênh một tuyên bố ở k = 5, đổi cách tách phải chạy lại trích xuất (gọi LLM) và đo lại mọi số; âm tiết không cần pyvi.
+- Lưu ý cho Chương 4: số P trên tập phát triển đo từ trích xuất chạy trên Groq (`openai/gpt-oss-120b`), cùng mô hình; tập kiểm tra sẽ chạy P qua Ollama như các hệ khác (quyết định 15/12).
+- Từ tag `khoa-cau-hinh`: không sửa cấu hình, câu lệnh, mã P hay nhãn theo tập kiểm tra; tập kiểm tra chạy đúng một lần (Bước 36).
+
 ## 17/12/2026 — Bước 25 (đóng bước: giữ 9 biến thể đổi bộ phận)
 
 - Loại đổi bộ phận có 9 biến thể, dưới mức 15 của "Xong khi" (đổi phiên bản 0, kế hoạch cho phép). Kế hoạch định bổ sung từ bộ thử sau lượt 3. Câu gốc phải là câu Đúng của tập phát triển có hai bộ phận, tức chỉ Buds3 Pro: 4 câu dung lượng pin (tai nghe 50 mAh, hộp sạc 515 mAh) và 6 câu IP57. Không lấy câu tập kiểm tra vì nhãn tập kiểm tra đã khóa từ Bước 24.
