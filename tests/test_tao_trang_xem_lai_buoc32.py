@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 
 import pytest
 
@@ -54,6 +56,8 @@ def du_lieu(tmp_path):
 
 def chay(d, *them, ra=None):
     ra = ra or d / "ra.html"
+    if "--goi-y" not in them:  # không bao giờ rơi về tệp gợi ý thật trong data/nhan
+        them = ("--goi-y", str(d / "khong_co_goi_y.json"), *them)
     tt.main(["--gan-lai", str(d / "gan_lai.jsonl"), "--nhan-goc", str(d / "chinh.jsonl"), str(d / "kiem_tra.jsonl"),
              "--tuyen-bo", str(d / "tuyen_bo.jsonl"), "--nguon", str(d / "nguon"), "--huong-dan", str(d / "hd.md"),
              "--ra", str(ra), *them])
@@ -140,4 +144,78 @@ def test_trang_khong_tai_gi_tu_mang(du_lieu):
     assert '<meta charset="utf-8">' in html
     # url_nguon của tuyên bố chỉ xuất hiện như chữ trong dữ liệu
     assert tach_json(html)["the"][0]["url_nguon"] == "https://nguon.example/x"
-    assert "xem_lai_buoc32_v1" in html and "quyet_dinh_buoc32.jsonl" in html
+    assert "xem_lai_buoc32_v2" in html and "quyet_dinh_buoc32.jsonl" in html
+
+
+def goi_y(**them):
+    return {"quyet_dinh": "theo_gan_lai", "nhan": "SAI", "dong_d": "D4", "loai": None,
+            "ly_do": "dòng một\ndòng hai", "muc": "6.3; V21", **them}
+
+
+def ghi_goi_y(d, noi_dung):
+    duong = d / "goi_y.json"
+    duong.write_text(json.dumps(noi_dung, ensure_ascii=False), encoding="utf-8")
+    return duong
+
+
+def test_doc_goi_y_hop_le_va_nhung_vao_json(du_lieu):
+    duong = ghi_goi_y(du_lieu, {"tb-1": goi_y(), "tb-3": goi_y(quyet_dinh="chua_chac", nhan="CHUA_DU", dong_d="D5")})
+    dl = tach_json(chay(du_lieu, "--goi-y", str(duong)).read_text(encoding="utf-8"))
+    t1, t3 = dl["the"]
+    assert t1["goi_y"] == {"quyet_dinh": "theo_gan_lai", "nhan": "SAI", "dong_d": "D4", "loai": None,
+                           "ly_do": "dòng một\ndòng hai", "muc": "6.3; V21"}
+    assert t3["goi_y"]["quyet_dinh"] == "chua_chac" and t3["goi_y"]["dong_d"] == "D5"
+
+
+def test_cau_khong_co_goi_y_thi_goi_y_la_null(du_lieu):
+    duong = ghi_goi_y(du_lieu, {"tb-1": goi_y()})
+    dl = tach_json(chay(du_lieu, "--goi-y", str(duong)).read_text(encoding="utf-8"))
+    assert dl["the"][0]["goi_y"] is not None and dl["the"][1]["goi_y"] is None
+
+
+@pytest.mark.parametrize("noi_dung", [
+    {"tb-2": {"quyet_dinh": "giu_goc", "nhan": "SAI", "ly_do": "x", "muc": "1"}},  # giống nhãn, không thuộc câu khác nhãn
+    {"tb-99": {"quyet_dinh": "giu_goc", "nhan": "SAI", "ly_do": "x", "muc": "1"}},  # mã lạ
+    {"tb-1": {"quyet_dinh": "lung_tung", "nhan": "SAI", "ly_do": "x", "muc": "1"}},
+    {"tb-1": {"quyet_dinh": "giu_goc", "nhan": "KHAC", "ly_do": "x", "muc": "1"}},
+    {"tb-1": {"quyet_dinh": "giu_goc", "nhan": "SAI", "ly_do": 5, "muc": "1"}},
+    ["tb-1"],
+])
+def test_goi_y_sai_thi_loi_va_khong_ghi_trang(du_lieu, noi_dung):
+    duong = ghi_goi_y(du_lieu, noi_dung)
+    with pytest.raises(SystemExit) as e:
+        chay(du_lieu, "--goi-y", str(duong))
+    assert e.value.code != 0
+    assert not (du_lieu / "ra.html").exists()
+
+
+def test_khong_co_tep_goi_y_van_sinh_trang(du_lieu, capsys):
+    chay(du_lieu, "--goi-y", str(du_lieu / "khong_co.json"))
+    ra = capsys.readouterr().out
+    assert "không thấy tệp gợi ý" in ra
+    dl = tach_json((du_lieu / "ra.html").read_text(encoding="utf-8"))
+    assert [t["goi_y"] for t in dl["the"]] == [None, None]
+
+
+def test_ly_do_goi_y_chua_script_van_an_toan(du_lieu):
+    xau = "</script><script>alert(2)</script> & <i>"
+    duong = ghi_goi_y(du_lieu, {"tb-1": goi_y(ly_do=xau, muc=xau)})
+    html = chay(du_lieu, "--goi-y", str(duong)).read_text(encoding="utf-8")
+    assert "<script>alert" not in html and "</script><script>" not in html
+    assert html.count("</script>") == 2
+    assert tach_json(html)["the"][0]["goi_y"]["ly_do"] == xau
+
+
+def test_trang_khong_dung_innerhtml_va_cu_phap_js_hop_le(du_lieu, tmp_path):
+    html = chay(du_lieu).read_text(encoding="utf-8")
+    assert "innerHTML" not in html and "outerHTML" not in html and "insertAdjacentHTML" not in html
+    assert "da_xac_nhan" in html and "goi_y_claude" in html and "theo_goi_y" in html
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("không có node")
+    m = re.findall(r"<script>(.*?)</script>", html, re.S)
+    assert len(m) == 1
+    js = tmp_path / "trang.js"
+    js.write_text(m[0], encoding="utf-8")
+    kq = subprocess.run([node, "--check", str(js)], capture_output=True, text=True)
+    assert kq.returncode == 0, kq.stderr

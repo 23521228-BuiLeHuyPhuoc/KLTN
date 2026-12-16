@@ -115,6 +115,13 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Bước 32 (Claude gợi ý cho 16 câu khác nhãn)
+
+- Người thực hiện yêu cầu Claude chọn sẵn nhãn đúng kèm lý do cho 16 câu khác nhãn, để tham khảo. Việc này đổi ý "không dựa trên đầu ra của bất kỳ hệ thống nào" ở việc 32.5: gợi ý của Claude là một đầu ra. Ghi thêm vào kế hoạch rằng phần xem lại có AI hỗ trợ.
+- Claude chỉ dựa trên hướng dẫn gán nhãn bản 2 và đoạn tài liệu, không mở đầu ra của P hay đối chứng. Gợi ý ở `data/nhan/goi_y_xem_lai_buoc32.json`; trang xem lại đánh dấu câu nào người thực hiện xác nhận đúng gợi ý (`theo_goi_y`).
+- Kết quả gợi ý: cả 16 câu giữ nhãn gốc. Theo Claude, lần gán lại lệch khỏi hướng dẫn ở các chỗ: coi con số thấp hơn tài liệu là Sai (3 câu, trái mục 3); coi "khoảng 1 giờ" khác "1 giờ" hoặc "tới 1000 nit" là hứa chắc chắn (3 câu); bỏ qua bộ sạc mua riêng (2 câu, trùng V23, V34); đọc sót chữ trong tuyên bố hay tài liệu (6 câu); xét D5 trước D4 (1 câu). `tb-00087` theo hướng dẫn là Đúng (V51) nhưng phụ thuộc quyết định ở việc 32.4. `tb-00181` Claude chưa chắc vì chú thích "Phụ kiện cần mua riêng" ở đoạn #055.
+- Giao diện trang xem lại làm lại theo yêu cầu (agent `coder` viết, Claude kiểm).
+
 ## 15/12/2026 — Bước 32 (gán lại mù 52 câu, kappa trước thảo luận)
 
 - Người thực hiện gán lại mù 52 tuyên bố (9 tập phát triển, 43 tập kiểm tra) trên `data/nhan/cong_cu_gan_nhan_buoc32.html`, tổng 47 phút 46 giây, trung vị 37,5 giây mỗi câu. `kiem_nhan.py --gan-lai-buoc32` không báo lỗi. Trang do agent `coder` viết, Claude kiểm: không có nhãn cũ trong dữ liệu nhúng, đúng 52 mã.
