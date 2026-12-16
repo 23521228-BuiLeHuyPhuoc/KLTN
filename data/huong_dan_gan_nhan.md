@@ -441,6 +441,7 @@ Dòng trên là ví dụ V31 viết thành bản ghi. `id` thật là mã tuyên
 | `mau_thuan_khop_ca_hai=<giá trị 1>/<giá trị 2>` | Sau khi ưu tiên bảng chính, con số của tuyên bố bằng cả hai giá trị ở cùng điều kiện trong ngưỡng 1% nên không dừng ở D1b (mục 7, QĐ13) | Báo riêng các ca tài liệu mâu thuẫn; tính FAR khi có và khi bỏ các ca này (mục 11.4) |
 | `ngoai_cau_hinh=<cụm>` | Điều kiện cấu hình chưa biết, người gán tự xác định theo mục 6.7, 6.8 | Thống kê độ bao phủ ở Bước 37–38 |
 | `ngoai_sau_loai=<cụm>` | Điều kiện không xếp được vào sáu loại | Phần giới hạn của khóa luận (T10 điểm 10) |
+| `uu_tien_trang_chinh=<mã đoạn>` | Đoạn của trang bổ sung ghi giá trị mâu thuẫn với trang thông số chính nên bị bỏ theo QT5 (mục 4); ghi các mã đoạn bị bỏ, cách nhau bằng dấu phẩy. P ghi mục này tự động (thêm 16/12/2026, bản 3) | Kiểm QT5; thống kê ở Bước 37–38 |
 
 Dừng ở D1a thì ghi chú phải nêu nguyên nhân: `mac_dinh=<khóa không có mặc định>` hoặc `chua_xac_dinh=<cụm>`. Chỉ ghi khóa có cách hiểu mặc định mà dừng ở D1a là sai (mục 7, lưu ý D1a).
 

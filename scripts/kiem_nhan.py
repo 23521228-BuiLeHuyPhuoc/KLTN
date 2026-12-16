@@ -64,6 +64,8 @@ NHAN_THEO_DONG = tc.NHAN_THEO_DONG
 LOAI_THEO_DONG = tc.LOAI_THEO_DONG
 DONG_TICK_MAU_THUAN = tc.DONG_TICK_MAU_THUAN
 THONG_BAO = tc.THONG_BAO
+# Để riêng ở đây, không thêm vào tc.THONG_BAO: bảng đó nhúng vào trang gán nhãn đã dùng (mã băm trang giữ nguyên).
+D2_KHANG_DINH_CHI_DO_SANG = "D2: từ khẳng định “{tu}” chỉ dùng cho thuộc tính độ sáng (QT3, mục 6.2)."
 NHAC = tc.NHAC
 # Chỗ giữ chỗ của mẫu câu lý do (hướng dẫn mục 8) mà người gán quên thay.
 GIU_CHO = re.compile(r"\{[^{}]*\}")
@@ -134,6 +136,7 @@ def quy_tac_huong_dan():
             "khong_co": tc.khoa_khong_co_mac_dinh(hang), "co_mac_dinh": tc.khoa_co_mac_dinh(hang),
             "khoa_ghi_duoc": tc.khoa_ghi_duoc(hang),
             "tu_hop_le": [chuan_hoa(t).lower() for t in tu["tu_hop_le"]], "ds_tu": ", ".join(tu["tu_hop_le"]),
+            "rieng_do_sang": [chuan_hoa(t).lower() for t in tu["rieng_do_sang"]],
             "don_vi": {(h["nhom"], h["thuoc_tinh"]): {"don_vi": h["don_vi"], "re": re.compile(h["don_vi_mau"])}
                        for h in tc.bang_huong_loi(md)},
         }
@@ -279,6 +282,10 @@ def kiem_mot_dong(nh, tb, doan, khong_co=None, quy_tac=None, luot=None):
                 for tu in tu_ghi:
                     if chuan_hoa(tu).lower() not in hop_le:
                         loi.append(THONG_BAO["d2_khang_dinh_la"].format(tu=tu, ds=ds_tu))
+                    elif (chuan_hoa(tu).lower() in _qt(quy_tac, "rieng_do_sang")
+                          and (nhom_tt is None or nhom_tt[1] != "do_sang")):
+                        # QT3 (bản 3): "luôn bật" chỉ là từ khẳng định khi cùng cụm với con số độ sáng (mục 6.2).
+                        loi.append(D2_KHANG_DINH_CHI_DO_SANG.format(tu=tu))
 
     bang_chung = nh.get("bang_chung")
     doan_dung = []  # (mã, noi_dung, noi_dung_goc, [chu_thich]) của các đoạn bằng chứng hợp lệ

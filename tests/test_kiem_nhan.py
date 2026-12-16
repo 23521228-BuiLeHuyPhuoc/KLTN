@@ -734,6 +734,19 @@ def test_s17_d2_doc_tu_huong_dan_that():
     assert len(kn.kiem_mot_dong(d2(""), tb, None)) == 1 and len(kn.kiem_mot_dong(d2("khang_dinh=tối thiểu"), tb, None)) == 1
 
 
+def test_s17_luon_bat_chi_cho_do_sang():
+    # QT3 (bản 3, mục 6.2): "luôn bật" là từ khẳng định chỉ khi cùng cụm với con số độ sáng (việc 32.5 còn ngỏ, sửa 16/12).
+    if not kn.tc.TEP_HUONG_DAN.exists():
+        pytest.skip("không có data/huong_dan_gan_nhan.md")
+    do_sang = {"ma_mau": "dt-apple-iphone17", "thuoc_tinh": "do_sang"}
+    assert kn.kiem_mot_dong(d2("khang_dinh=luôn bật"), do_sang, None) == []
+    for tt in ("tan_so_quet", "thoi_luong_pin"):
+        loi = kn.kiem_mot_dong(d2("khang_dinh=Luôn Bật"), {"ma_mau": "dt-apple-iphone17", "thuoc_tinh": tt}, None)
+        assert loi == [kn.D2_KHANG_DINH_CHI_DO_SANG.format(tu="Luôn Bật")], tt
+    # "luôn" (nhóm chắc chắn) vẫn dùng được cho mọi thuộc tính.
+    assert kn.kiem_mot_dong(d2("khang_dinh=luôn"), {"ma_mau": "dt-apple-iphone17", "thuoc_tinh": "thoi_luong_pin"}, None) == []
+
+
 def test_s18_d1a_phai_ghi_nguyen_nhan(mt):
     thieu = kn.THONG_BAO["d1a_thieu_nguyen_nhan"].format(ds="che_do_hien_thi")
     assert thieu == ("Dòng D1a phải ghi nguyên nhân vào ghi chú: mac_dinh=<khóa “Không có mặc định” của thuộc tính này: "

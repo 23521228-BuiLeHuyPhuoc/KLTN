@@ -275,6 +275,11 @@ def _tim_khop(chu, ung_vien):
     for x in cho:
         if all(x[2] != y[2] or x[1] <= y[0] or y[1] <= x[0] for y in chon):
             chon.append(x)
+    # Việc 32.5 (16/12/2026): chữ "hộp sạc" nằm trong cụm cách sạc qua hộp ("để trong hộp sạc", "trong hộp sạc") chỉ nêu cách sạc, số giờ nghe
+    # vẫn là của tai nghe, nên không sinh thêm bo_phan=hop_sac. Chỉ áp cho cặp này (không phải luật "cụm dài thắng" chung); cả hai phía.
+    qua_hop = [y for y in chon if y[2] == "cach_sac_tai_nghe" and y[3] == "qua_hop"]
+    if qua_hop:
+        chon = [x for x in chon if not (x[2] == "bo_phan" and x[3] == "hop_sac" and any(y[0] <= x[0] and x[1] <= y[1] for y in qua_hop))]
     return sorted(chon)
 
 
