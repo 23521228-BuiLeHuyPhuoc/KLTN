@@ -115,6 +115,13 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Bước 30 (chạy lại B1, B2 theo hướng dẫn bản 3)
+
+- Câu lệnh B1, B2 đọc mục 3–7 của hướng dẫn lúc chạy, nên đổi sang bản 3 (QT1, QT3–QT6) thì phải chạy lại để so công bằng với P. Người thực hiện đồng ý chi credit Ollama. Cùng máy chủ và cài đặt như 15/12 (`gpt-oss:120b`, Ollama Cloud), lần thử câu lệnh vẫn tính là 1 vì chữ câu lệnh không đổi, chỉ nội dung hướng dẫn đổi.
+- B1 nay nhận bộ thông số của P trích bằng Ollama (`ket_qua/trich_xuat/*_gpt-oss_120b_k5_am_tiet.jsonl`, `--xu-ly-lai` với cấu hình bản 3), cùng nguồn với P cuối; lần 15/12 B1 nhận bản trích bằng Groq. Hai bản ghi P trích lỗi (`LOI`) nên B1 cũng `LOI` ở hai câu đó, như P.
+- Chạy ba đợt: đợt đầu dừng giữa chừng khi thêm QT6 (bỏ kết quả), đợt hai rớt mạng lúc 19:07 (lỗi kết nối, không mã HTTP), đợt ba xong lúc 20:47, lấy lại từ bộ nhớ đệm các lượt đã thành công. Tổng trong ngày: 354 lượt gọi thật, khoảng 5,55 triệu token vào và 0,27 triệu token ra, ước khoảng 1 USD (gấp đôi mức ước trước vì đợt đầu bị bỏ).
+- Kết quả trên 109 tuyên bố, nhãn bản 3 (`scripts/do_doi_chung_phat_trien.py`): B1 Macro-F1 0,654, FAR 11/51, Recall Đúng 50/58, Recall Lệch 22/28; B2 Macro-F1 0,586, FAR 14/51, Recall Đúng 49/58, Recall Lệch 16/28; B0 (Ollama) 0,383, FAR 40/51; B3 vẫn chọn `tc-infoxlm-viwikifc` ghép 5 đoạn, 0,293. P: 0,904, FAR 0/51. Đầu ra B1 cũ (Groq, bản 2) giữ trong `ket_qua/doi_chung/b1_*_openai_*` để tham khảo, chấm trên nhãn mới được 0,578; đầu ra B2 cũ chỉ còn trong lịch sử git.
+
 ## 16/12/2026 — Bước 32 (việc 32.4: câu độ sáng, thêm QT6)
 
 - Người thực hiện xem lại 5 câu độ sáng chỉ tả ánh sáng. Ba câu iPhone 17 (`tb-00015`, `tb-00021`, `tb-00030`): giữ Đúng D3, "dưới ánh nắng" là chế độ ngoài trời như V51; đáp án trích xuất tay (`data/nhan/trich_xuat_tay.jsonl`) sửa phía tuyên bố thành `ngoai_troi`, bỏ cụm khỏi `dieu_kien_khac`, đảo lại cách đọc ngày 14/12 để cả dự án theo một cách.
