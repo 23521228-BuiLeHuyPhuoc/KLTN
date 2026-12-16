@@ -1,0 +1,130 @@
+{
+ "tb-00072": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "LECH",
+  "dong_d": "D4",
+  "loai": "bo_dieu_kien",
+  "muc": "Mục 5 (ý \"Không mua thêm\"); V34",
+  "ly_do": "Câu này gần như trùng ví dụ V34 của hướng dẫn.\nHãng đo 45 phút với bộ tiếp hợp 20W, mà bộ này không có trong hộp (hộp chỉ có cáp, đoạn #023). Tuyên bố không nêu bộ sạc nên hiểu là không mua thêm (mục 5).\nCon số chép đúng nhưng chỉ đạt khi mua thêm bộ sạc, nên Lệch ở D4, loại bỏ điều kiện. Lần gán lại bỏ qua chú thích về bộ tiếp hợp."
+ },
+ "tb-00079": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 6.5; V12; V40",
+  "ly_do": "Trang Watch SE 3 chỉ có một con số độ sáng (đỉnh 1000 nit), nên chữ \"đỉnh\" là kiểu giá trị tối đa và so thẳng (mục 6.5, V12).\n\"Sáng tới 1000 nit\" vẫn là mức tối đa, không phải lời hứa chắc chắn đạt.\n\"Luôn Bật\" là tên tính năng, không phải từ khẳng định (V40).\n\"Độ sáng tối thiểu 2 nit\" là đại lượng khác, ngoài phạm vi (mục 6.5)."
+ },
+ "tb-00087": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 6.8 ý 2; V51; việc 32.4",
+  "ly_do": "Theo hướng dẫn đã khóa, \"dưới ánh nắng gắt\" tả hoàn cảnh ánh sáng mạnh, đúng hoàn cảnh Xiaomi ghi cho chế độ tự tăng sáng. Vậy tuyên bố có nêu chế độ, và 3200 nit khớp (mục 6.8 ý 2; V51 gần như trùng câu này).\nLưu ý: câu này thuộc nhóm 5 câu độ sáng ở việc 32.4. Nếu bạn chốt cách đọc ở Bước 28 (cụm \"dưới ánh nắng\" không nêu chế độ) cho cả nhóm, thì câu này đổi thành Chưa đủ thông tin D1a cùng 4 câu kia.\nNên quyết việc 32.4 trước rồi mới xác nhận câu này."
+ },
+ "tb-00105": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "LECH",
+  "dong_d": "D4",
+  "loai": "bo_dieu_kien",
+  "muc": "Mục 5 (ý \"Không mua thêm\"); V23",
+  "ly_do": "Câu này trùng ví dụ V23 của hướng dẫn.\nChú thích của hãng ghi bộ sạc không có trong hộp và khuyên dùng củ 67W trở lên. Tuyên bố không nêu củ sạc nên hiểu là không mua thêm (mục 5), mà 67W cần củ mua riêng.\nVì vậy Lệch ở D4, loại bỏ điều kiện. Chép đúng chữ \"HyperCharge 67W\" không bù được điều kiện bộ sạc."
+ },
+ "tb-00140": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 6.8 (luật chép đúng nhãn); mục 6.5",
+  "ly_do": "Trang ghi hai dòng riêng: \"Độ sáng HBM 1.500 nit\" và \"Độ sáng cực đại 2.200 nit\".\nTuyên bố dùng đúng chữ \"độ sáng cực đại\" của dòng thứ hai, nên điều kiện của tuyên bố là điều kiện của dòng đó. Luật chép đúng nhãn (mục 6.8) xét trước cách hiểu mặc định.\n2.200 bằng 2.200 nên Đúng ở D3.\nLần gán lại dùng ý \"không nêu thì lấy điều kiện nhỏ nhất\", nhưng tuyên bố đã nêu chế độ. Mặc định của đồng hồ cũng là chế độ thông thường, không phải HBM."
+ },
+ "tb-00149": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "LECH",
+  "dong_d": "D2",
+  "loai": "doi_kieu_gia_tri",
+  "muc": "Mục 6.2 (từ khẳng định nhóm mức sàn); V50",
+  "ly_do": "\"Trên 14 ngày\" có chữ \"trên\" đứng liền con số. Đây là từ khẳng định nhóm mức sàn, hứa như \"ít nhất 14 ngày\" (mục 6.2, giống V50 \"hơn 16 giờ\").\nTài liệu chỉ ghi \"lên đến 15 ngày\", và 14 không cao hơn 15, nên dừng ở D2: Lệch, đổi kiểu giá trị.\nNếu tuyên bố bỏ chữ \"trên\" thì mới Đúng như lần gán lại."
+ },
+ "tb-00164": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "LECH",
+  "dong_d": "D4",
+  "loai": "bo_dieu_kien",
+  "muc": "Mục 5 (zoom: quang học); mục 7 (D4 xét trước D5)",
+  "ly_do": "Zoom không nêu loại thì hiểu là quang học (mục 5). Zoom quang học của Find X8 là 3x.\n120x là mức cuối của dải thu phóng; đoạn 60x–120x do máy tái tạo ảnh, không phải quang học.\nSố 120x có trong tài liệu ở điều kiện khác, nên dừng ở D4 (Lệch). Sai (D5) chỉ dùng khi con số không trùng giá trị nào ở điều kiện khác.\nTuyên bố không có từ khẳng định (\"đến\" là kiểu tối đa), nên cũng không phải D2."
+ },
+ "tb-00168": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "CHUA_DU",
+  "dong_d": "D1b",
+  "loai": null,
+  "muc": "Mục 7 (D1b); mục 4 (tài liệu mâu thuẫn)",
+  "ly_do": "Tài liệu OPPO tự mâu thuẫn: đoạn #006 ghi 5630mAh là định mức và 5490mAh là tiêu chuẩn; đoạn #023 và #054 ghi ngược lại (5630mAh là tiêu chuẩn).\nỞ điều kiện mặc định (điển hình, tức giá trị tiêu chuẩn), tài liệu có hai giá trị khác nhau. Vì vậy dừng ở D1b: Chưa đủ thông tin, tài liệu mâu thuẫn.\nLuật D1b áp dụng cả khi con số trùng một trong hai giá trị. Lần gán lại chỉ dẫn đoạn #006 nên không thấy chỗ mâu thuẫn."
+ },
+ "tb-00181": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 5 (cách sạc, bộ tiếp hợp); mục 4 (chú thích)",
+  "ly_do": "Tuyên bố ghi rõ \"không dây\", nên cách sạc đã nêu, không dùng mặc định \"có dây\". Tài liệu ghi \"Sạc không dây AirVOOC 50W\", khớp 50W.\nLý do của lần gán lại (\"không nói gì thì hiểu là có dây\") đọc sót chữ \"không dây\" trong tuyên bố.\nChỗ mình chưa chắc: chú thích đoạn #055 có câu \"Bạn cần sử dụng ốp lưng từ tính để sử dụng tính năng này. Phụ kiện cần mua riêng.\" Mình đọc câu này gắn với phần phụ kiện từ tính trong cùng đoạn, không gắn với con số 50W. Nếu bạn đọc là 50W cần phụ kiện mua riêng, thì nhãn thành Lệch D4, loại bỏ điều kiện (mục 5, \"không mua thêm\")."
+ },
+ "tb-00185": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 3 (khớp giá trị); mục 7 (D1b, ngoại lệ QĐ13)",
+  "ly_do": "5000mAh thấp hơn cả 5490mAh lẫn 5630mAh.\nTheo mục 3, con số kém thuận lợi hơn giá trị công bố vẫn là khớp, vì không gây hiểu nhầm có lợi cho người bán.\nTài liệu mâu thuẫn giữa hai giá trị, nhưng 5000 thấp hơn cả hai nên được ngoại lệ QĐ13 ở D1b, dò tiếp và Đúng ở D3.\nLần gán lại coi \"khác số là Sai\", trái với định nghĩa khớp giá trị."
+ },
+ "tb-00251": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 3 (khớp giá trị); mục 6.1",
+  "ly_do": "Tài liệu ghi 5110mAh (điển hình). Tuyên bố ghi 5000mAh, thấp hơn.\nDung lượng pin cao hơn là tốt hơn (mục 6.1), nên 5000 là kém thuận lợi hơn và vẫn khớp (mục 3).\nĐúng ở D3. Lần gán lại coi \"khác số là Sai\"."
+ },
+ "tb-00264": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 3 (khớp giá trị); mục 6.1",
+  "ly_do": "Tài liệu ghi sạc 120W, và củ sạc 120W có trong hộp, nên cách hiểu \"không mua thêm\" vẫn đạt.\n67W thấp hơn 120W, tức kém thuận lợi hơn, nên vẫn khớp (mục 3).\nĐúng ở D3. Lần gán lại coi \"khác số là Sai\"."
+ },
+ "tb-00288": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 5 (tai nghe, sạc nhanh: bộ phận); mục 6.8 ý 3 và ý 6",
+  "ly_do": "Tài liệu: để tai nghe trong hộp sạc 5 phút thì nghe thêm được khoảng 1 giờ.\nỞ đây hộp sạc là thứ dùng để sạc, còn 1 giờ là thời gian nghe của tai nghe. Vậy bộ phận vẫn là tai nghe, trùng mặc định (mục 5). Ý \"kèm hộp sạc\" ở mục 6.8 ý 6 chỉ dùng cho thời lượng pin.\n\"Sử dụng\" là mức dùng chung nên hiểu là nghe nhạc (mục 6.8 ý 3). \"Ngay\" không phải từ khẳng định.\n1 giờ khớp \"khoảng 1 giờ\": Đúng ở D3."
+ },
+ "tb-00294": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 6.2",
+  "ly_do": "Tài liệu ghi \"khoảng 1 giờ\", tuyên bố ghi \"1 giờ\": cùng con số.\nHướng dẫn không coi việc bỏ chữ chỉ mức (\"lên đến\", \"khoảng\") là đổi nhãn (mục 6.2).\n\"Không gián đoạn\" là cụm khen giống \"không lo ngắt quãng\", không phải từ khẳng định (bảng cuối mục 6.2).\nKể cả nếu có từ khẳng định thì nhãn là Lệch D2, không phải Sai."
+ },
+ "tb-00298": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "DUNG",
+  "dong_d": "D3",
+  "loai": null,
+  "muc": "Mục 6.2",
+  "ly_do": "Giống tb-00294: \"1 giờ\" khớp \"khoảng 1 giờ\", và không có từ khẳng định nào gắn với con số (mục 6.2).\nTuyên bố còn ghi đúng tên Hộp Sạc MagSafe (USB-C) như tài liệu. Đúng ở D3."
+ },
+ "tb-00323": {
+  "quyet_dinh": "giu_goc",
+  "nhan": "LECH",
+  "dong_d": "D4",
+  "loai": "bo_dieu_kien",
+  "muc": "Mục 4 (tiêu chí điều kiện quyết định); mục 6.7 ý 3–4",
+  "ly_do": "Chú thích của Xiaomi ghi điều kiện thử: tắt khử tiếng ồn (cùng codec AAC, âm lượng 50%).\nBật hay tắt chống ồn làm đổi số giờ, và người mua không tự suy ra được, nên điều kiện này tham gia quyết định (tiêu chí ở mục 4).\nCấu hình chưa có điều kiện chống ồn cho sạc nhanh tai nghe, nên theo mục 6.7 ý 4: chế độ người dùng tự chọn mà hãng không ghi mặc định thì lấy chế độ kém thuận lợi nhất, tức bật chống ồn. 2 giờ chỉ đạt khi tắt, nên Lệch D4, bỏ điều kiện.\nNhãn này dựa vào quy tắc ngoài bảng (`mac_dinh=ngoai_bang`), sẽ được tính lại như Chưa đủ thông tin ở phân tích độ nhạy Bước 37."
+ }
+}
