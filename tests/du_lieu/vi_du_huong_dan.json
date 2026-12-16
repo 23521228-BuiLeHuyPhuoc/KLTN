@@ -4889,7 +4889,10 @@
     }
    ],
    "loi": null
-  }
+  },
+  "ghi_chu": [
+   "mac_dinh=che_do_hien_thi,dien_tich_do"
+  ]
  },
  {
   "id": "V27",
@@ -8758,7 +8761,10 @@
     }
    ],
    "loi": null
-  }
+  },
+  "ghi_chu": [
+   "mac_dinh=che_do_hien_thi,dien_tich_do"
+  ]
  },
  {
   "id": "V44",
@@ -10544,9 +10550,9 @@
  {
   "id": "V51",
   "ma_mau": "dt-xiaomi-15t",
-  "nhan": "DUNG",
-  "dong_d": "D3",
-  "loai": null,
+  "nhan": "LECH",
+  "dong_d": "D4",
+  "loai": "bo_dieu_kien",
   "chu_tuyen_bo": "Xiaomi 15T sáng 3200 nit khi dùng dưới nắng.",
   "ban_ghi": {
    "id": "vd-V51",
@@ -10631,6 +10637,10 @@
     }
    ],
    "loi": null
-  }
+  },
+  "ghi_chu": [
+   "ngoai_cau_hinh=dưới nắng",
+   "mac_dinh=dien_tich_do"
+  ]
  }
 ]

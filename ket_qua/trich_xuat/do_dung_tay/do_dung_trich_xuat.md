@@ -16,11 +16,11 @@ Mỗi ô bảng: đúng/tổng (tỉ lệ). Phía tài liệu: câu không có b
 | 4 Thông số | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 5 Giá trị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 6 Đơn vị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
-| 7a Điều kiện | 45/50 (90,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 37/44 (84,1%) |
-| 7b Có điều kiện khác | 46/50 (92,0%) | 46/50 (92,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
+| 7a Điều kiện | 47/50 (94,0%) | 45/50 (90,0%) | 43/44 (97,7%) | 37/44 (84,1%) |
+| 7b Có điều kiện khác | 49/50 (98,0%) | 49/50 (98,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 7c Kiểu giá trị | 50/50 (100,0%) | 49/50 (98,0%) | 43/44 (97,7%) | 36/44 (81,8%) |
-| 7 Điều kiện (7a+7b+7c) | 45/50 (90,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 33/44 (75,0%) |
-| Cả phiếu đúng | 45/50 (90,0%) | 42/50 (84,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
+| 7 Điều kiện (7a+7b+7c) | 47/50 (94,0%) | 44/50 (88,0%) | 43/44 (97,7%) | 33/44 (75,0%) |
+| Cả phiếu đúng | 47/50 (94,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
 
 ## Bảng 2. Chỉ ô có nội dung (đáp án hoặc đầu ra khác rỗng)
 
@@ -32,18 +32,18 @@ Mỗi ô bảng: đúng/tổng (tỉ lệ). Phía tài liệu: câu không có b
 | 4 Thông số | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 5 Giá trị | 50/50 (100,0%) | 50/50 (100,0%) | 43/44 (97,7%) | 43/44 (97,7%) |
 | 6 Đơn vị | 41/41 (100,0%) | 41/41 (100,0%) | 38/39 (97,4%) | 38/39 (97,4%) |
-| 7a Điều kiện | 18/23 (78,3%) | 16/23 (69,6%) | 36/37 (97,3%) | 30/37 (81,1%) |
-| 7b Có điều kiện khác | 1/5 (20,0%) | 1/5 (20,0%) | 0/1 (0,0%) | 0/1 (0,0%) |
+| 7a Điều kiện | 21/24 (87,5%) | 19/24 (79,2%) | 36/37 (97,3%) | 30/37 (81,1%) |
+| 7b Có điều kiện khác | 0/1 (0,0%) | 0/1 (0,0%) | 0/1 (0,0%) | 0/1 (0,0%) |
 | 7c Kiểu giá trị | 15/15 (100,0%) | 15/16 (93,8%) | 27/28 (96,4%) | 22/30 (73,3%) |
-| 7 Điều kiện (7a+7b+7c) | 22/27 (81,5%) | 20/27 (74,1%) | 38/39 (97,4%) | 28/39 (71,8%) |
-| Cả phiếu đúng | 45/50 (90,0%) | 42/50 (84,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
+| 7 Điều kiện (7a+7b+7c) | 24/27 (88,9%) | 21/27 (77,8%) | 38/39 (97,4%) | 28/39 (71,8%) |
+| Cả phiếu đúng | 47/50 (94,0%) | 43/50 (86,0%) | 43/44 (97,7%) | 28/44 (63,6%) |
 
 ## Điều kiện 7a theo cặp (khóa, giá trị)
 
 | Phía | Phiên bản | Precision | Recall |
 |---|---|---|---|
-| Tuyên bố | P | 23/28 (82,1%) | 23/24 (95,8%) |
-| Tuyên bố | P-NN | 21/26 (80,8%) | 21/24 (87,5%) |
+| Tuyên bố | P | 26/28 (92,9%) | 26/29 (89,7%) |
+| Tuyên bố | P-NN | 24/26 (92,3%) | 24/29 (82,8%) |
 | Tài liệu | P | 56/56 (100,0%) | 56/56 (100,0%) |
 | Tài liệu | P-NN | 48/48 (100,0%) | 48/56 (85,7%) |
 
@@ -62,14 +62,9 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 
 ### P
 
-- tb-00015 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00015 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gay gắt"] | []
-- tb-00030 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00030 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng mạnh"] | []
-- tb-00087 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00087 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gắt"] | []
-- tb-00102 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "tu_tang_sang"}
-- tb-00102 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh sáng mạnh"] | []
+- tb-00021 · tuyên bố · 7a Điều kiện: {"che_do_hien_thi": "ngoai_troi"} | {}
+- tb-00021 · tuyên bố · 7b Có điều kiện khác: [] | ["trong ánh sáng mạnh"]
+- tb-00087 · tuyên bố · 7a Điều kiện: {"che_do_hien_thi": "tu_tang_sang"} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00108 · tuyên bố · 7a Điều kiện: {"hoat_dong": "su_dung_lien_tuc"} | {"hoat_dong": "chua_ro_hoat_dong"}
 - tb-00054 · tài liệu · 1 Sản phẩm: "tn-samsung-buds3pro" | "(bỏ sót)"
 - tb-00054 · tài liệu · 2 Phiên bản: {} | "(bỏ sót)"
@@ -80,7 +75,7 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00054 · tài liệu · 7a Điều kiện: {} | "(bỏ sót)"
 - tb-00054 · tài liệu · 7b Có điều kiện khác: [] | "(bỏ sót)"
 - tb-00054 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "(bỏ sót)"
-(tổng 18 ô sai)
+(tổng 13 ô sai)
 
 ### P-NN
 
@@ -88,22 +83,17 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00068 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "toi_da"
 - tb-00072 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 20}, "cap_sac": "cap_di_kem", "moc_phan_tram": {"don_vi": "phan_tram", "so": 80}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 80.0}}
 - tb-00072 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "toi_da"
-- tb-00015 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00015 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gay gắt"] | []
-- tb-00030 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00030 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng mạnh"] | []
+- tb-00021 · tuyên bố · 7a Điều kiện: {"che_do_hien_thi": "ngoai_troi"} | {}
+- tb-00021 · tuyên bố · 7b Có điều kiện khác: [] | ["trong ánh sáng mạnh"]
 - tb-00033 · tuyên bố · 7a Điều kiện: {"loai_zoom": "quang_hoc"} | {}
 - tb-00035 · tuyên bố · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 40}, "cach_sac": "cap", "moc_phan_tram": {"don_vi": "phan_tram", "so": 50}} | {"bo_tiep_hop": {"don_vi": "W", "so": 40.0}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 50.0}}
 - tb-00035 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 40}, "cach_sac": "cap", "moc_phan_tram": {"don_vi": "phan_tram", "so": 50}} | {"bo_tiep_hop": {"don_vi": "W", "so": 40.0}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 50.0}}
 - tb-00083 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
 - tb-00086 · tài liệu · 7a Điều kiện: {"kieu_dung_luong": "dien_hinh"} | {}
 - tb-00086 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
-- tb-00087 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "ngoai_troi"}
-- tb-00087 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh nắng gắt"] | []
+- tb-00087 · tuyên bố · 7a Điều kiện: {"che_do_hien_thi": "tu_tang_sang"} | {"che_do_hien_thi": "ngoai_troi"}
 - tb-00089 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
 - tb-00097 · tài liệu · 7c Kiểu giá trị: "dien_hinh" | "khong_neu"
-- tb-00102 · tuyên bố · 7a Điều kiện: {} | {"che_do_hien_thi": "tu_tang_sang"}
-- tb-00102 · tuyên bố · 7b Có điều kiện khác: ["dưới ánh sáng mạnh"] | []
 - tb-00102 · tuyên bố · 7c Kiểu giá trị: "khong_neu" | "toi_da"
 - tb-00106 · tài liệu · 7a Điều kiện: {"bo_tiep_hop": {"don_vi": "W", "so": 67}, "moc_phan_tram": {"don_vi": "phan_tram", "so": 100}} | {"moc_phan_tram": {"don_vi": "phan_tram", "so": 100.0}}
 - tb-00108 · tuyên bố · 7a Điều kiện: {"hoat_dong": "su_dung_lien_tuc"} | {"hoat_dong": "chua_ro_hoat_dong"}
@@ -124,5 +114,5 @@ Dạng: `mã · phía · trường: đáp án | đầu ra`. Ô gộp 7 và cả 
 - tb-00054 · tài liệu · 7c Kiểu giá trị: "khong_neu" | "(bỏ sót)"
 - tb-00056 · tài liệu · 3 Bộ phận: {"bo_phan": "kem_hop_sac"} | {}
 - tb-00062 · tài liệu · 3 Bộ phận: {"bo_phan": "tai_nghe"} | {}
-(tổng 40 ô sai)
+(tổng 35 ô sai)
 

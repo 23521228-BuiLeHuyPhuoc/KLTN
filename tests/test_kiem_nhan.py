@@ -849,8 +849,7 @@ def test_mac_dinh_chi_nhan_khoa_ghi_duoc_cua_thuoc_tinh():
     for khoa in ("bo_tiep_hp", "che_do_hien_thi", "hoat_dong"):  # gõ sai; khóa của thuộc tính khác
         loi = kn.kiem_mot_dong(nhan("tb-00001", nhan="DUNG", loai=None, ghi_chu=f"mac_dinh={khoa}"), tb, None)
         assert len(loi) == 1 and f"mac_dinh={khoa}" in loi[0] and "không phải khóa ghi được" in loi[0], khoa
-    tb = {"ma_mau": "dt-apple-iphone17", "thuoc_tinh": "do_sang"}  # dien_tich_do: "như hãng công bố", không ghi
-    loi = kn.kiem_mot_dong(nhan("tb-00001", nhan="DUNG", loai=None, ghi_chu="mac_dinh=dien_tich_do"), tb, None)
-    assert len(loi) == 1 and "như hãng công bố" in loi[0]
+    tb = {"ma_mau": "dt-apple-iphone17", "thuoc_tinh": "do_sang"}  # dien_tich_do: toàn màn hình (QT6, bản 3), ghi được
+    assert kn.kiem_mot_dong(nhan("tb-00001", nhan="DUNG", loai=None, ghi_chu="mac_dinh=dien_tich_do"), tb, None) == []
     d1 = nhan("tb-00001", nhan="CHUA_DU", dong_d="D1", loai=None, bang_chung=[], trich="", ghi_chu="mac_dinh=xyz")
     assert kn.kiem_mot_dong(d1, tb, None) == []

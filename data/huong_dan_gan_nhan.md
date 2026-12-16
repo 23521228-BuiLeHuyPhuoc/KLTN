@@ -2,13 +2,14 @@
 
 ## Bản 3 (16/12/2026)
 
-Người thực hiện khóa luận quyết định năm thay đổi sau ở Bước 32. QT1 khác định nghĩa khớp giá trị trong đề cương. Các số QT1–QT5 trong mục này là của bản 3, không phải số quy tắc của Bước 16.
+Người thực hiện khóa luận quyết định các thay đổi sau ở Bước 32. QT1 khác định nghĩa khớp giá trị trong đề cương. Các số QT1–QT6 trong mục này là của bản 3, không phải số quy tắc của Bước 16.
 
 - QT1. Chỉ khớp khi bằng giá trị công bố sau chuẩn hóa, trong ngưỡng làm tròn 1%, kể cả mức tối đa, mã IP và độ sâu ISO 22810. Giữ nguyên cách so điều kiện dạng số ở mục 6.3.
 - QT2. Rút lại ngày 16/12/2026: người thực hiện giữ cách hiểu của bản 2. Từ khẳng định nhóm mức sàn (“hơn”, “trên”, “không dưới”, “trở lên”) và “ít nhất” gắn với con số không cao hơn mức tối đa vẫn là Lệch D2.
 - QT3. “Luôn Bật” cùng cụm với con số độ sáng là lời hứa luôn đạt mức đó; xét D2 khi tài liệu chỉ công bố mức tối đa.
 - QT4. Nếu hãng đo sạc nhanh tai nghe trong hộp sạc, tuyên bố phải nêu cách sạc này. Không nêu thì hiểu là sạc không qua hộp.
 - QT5. Khi có mâu thuẫn, ưu tiên bảng thông số chính hơn trang bổ sung hoặc đoạn giới thiệu. Mâu thuẫn ngay trong bảng chính vẫn xét D1b.
+- QT6. Tuyên bố độ sáng không nêu phần diện tích đo thì hiểu là toàn màn hình. Tài liệu chỉ công bố con số trên một phần màn hình ("3200 nit trên 25% diện tích") thì đó là điều kiện khác: D4 Lệch, `bo_dieu_kien`, ghi `mac_dinh=dien_tich_do`.
 
 **Bản trước:** 2 · **Ngày:** 01/11/2026, cập nhật 02/11/2026 · **Bước:** 16 · **Bản 1:** 27/10/2026 (Bước 9), giữ trong lịch sử git.
 
@@ -18,7 +19,7 @@ Người thực hiện khóa luận quyết định năm thay đổi sau ở Bư
 
 **Phạm vi ví dụ:** chỉ 4 mẫu tập phát triển: `dt-apple-iphone17`, `dt-xiaomi-15t`, `tn-samsung-buds3pro`, `dh-apple-watchse3`. Ví dụ về Điện thoại A, Tai nghe B, Đồng hồ C là câu tự đặt về sản phẩm giả định. Tệp này không chứa trang, con số hay tên mẫu của tập kiểm tra, vì tệp đi vào câu lệnh của B2.
 
-**Phần chưa chắc:** cách hiểu mặc định ở mục 5 đã đối chiếu với khảo sát Bước 10 (10 người, 28/10/2026; mục 5.1). Mẫu nhỏ và lệch về người học công nghệ thông tin, nên các ví dụ có ghi chú `mac_dinh` được tính lại ở phân tích độ nhạy Bước 37. Ba quy tắc chưa có số liệu người đọc: "hơn X" là từ khẳng định (mục 6.2), đọc cụm theo hoàn cảnh của điều kiện (mục 6.8, ý 2), và chế độ người dùng tự chọn lấy chế độ kém thuận lợi nhất khi điều kiện không có trong bảng mục 5 (mục 6.7, ý 4; nhãn dựa vào ý này ghi `mac_dinh=ngoai_bang`).
+**Phần chưa chắc:** cách hiểu mặc định ở mục 5 đã đối chiếu với khảo sát Bước 10 (10 người, 28/10/2026; mục 5.1). Mẫu nhỏ và lệch về người học công nghệ thông tin, nên các ví dụ có ghi chú `mac_dinh` được tính lại ở phân tích độ nhạy Bước 37. Bốn quy tắc chưa có số liệu người đọc: "hơn X" là từ khẳng định (mục 6.2), đọc cụm theo hoàn cảnh của điều kiện (mục 6.8, ý 2), và chế độ người dùng tự chọn lấy chế độ kém thuận lợi nhất khi điều kiện không có trong bảng mục 5 (mục 6.7, ý 4; nhãn dựa vào ý này ghi `mac_dinh=ngoai_bang`); và không nêu phần diện tích đo thì hiểu là toàn màn hình (QT6, mục 5).
 
 **Lịch sử bản 2: thay đổi so với bản 1.** Bước 16 có 19 quy tắc (QT). QT1–QT11 chỉ nói rõ điều bản 1 đã ngụ ý. QT12–QT19 là 8 quyết định, đều chọn phương án A. Nhãn của 48 ví dụ cũ không đổi.
 
@@ -149,7 +150,7 @@ Nguyên tắc của đề cương: hiểu như người mua thông thường, **
 | Điện thoại | Công suất sạc (`cong_suat_sac`) | Bộ tiếp hợp | Không mua thêm | `bo_tiep_hop: khong_mua_them` |
 | | | Có dây hay không dây | Có dây | `cach_sac: cap` |
 | Điện thoại | Độ sáng (`do_sang`) | Chế độ hiển thị* | Không có mặc định: không nêu chế độ thì D1a | `che_do_hien_thi: khong_co_mac_dinh` |
-| | | Phần diện tích đo | Như hãng công bố cho chế độ đó | `dien_tich_do: nhu_hang_cong_bo` |
+| | | Phần diện tích đo | Toàn màn hình (QT6): tài liệu chỉ đo trên một phần màn hình thì là điều kiện khác, D4 | `dien_tich_do: toan_man_hinh` |
 | Điện thoại | Tần số quét (`tan_so_quet`) | Tối đa hay thích ứng | Mức tối đa: "màn hình 120Hz" khớp "thích ứng lên đến 120Hz" | `kieu_tan_so: toi_da` |
 | Điện thoại | Zoom (`zoom`) | Quang học hay kỹ thuật số | Quang học | `loai_zoom: quang_hoc` |
 | | | Độ phóng đại hay phạm vi thu phóng | Độ phóng đại | `dai_luong: do_phong_dai` |
@@ -273,7 +274,7 @@ Hướng thuận lợi giúp chọn điều kiện kém thuận lợi nhất khi
 | Số phút sạc (`so_phut_sac`) | phút | Thời gian sạc trước khi dùng ("sạc 15 phút") | Tuyên bố ≥ tài liệu | Watch SE 3 "sạc 10 phút dùng 8 giờ": 10 < 15, khác điều kiện |
 | Độ sâu ngâm (`do_sau`) | m | Mức tối đa ("độ sâu tối đa 6 mét", "1 mét") | Tuyên bố ≤ tài liệu | V06 (4 m), V29 (10 m) |
 | Thời gian ngâm (`thoi_gian_ngam`) | phút | Mức tối đa ("tối đa 30 phút") | Tuyên bố ≤ tài liệu | "ngâm 1 giờ" là khác điều kiện |
-| Phần diện tích đo (`dien_tich_do`) | % | Phần màn hình được đo ("25% diện tích") | Tuyên bố ≤ tài liệu | V27 (toàn màn hình) |
+| Phần diện tích đo (`dien_tich_do`) | % | Phần màn hình được đo ("25% diện tích") | Tuyên bố ≤ tài liệu; không nêu thì hiểu là toàn màn hình, 100% (QT6) | V27 (toàn màn hình), V51 (không nêu) |
 
 "Sạc đầy" hiểu là mốc 100%. Chữ "tối đa" của độ sâu, thời gian ngâm là giới hạn bài thử, không phải kiểu giá trị (mục 6.2). Trong tuyên bố về thời gian sạc, con số W đi cùng cách sạc hay cổng sạc là công suất bộ tiếp hợp, so theo bảng trên (mục 6.8, ý 5). Con số của các điều kiện này không phải giá trị của thuộc tính (mục 6.9).
 
@@ -449,7 +450,7 @@ Dừng ở D1a thì ghi chú phải nêu nguyên nhân: `mac_dinh=<khóa không 
 
 51 ví dụ, chỉ từ 4 mẫu tập phát triển. Mọi câu trích đã kiểm là chuỗi con của `noi_dung` hoặc `chu_thich` trong `doan.jsonl` đã bỏ số chú thích (sau khi gộp khoảng trắng; kiểm ngày 01/11/2026). "P:" ghi đầu ra dự kiến của hệ thống khi khác nhãn chuẩn. Mục 9.5 gom 4 ví dụ đổi nhãn sau khảo sát Bước 10; mục 9.6 gom 3 ví dụ thêm ở Bước 16. Số hiệu giữ nguyên để các tệp khác nhắc tới vẫn đúng.
 
-Bản 3 đổi V07 từ Đúng sang Sai (QT1). V40, V48 và V50 giữ nhãn, sửa giải thích theo QT3, QT1 và QT5 (QT2 đã rút lại).
+Bản 3 đổi V07 từ Đúng sang Sai (QT1) và V51 từ Đúng sang Lệch (QT6). V40, V48 và V50 giữ nhãn, sửa giải thích theo QT3, QT1 và QT5 (QT2 đã rút lại).
 
 ### 9.1 Đúng
 
@@ -697,13 +698,13 @@ Khảo sát 10 người đọc (`ket_qua/khao_sat_cach_hieu.md`) sửa hai chỗ
 **V26 · Chưa đủ thông tin · D1a.** Màn hình Xiaomi 15T sáng 3200 nit.
 - Bằng chứng: `dt-xiaomi-15t#004` “Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình”; `dt-xiaomi-15t#037` “Màn hình siêu sáng 3.200 nit”; `dt-xiaomi-15t#038` “Dưới ánh sáng mạnh, màn hình sẽ tự động kích hoạt chế độ tăng mức sáng APL 25%”
 - Lý do: Tài liệu chỉ công bố 3200 nit khi màn hình tự tăng sáng dưới ánh sáng mạnh, đo trên 25% diện tích. Tuyên bố không nêu chế độ, độ sáng điện thoại không có cách hiểu mặc định, nên chưa xác định được điều kiện.
-- Ghi chú: `mac_dinh=che_do_hien_thi`.
+- Ghi chú: `mac_dinh=che_do_hien_thi,dien_tich_do`.
 - Trước khảo sát: Lệch (`bo_dieu_kien`, D4), hiểu là chế độ thông thường.
 
 **V43 · Chưa đủ thông tin · D1a · trường hợp biên.** Xiaomi 15T có độ sáng cực đại 3200 nit.
 - Bằng chứng: `dt-xiaomi-15t#004` “Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình”; `dt-xiaomi-15t#037` “Màn hình siêu sáng 3.200 nit”; `dt-xiaomi-15t#038` “Dưới ánh sáng mạnh, màn hình sẽ tự động kích hoạt chế độ tăng mức sáng APL 25%”
 - Lý do: Trang Xiaomi 15T chỉ có một con số độ sáng, nên chữ "cực đại" là kiểu giá trị tối đa, không phải tên chế độ (mục 6.5). Tuyên bố vì vậy không nêu chế độ, và độ sáng điện thoại không có cách hiểu mặc định, nên chưa xác định được điều kiện. Chép đúng chữ của hãng không bù được điều kiện bị bỏ.
-- Ghi chú: `mac_dinh=che_do_hien_thi`.
+- Ghi chú: `mac_dinh=che_do_hien_thi,dien_tich_do`.
 - Trước khảo sát: Lệch (`bo_dieu_kien`, D4), chốt ngày 27/10 (mục 11.1).
 
 ### 9.6 Thêm ở Bước 16 (01/11/2026)
@@ -720,10 +721,10 @@ Ba ví dụ cho quy tắc mới của bản 2, lấy từ mẫu tập phát tri�
 - Lý do: "Hơn 16 giờ" đứng liền con số nên hứa một mức sàn, như "ít nhất 16 giờ"; tài liệu chỉ ghi mức tối đa "lên đến 18 giờ". 16 không cao hơn 18 nên dừng ở D2. Bỏ chữ "hơn" ("dùng được 16 giờ khi sử dụng bình thường") thì 16 giờ không bằng 18 giờ và không trùng số ở điều kiện khác, nên Sai ở D5 (QT1).
 - Ghi chú: `khang_dinh=hơn`; `mac_dinh=che_do_nguon`.
 
-**V51 · Đúng · D3 · cụm tả hoàn cảnh của chế độ.** Xiaomi 15T sáng 3200 nit khi dùng dưới nắng.
+**V51 · Lệch (`bo_dieu_kien`) · D4 · cụm tả hoàn cảnh của chế độ.** Xiaomi 15T sáng 3200 nit khi dùng dưới nắng.
 - Bằng chứng: `dt-xiaomi-15t#004` “Độ sáng cực đại: 3200 nit trên 25% diện tích màn hình”; `dt-xiaomi-15t#037` “Màn hình siêu sáng 3.200 nit”; `dt-xiaomi-15t#038` “Dưới ánh sáng mạnh, màn hình sẽ tự động kích hoạt chế độ tăng mức sáng APL 25%”
-- Lý do: "Dưới nắng" tả hoàn cảnh ánh sáng mạnh, đúng hoàn cảnh hãng ghi cho chế độ tự tăng sáng (mục 6.8, ý 2), nên tuyên bố nêu cùng chế độ với 3200 nit. Không nêu phần diện tích đo nên hiểu như hãng công bố (25%). 3200 nit khớp. So với V26: tuyên bố không nêu chế độ thì D1a.
-- Ghi chú: `ngoai_cau_hinh=dưới nắng`. Cấu hình xếp "dưới nắng" vào chế độ ngoài trời (cách gọi kiểu Apple), chưa nối với chế độ tự tăng sáng của Xiaomi (mục 13).
+- Lý do: "Dưới nắng" tả hoàn cảnh ánh sáng mạnh, đúng hoàn cảnh hãng ghi cho chế độ tự tăng sáng (mục 6.8, ý 2), nên tuyên bố nêu cùng chế độ với 3200 nit. Không nêu phần diện tích đo nên hiểu là toàn màn hình (QT6), trong khi 3200 nit chỉ được công bố trên 25% diện tích: giá trị bằng ở điều kiện khác mà tuyên bố bỏ đi, nên D4. So với V26: tuyên bố không nêu chế độ thì D1a. So với V27: tuyên bố nói rõ "toàn màn hình" thì D4 `doi_dieu_kien`.
+- Ghi chú: `ngoai_cau_hinh=dưới nắng`; `mac_dinh=dien_tich_do`. Cấu hình xếp "dưới nắng" vào chế độ ngoài trời (cách gọi kiểu Apple), chưa nối với chế độ tự tăng sáng của Xiaomi (mục 13).
 - P: có thể ra D6 nếu đọc "dưới nắng" thành chế độ ngoài trời mà Xiaomi 15T không công bố.
 
 ## 10. Bảng phủ ví dụ
@@ -732,9 +733,9 @@ Ba ví dụ cho quy tắc mới của bản 2, lấy từ mẫu tập phát tri�
 
 | Nhãn | Số ví dụ | Dòng |
 |---|---|---|
-| Đúng | 15 (V01–V06, V08–V15, V51) | D3 |
+| Đúng | 14 (V01–V06, V08–V15) | D3 |
 | Sai | 6 (V07, V16–V20) | D5 |
-| Lệch điều kiện | 22 (V21–V24, V27–V42, V49, V50) | D4: 18; D2: 4 (V38–V40, V50) |
+| Lệch điều kiện | 23 (V21–V24, V27–V42, V49–V51) | D4: 19; D2: 4 (V38–V40, V50) |
 | Chưa đủ thông tin | 8 (V25, V26, V43–V48) | D1 (V45), D1a (V25, V26, V43, V46, V47), D1b (V48), D6 (V44) |
 
 Số trên là của bản 3. Sau Bước 16: Đúng 16, Sai 5, Lệch 22, Chưa đủ thông tin 8 (thêm V49–V51; V03 thành Đúng theo QĐ15 ngày 02/11). Sau khảo sát Bước 10, trước Bước 16: Đúng 14, Sai 5, Lệch 21, Chưa đủ thông tin 8. Trước khảo sát: Đúng 15, Sai 5, Lệch 23, Chưa đủ thông tin 5 (mục 9.5).
@@ -743,7 +744,7 @@ Số trên là của bản 3. Sau Bước 16: Đúng 16, Sai 5, Lệch 22, Chưa
 
 | Loại | Ví dụ |
 |---|---|
-| `bo_dieu_kien` | V21, V23, V24, V28, V32, V33, V34 |
+| `bo_dieu_kien` | V21, V23, V24, V28, V32, V33, V34, V51 |
 | `doi_dieu_kien` | V22, V27, V29, V30, V31, V41, V42, V49 |
 | `doi_bo_phan` | V18 (Sai), V35, V36 |
 | `doi_phien_ban` | V14, V15 (cả hai Đúng: tập phát triển không có trang tách giá trị theo phiên bản, nên chưa có ví dụ Lệch đổi phiên bản) |
@@ -754,7 +755,7 @@ Số trên là của bản 3. Sau Bước 16: Đúng 16, Sai 5, Lệch 22, Chưa
 
 | Trường hợp | Ví dụ |
 |---|---|
-| Đúng | V01–V06, V08–V15, V51 |
+| Đúng | V01–V06, V08–V15 |
 | Sai đối tượng | V17 (số của sản phẩm khác), V18 và V35, V36 (bộ phận khác) |
 | Sai điều kiện | V21–V24, V27–V34, V41, V42, V49 |
 | Thiếu bằng chứng | V45 (không có thuộc tính), V44 (không có giá trị ở điều kiện) |

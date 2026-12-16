@@ -96,6 +96,14 @@ class BoiCanh:
             if self.huong == "theo_dang":
                 self.huong = "thap_hon_tot_hon" if self.dang == 1 else "cao_hon_tot_hon"
 
+    def gia_tri_mac_dinh(self, c, h):
+        """Giá trị so của cách hiểu mặc định h của điều kiện c: số có đơn vị nếu h là cách hiểu dạng số (dieu_kien_so[c].mac_dinh, QT6:
+        "toan_man_hinh" = 100%), còn lại là chính tên h."""
+        kb = self.so.get(c) or {}
+        if h in (kb.get("mac_dinh") or {}):
+            return {"so": kb["mac_dinh"][h], "don_vi": kb["don_vi"]}
+        return h
+
 
 class DieuKien:
     """Điều kiện của tuyên bố sau bước B: gia_tri {tên: giá trị}, nguon {tên: neu_ro | cum_phu | chep_nhan | mac_dinh}."""
@@ -269,7 +277,7 @@ def dk_tai_lieu(u, c, bc):
         return TRONG_HOP, "mac_dinh"
     if h is None or h in bc.dac_biet:
         return None, "khong_rang_buoc"
-    return h, "mac_dinh"
+    return bc.gia_tri_mac_dinh(c, h), "mac_dinh"
 
 
 def ap_dung(c, cung_tt, bc):
@@ -669,7 +677,7 @@ def dieu_kien_tuyen_bo(cung_tt, bc):
         elif h == "kem_thuan_loi_nhat":
             cho_kem.append(c)
         else:
-            dk.dat(c, h, "mac_dinh")
+            dk.dat(c, bc.gia_tri_mac_dinh(c, h), "mac_dinh")
             mac_dinh.append(c)
     for c in cho_kem:
         v = kem_thuan_loi_nhat(c, cung_tt, dk, bc)
