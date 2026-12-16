@@ -115,6 +115,12 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Bước 16 (xong: chốt điểm dừng, giữ bốn nhãn)
+
+- Kết quả ba tiêu chí: tiêu chí 1 đạt (17 ca Lệch không thuộc loại "lên đến"); tiêu chí 2 không đạt (không có người gán thứ hai, CBHD đồng ý 04/12; kappa riêng nhãn Lệch trong một người 0,234 trên 82 câu, −0,106 trên 52 câu Bước 32); tiêu chí 3 đã bổ sung luật theo cách xử lý của điểm dừng, độ bao phủ vẫn dưới 80% (mục dưới).
+- Kế hoạch ghi: không đạt thì dùng phương án lùi (ba nhãn Đúng, Sai, Chưa đủ thông tin cộng cờ "thiếu hoặc đổi điều kiện"). Claude đề nghị không lùi: chỉ còn 15 ngày tới hạn nộp, lùi phải gán lại nhãn chuẩn, sửa P và chạy lại các hệ đối chứng; cờ đòi cùng phán đoán như nhãn Lệch nên không gỡ được độ đồng thuận thấp; đổi sang ba nhãn cũng không làm P nhận ra thêm cụm điều kiện nào. Theo bản phân tích gốc (`luan_van/phan_tich_dieu_kien_ngoai_cau_hinh.md` mục 7), phương án lùi chỉ gắn với tiêu chí 2; tiêu chí 3 chỉ yêu cầu bổ sung luật.
+- Người thực hiện chốt **giữ bốn nhãn**. Tiêu chí 2 và 3 ghi làm giới hạn ở Chương 4. Bước 16 đánh dấu xong trong kế hoạch. Còn báo CBHD quyết định này (có thể gửi cùng lúc xin duyệt tiêu chí T6.6 ở Bước 33). Google Sheet chưa tick được vì chưa có connector.
+
 ## 16/12/2026 — Bước 16 (điểm dừng, tiêu chí 3: bổ sung luật từ 3 trang ngoài 12 mẫu)
 
 - Claude đưa ba phương án: A chỉ ghi 46,4% làm giới hạn; B sửa chỗ P đọc sai nghĩa và thêm cách diễn đạt, giá trị mới cho các điều kiện đã có; C thêm cả loại điều kiện mới. Theo kế hoạch, không đạt 80% thì bổ sung luật từ chính 3 trang, nên A lệch kế hoạch. Claude gợi ý B: tập kiểm tra có OPPO Find X8 và Galaxy Watch8, cùng hãng với hai trang có độ bao phủ thấp nhất; C phải thêm quy tắc "không nêu thì hiểu thế nào" vào hướng dẫn bản 3 vừa chốt. Người thực hiện chọn sửa ("vậy phải sửa đi chứ"); Claude làm theo B.
