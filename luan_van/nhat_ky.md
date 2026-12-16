@@ -115,6 +115,12 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 25 (đóng bước: giữ 9 biến thể đổi bộ phận)
+
+- Loại đổi bộ phận có 9 biến thể, dưới mức 15 của "Xong khi" (đổi phiên bản 0, kế hoạch cho phép). Kế hoạch định bổ sung từ bộ thử sau lượt 3. Câu gốc phải là câu Đúng của tập phát triển có hai bộ phận, tức chỉ Buds3 Pro: 4 câu dung lượng pin (tai nghe 50 mAh, hộp sạc 515 mAh) và 6 câu IP57. Không lấy câu tập kiểm tra vì nhãn tập kiểm tra đã khóa từ Bước 24.
+- Claude viết thử 6 biến thể (4 câu pin, 2 câu IP57) và dựng trang gán riêng. Người thực hiện chỉ ra 6 câu thực chất chỉ là 3 mẫu lặp ("tai nghe 515 mAh" ba lần, "hộp sạc IP57" hai lần, "hộp sạc 50 mAh"); Claude kiểm thêm: các mẫu này đã có ở Redmi Buds 6 Pro ("hộp sạc đạt chuẩn kháng nước IP54", "pin 480 mAh (tai nghe)"). Bổ sung chỉ làm tròn số và làm kết quả của loại này trông chắc hơn thực tế, nên bỏ: xóa tệp biến thể và trang, hoàn lại phần sửa script, không commit gì của đợt thử.
+- Người thực hiện chốt giữ 9 câu và đóng Bước 25. Giới hạn ghi ở Chương 4: loại đổi bộ phận chỉ có 9 câu (7 câu thời lượng pin, 1 câu kháng nước, 1 câu dung lượng pin, từ 3 mẫu tai nghe của tập kiểm tra), nên số đo riêng của loại này dao động mạnh (sai thêm một câu đổi khoảng 11 điểm %).
+
 ## 16/12/2026 — Rà soát T-03 (giữ `data/nhan/thu.jsonl`)
 
 - Người thực hiện chốt giữ `data/nhan/thu.jsonl` (trùng từng byte `thu_luot1.jsonl`, nhãn lượt 1 đã hủy) và ghi chú, không xóa. Ghi chú ở `data/nhan/GHI_CHU.md`. Không script nào còn đọc tệp này làm nhãn; hai chỗ nhắc tên chỉ là chú thích và chuỗi trong test.
