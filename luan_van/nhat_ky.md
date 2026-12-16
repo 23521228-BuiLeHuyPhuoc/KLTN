@@ -115,6 +115,15 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Bước 28 (việc kèm theo: đồng bộ Chương 3 với mã)
+
+- Phiên Claude tài khoản mới bắt đầu việc này nhưng dừng vì hết hạn mức trước khi có danh sách chỗ lệch; phiên này làm tiếp. Codex Astra 6.3 (mức high, chỉ đọc) dò chỗ lệch giữa `luan_van/chuong_3.md` và mã, cấu hình, hướng dẫn bản 3: 48 điểm, mỗi điểm kèm tệp:dòng. Opus kiểm các điểm chính trong mã (`khop_gia_tri`, `bo_gia_tri_trang_bo_sung`, nhánh P−ĐK, `_neo_lai_gia_tri_tuyen_bo`, `_la_dai_luong_khac`, `goi_json`, `lan_dieu_kien`, `dang_sac_nhanh`, `doc_so`, `sinh_ly_do`) rồi tự viết lại chương.
+- Đã sửa trong Chương 3: định nghĩa khớp giá trị theo QT1 (mục 3.2, kèm lý do bỏ vế "kém thuận lợi hơn" của đề cương); bộ thông số và các phần phụ (loại trang, nhãn dòng, xung đột); gọi lại khi đầu ra bị cắt và nhãn `LOI`; Bảng 3.3 thêm kiểm tên sản phẩm, đơn vị dùng được, câu rào kháng nước, cùng luật neo lại giá trị tuyên bố và loại đại lượng khác; cụm rút gọn, xung đột, vùng dò, cặp số gạch chéo; chuẩn hóa (khoảng a–b, so mã IP theo QT1, QT3 "Luôn Bật"); Bảng 3.4 thêm QT4, QT6, tách dòng kháng nước đồng hồ; Thuật toán 3.1 và Bảng 3.5 thêm `LOI`, trích xuất thất bại, QT5, khớp là bằng; Bảng 3.6 thêm `LOI`; đoạn nguồn chọn theo dòng; P−ĐK (vẫn có D2) và P−NN (vẫn hậu xử lý cấu trúc); ví dụ xuyên suốt (D3 vì 7 không bằng 6, chữ "tắt ANC", ghi rõ là minh họa).
+- Không đưa vào thân chương các chi tiết cài đặt nhỏ trong danh sách của Astra (biên đơn vị khi chữ dính nhau, thứ tự ưu tiên khi chọn bằng chứng D4, ...). Hình 3.1 giữ nguyên; mục 3.1 nói rõ chuẩn hóa được vẽ chung khối với kiểm tra đầy đủ.
+- Chương 1 mục 1.2: sửa định nghĩa khớp và ví dụ "hãng 6 giờ, quảng cáo 5 giờ" (nay là Sai) cho khớp QT1.
+- Google Doc (tab "Báo cáo khóa luận" trong tệp đề cương trên Drive) chưa cập nhật: tài khoản Google đang kết nối với Claude chỉ có quyền xem tệp này; chờ người thực hiện cấp quyền sửa.
+- Chỉ sửa văn bản, không sửa mã. Toàn bộ test: 1.683 đạt. Google Sheet không có dòng riêng cho việc này (28.4 và Bước 35 đã ghi Xong), nên không tick thêm.
+
 ## 16/12/2026 — Bước 30 (chạy lại B1, B2 theo hướng dẫn bản 3)
 
 - Câu lệnh B1, B2 đọc mục 3–7 của hướng dẫn lúc chạy, nên đổi sang bản 3 (QT1, QT3–QT6) thì phải chạy lại để so công bằng với P. Người thực hiện đồng ý chi credit Ollama. Cùng máy chủ và cài đặt như 15/12 (`gpt-oss:120b`, Ollama Cloud), lần thử câu lệnh vẫn tính là 1 vì chữ câu lệnh không đổi, chỉ nội dung hướng dẫn đổi.

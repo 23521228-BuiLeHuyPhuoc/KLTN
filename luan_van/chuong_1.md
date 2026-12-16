@@ -22,7 +22,7 @@ Bài toán của khóa luận là kiểm chứng từng tuyên bố về thông 
 
 Quảng cáo thường không nêu hết điều kiện, nên bài toán cần một quy ước cho phần không được nêu. Điều kiện mà tuyên bố không nêu được hiểu theo cách hiểu thông thường (ordinary interpretation), ghi trong tệp cấu hình của nhóm sản phẩm. Ví dụ, quảng cáo tai nghe chỉ ghi thời lượng pin mà không nói của bộ phận nào thì được hiểu là pin của tai nghe, không tính thêm hộp sạc. Quảng cáo không nhắc đến phụ kiện thì được hiểu là người dùng không mua thêm phụ kiện, chẳng hạn bộ sạc rời. Các cách hiểu này được ghi sẵn trong tệp cấu hình để mọi tuyên bố đều được đối chiếu theo cùng một căn cứ.
 
-Con số trong tuyên bố được xem là khớp trong hai trường hợp: bằng con số hãng công bố sau khi đưa về cùng cách ghi và đơn vị, hoặc kém thuận lợi hơn con số đó. Kém thuận lợi nghĩa là kém hấp dẫn hơn với người mua. Ví dụ, hãng công bố pin 6 giờ mà quảng cáo ghi 5 giờ thì vẫn khớp, vì người mua không bị hiểu nhầm theo hướng có lợi cho người bán. Tuy nhiên, khớp con số chưa đủ để kết luận tuyên bố đúng. Tuyên bố còn phải nêu đúng điều kiện và không đổi kiểu giá trị, ví dụ không biến mức “lên đến” thành mức chắc chắn đạt.
+Con số trong tuyên bố được xem là khớp khi bằng con số hãng công bố sau khi đưa về cùng cách ghi và đơn vị, trong sai số làm tròn 1%. Con số khác tài liệu, kể cả khi kém hấp dẫn hơn với người mua, là con số không có trong tài liệu. Ví dụ, hãng công bố pin 6 giờ mà quảng cáo ghi 5 giờ ở cùng điều kiện thì tuyên bố là Sai (mục 3.2 nêu lý do đề tài chọn cách hiểu này). Tuy nhiên, khớp con số chưa đủ để kết luận tuyên bố đúng. Tuyên bố còn phải nêu đúng điều kiện và không đổi kiểu giá trị, ví dụ không biến mức “lên đến” thành mức chắc chắn đạt.
 
 Mỗi tuyên bố nhận một trong bốn nhãn sau.
 
