@@ -115,6 +115,15 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 16/12/2026 — Bước 29 (việc 29.2: so tách tự động với tách tay trên tập phát triển)
+
+- Người thực hiện đồng ý chạy. `scripts/chay_tach_tu_dong.py --mo-hinh gpt-oss:120b` (Ollama, `--nghi-giay 5 --timeout 180`) trên 40 bài của 4 mẫu tập phát triển: 40 lần gọi đều thành công, khoảng 56 nghìn token vào và 42 nghìn token ra; 0 bài `LOI`. Bộ nhớ đệm ở `ket_qua/llm_cache`.
+- Chuẩn để so: 109 tuyên bố tách tay của tập phát triển (66 dòng `data/tuyen_bo/thu.jsonl` và 43 dòng tập phát triển của `data/tuyen_bo/chinh.jsonl`; hai phần không chung bài nào), gộp ở `ket_qua/tach_tu_dong/phat_trien.jsonl`. Ghép một đối một trong cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa (`tach_tuyen_bo.ghep`).
+- Kết quả: máy tách 113 tuyên bố, ghép được 101. **Precision 89,4% (101/113), Recall 92,7% (101/109).** Theo chế độ: chỉ tên 81,8% / 81,8%; tên và thông số 91,2% / 95,4%. Theo LLM sinh bài: Gemini 93,9% / 92,0%; GPT-OSS 85,9% / 93,2%. Theo nhóm: điện thoại 88,1% / 92,2%; đồng hồ 87,5% / 100%; tai nghe 93,3% / 90,3%.
+- 12 tuyên bố máy tách mà không ghép được. 10 câu nằm ở bài mà tách tay không có tuyên bố nào cùng thuộc tính: 4 câu IP68 (iPhone 17, Xiaomi 15T), 1 câu "chống nước ở độ sâu 50m" và 1 câu "sạc 80% trong 45 phút" (Watch SE 3), 3 câu công suất sạc (30W, 40W, 120W), 1 câu "thu phóng 2x". 2 câu còn lại là sạc nhanh Buds3 Pro (xem dưới). Chưa xét câu nào trong 10 câu này là tách tay bỏ sót hay máy tách thừa. 8 câu tách tay máy bỏ sót: thời lượng xem video 30 giờ (iPhone 17), tổng 30 giờ kèm hộp sạc (Buds3 Pro), tần số quét 120Hz và pin 5500mAh (cùng một bài Xiaomi 15T), hai câu sạc nhanh Xiaomi 15T (20 phút, 15 phút), và 2 câu sạc nhanh Buds3 Pro.
+- Hai cặp sạc nhanh Buds3 Pro ("5 phút sạc để có thêm 2 giờ", "5 phút cho 1 giờ") là lỗi của phép so, không phải lỗi tách: máy tách đúng câu và giá trị (2 giờ, 1 giờ), nhưng `doc_gia_tri_tuyen_bo` đọc câu tách tay ra con số đầu tiên "5 phút" (0,083 giờ). Nếu tính hai cặp này là ghép thì Precision 91,2% (103/113), Recall 94,5% (103/109). Chưa sửa bộ đọc giá trị; số chính báo ở Chương 4 là 89,4% / 92,7%, kèm ghi chú này.
+- Chưa có "tỉ lệ cùng điều kiện" trong báo cáo vì cần kết quả hiểu điều kiện cho cả hai phía; kế hoạch Bước 29 không đòi số này.
+
 ## 16/12/2026 — Bước 32 (đóng 4 chỗ còn ngỏ của việc 32.5, trước khi khóa cấu hình)
 
 Người thực hiện bảo làm tiếp theo kế hoạch. Bốn chỗ còn ngỏ ghi ở mục việc 32.5 bên dưới được xử lý như sau.
