@@ -119,7 +119,7 @@
 
 - Người thực hiện bảo "Làm Bước 35". Chương 3 đã có nháp đủ mục từ 08/11, đồng bộ lần cuối 16/12 (Bước 28). Agent `architect` đối chiếu với mã ở tag `khoa-cau-hinh` và các thay đổi sau 16/12 (c940b34 Bước 32, a94cbc5 Bước 16, Bước 33); Claude kiểm lại và sửa câu gọi lại cho khớp `goi_json` (gọi lại cả khi dịch vụ báo JSON không hợp lệ).
 - Sửa: thêm đoạn "Bốn nhãn" ở 3.2 (T8.1 đòi định nghĩa nhãn); 3.4 chốt k = 5, tách âm tiết kèm Recall@k; 3.5.1 mô hình và tham số gọi; 3.5.3 ngoại lệ QT4 ("hộp sạc" trong cụm sạc qua hộp); 3.5.4 vùng dò dòng tiêu đề; 3.7 nguồn cụm từ Bước 16 và khóa cấu hình; 3.8.1–3.8.3 chỉnh theo `dieu_kien_tuyen_bo` và công tắc luật chung; 3.9 ghi chú QT5; 3.12 một câu về khóa cấu hình.
-- Còn để người thực hiện quyết: ví dụ QT5 ở 3.8.3 lấy từ OPPO Find X8, một mẫu tập kiểm tra (có từ bản 16/12); giữ kèm ghi nguồn gốc quy tắc hay thay bằng ví dụ tự đặt. Chú thích trong `chung.yaml` còn ghi "chọn ở Bước 33" nhưng tệp đã khóa nên không sửa.
+- Ví dụ QT5 ở 3.8.3 trước lấy từ OPPO Find X8, một mẫu tập kiểm tra (có từ bản 16/12). Người thực hiện chọn thay: nay là ví dụ giả định (điện thoại X, 5100mAh tiêu chuẩn, 5000mAh định mức), để chương phương pháp không dùng dữ liệu tập kiểm tra. Chú thích trong `chung.yaml` còn ghi "chọn ở Bước 33" nhưng tệp đã khóa nên không sửa.
 
 ## 17/12/2026 — Bước 34 (thử API với 3 quảng cáo thật)
 
