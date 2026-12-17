@@ -1,9 +1,12 @@
 {
   "buoc": 36,
-  "dot": "1 (P, B0, B3, P-ĐK, P-NN); đợt 2 (B1, B2, lượt đầu–cuối) chưa chạy, chờ người thực hiện đồng ý",
+  "dot": "Đã xong cả hai đợt: đợt 1 (P, B0, B3, P-ĐK, P-NN), đợt 2 (B1, B2, lượt đầu–cuối)",
   "tag_khoa": "khoa-cau-hinh",
   "commit_tag_khoa": "5f8aaa2097ade5e60c1103a1ed948c34afbdff0e",
-  "commit_khi_chay": "1b56366fef77da17faa7b137db580a7fc391b2b0",
+  "commit_khi_chay": {
+    "dot_1": "1b56366fef77da17faa7b137db580a7fc391b2b0",
+    "dot_2": "42be38e (merge PR #75; src, cấu hình, câu lệnh không đổi từ tag)"
+  },
   "ma_bam_tep_khoa": {
     "ket_qua/khoa_cau_hinh.json (blob đã commit)": "634913d34ce02b3607852213516e83b3d999e2d43b2f2323cf5546d42884f179"
   },
@@ -38,13 +41,20 @@
   ],
   "so_tuyen_bo": {
     "data/tuyen_bo/chinh.jsonl (phần kiểm tra)": 216,
-    "data/cap_toi_thieu.jsonl (phần kiểm tra)": 89
+    "data/cap_toi_thieu.jsonl (phần kiểm tra)": 89,
+    "dau_cuoi/tuyen_bo_tu_dong.jsonl (tách tự động)": 205
   },
   "thoi_diem": {
     "trich_xuat_p_bat_dau": "2026-12-17T08:59:19+07:00",
     "b0_bat_dau": "2026-12-17T10:02:10+07:00",
     "b0_xong": "2026-12-17T10:24:21+07:00",
-    "p_pdk_pnn_b3_offline": "2026-12-17 (sau khi trích xuất xong, không gọi LLM)"
+    "p_pdk_pnn_b3_offline": "2026-12-17 (sau khi trích xuất xong, không gọi LLM)",
+    "dot_2_b2_bat_dau": "2026-12-17T10:48:46+07:00",
+    "dot_2_b1_bat_dau": "2026-12-17T11:18:15+07:00",
+    "dot_2_tach_tu_dong_lan_1": "2026-12-17T11:46:07+07:00 (dừng vì lỗi mạng lúc 11:51)",
+    "dot_2_tach_tu_dong_lan_2": "2026-12-17T12:11:27+07:00",
+    "dot_2_dau_cuoi_trich_xuat_bat_dau": "2026-12-17T12:14:17+07:00",
+    "dot_2_xong": "2026-12-17T12:49:39+07:00"
   },
   "goi_llm": {
     "P (trích xuất, P-ĐK và P-NN dùng lại)": {
@@ -73,8 +83,98 @@
       "tu": "2026-12-17T03:02:18.985109+00:00",
       "den": "2026-12-17T03:24:20.641856+00:00"
     },
+    "B2": {
+      "chinh": {
+        "so_dong": 216,
+        "theo_trang_thai": {
+          "success": 187,
+          "cache_hit": 29
+        },
+        "token_vao": 2914937,
+        "token_ra": 135169,
+        "uoc_usd": 0.518,
+        "tu": "2026-12-17T03:48:55.518736+00:00",
+        "den": "2026-12-17T04:08:36.516309+00:00"
+      },
+      "cap_toi_thieu": {
+        "so_dong": 89,
+        "theo_trang_thai": {
+          "success": 89
+        },
+        "token_vao": 1396767,
+        "token_ra": 76642,
+        "uoc_usd": 0.256,
+        "tu": "2026-12-17T04:08:44.911418+00:00",
+        "den": "2026-12-17T04:18:14.621513+00:00"
+      }
+    },
+    "B1": {
+      "chinh": {
+        "so_dong": 215,
+        "theo_trang_thai": {
+          "success": 186,
+          "cache_hit": 29
+        },
+        "token_vao": 2885747,
+        "token_ra": 124092,
+        "uoc_usd": 0.507,
+        "tu": "2026-12-17T04:18:37.694155+00:00",
+        "den": "2026-12-17T04:36:54.963621+00:00"
+      },
+      "cap_toi_thieu": {
+        "so_dong": 89,
+        "theo_trang_thai": {
+          "success": 89
+        },
+        "token_vao": 1380522,
+        "token_ra": 66169,
+        "uoc_usd": 0.247,
+        "tu": "2026-12-17T04:37:12.125437+00:00",
+        "den": "2026-12-17T04:46:06.545696+00:00"
+      }
+    },
+    "tach_tu_dong": {
+      "lan_1_dung_vi_mang": {
+        "so_dong": 44,
+        "theo_trang_thai": {
+          "success": 40,
+          "api_error": 4
+        },
+        "token_vao": 56891,
+        "token_ra": 53522,
+        "uoc_usd": 0.041,
+        "tu": "2026-12-17T04:46:15.394044+00:00",
+        "den": "2026-12-17T04:51:21.148474+00:00"
+      },
+      "lan_2_chay_tiep": {
+        "so_dong": 64,
+        "theo_trang_thai": {
+          "cache_hit": 40,
+          "success": 24
+        },
+        "token_vao": 32916,
+        "token_ra": 26615,
+        "uoc_usd": 0.021,
+        "tu": "2026-12-17T05:11:32.493253+00:00",
+        "den": "2026-12-17T05:14:16.073073+00:00"
+      }
+    },
+    "dau_cuoi (P trích xuất trên tuyên bố tách tự động)": {
+      "so_dong": 220,
+      "theo_trang_thai": {
+        "success": 167,
+        "cache_hit": 38,
+        "api_error": 15
+      },
+      "token_vao": 898017,
+      "token_ra": 797024,
+      "uoc_usd": 0.613,
+      "tu": "2026-12-17T05:14:32.551113+00:00",
+      "den": "2026-12-17T05:49:34.005117+00:00"
+    },
+    "uoc_usd_dot_2": 2.203,
     "gia_dung_de_uoc": "0.15 USD/1M token vào, 0.6 USD/1M token ra",
-    "ghi_chu": "cache_hit là tuyên bố trùng câu lệnh trong cùng lượt (trùng chữ và cùng đoạn) và 6 lượt của lần chạy bị dừng; api_error là lần gọi đầu rỗng, đã gọi lại với trần gấp đôi."
+    "ghi_chu": "Đợt 1: cache_hit là tuyên bố trùng câu lệnh trong cùng lượt (trùng chữ và cùng đoạn) và 6 lượt của lần chạy bị dừng; api_error là lần gọi đầu rỗng, đã gọi lại với trần gấp đôi. Đợt 2: cache_hit của B1, B2 là câu lệnh trùng trong cùng lượt; 40 cache_hit đầu của lần 2 tách tự động là 40 bài đã tách xong ở lần 1; api_error của lần 1 tách tự động là lỗi mạng (network_or_timeout). Lát dòng ket_qua/llm_calls.jsonl: B0 [1565:1870], B2 [1870:2175], B1 [2175:2479] (thiếu tb-00300 vì trích xuất LOI), tách tự động [2479:]."
   },
   "dau_ra_he_thong": {
     "ket_qua/kiem_tra/b0/b0_cap_toi_thieu_gpt-oss_120b.jsonl": {
@@ -95,6 +195,47 @@
       },
       "sha256": "41ad5f8766969c7b144da1dcd871a8a2699e855e62337be2ceec14aca81c398a"
     },
+    "ket_qua/kiem_tra/b1/b1_cap_toi_thieu_gpt-oss_120b_k5_am_tiet_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "SAI": 26,
+        "LECH": 35,
+        "CHUA_DU": 15,
+        "DUNG": 13
+      },
+      "sha256": "abbadbf561e37db40b26bc75ae3351633e994a1689830f6c092244f24ba9fc32"
+    },
+    "ket_qua/kiem_tra/b1/b1_chinh_gpt-oss_120b_k5_am_tiet_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 138,
+        "CHUA_DU": 25,
+        "LECH": 36,
+        "SAI": 16,
+        "LOI": 1
+      },
+      "sha256": "bd2484155844ca69d6f42ea45373273852bef7d1ae137571c7926e35b637ebfd"
+    },
+    "ket_qua/kiem_tra/b2/b2_cap_toi_thieu_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "SAI": 34,
+        "LECH": 40,
+        "CHUA_DU": 6,
+        "DUNG": 9
+      },
+      "sha256": "84117c598d82131ad8bee2a58d78abaa63bf9534f9299ccd4f5396b25ba0107a"
+    },
+    "ket_qua/kiem_tra/b2/b2_chinh_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 159,
+        "LECH": 23,
+        "SAI": 22,
+        "CHUA_DU": 12
+      },
+      "sha256": "1fa1c05696154a8fce1c0d117e3603d854953553e6e590bd959d417adf9b6152"
+    },
     "ket_qua/kiem_tra/b3/b3_tc-infoxlm-viwikifc_ghep_kiem_tra_cap_toi_thieu.jsonl": {
       "so_ban_ghi": 89,
       "nhan": {
@@ -112,6 +253,16 @@
         "CHUA_DU": 18
       },
       "sha256": "3eaf6f9b7e29d9fe2ca6147ff63b7f15647343a415bbb73be250b9743faa811c"
+    },
+    "ket_qua/kiem_tra/dau_cuoi/p/P_tuyen_bo_tu_dong_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 205,
+      "nhan": {
+        "DUNG": 31,
+        "CHUA_DU": 128,
+        "LECH": 38,
+        "SAI": 8
+      },
+      "sha256": "feb77ad1c1d736ac612dcadc624cdb9a5a501af0272ea55e927e0ee20679f7ed"
     },
     "ket_qua/kiem_tra/p/P_cap_toi_thieu_gpt-oss_120b_k5_am_tiet.jsonl": {
       "so_ban_ghi": 89,
@@ -177,6 +328,12 @@
     }
   },
   "trich_xuat": {
+    "ket_qua/kiem_tra/dau_cuoi/trich_xuat/tuyen_bo_tu_dong_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 205,
+      "so_loi": 0,
+      "sha256": "c61853b25ff791a9f19f8bbab336be3954338f3f9d7f766292f4d29d3b94311d",
+      "loi": {}
+    },
     "ket_qua/kiem_tra/trich_xuat/cap_toi_thieu_gpt-oss_120b_k5_am_tiet.jsonl": {
       "so_ban_ghi": 89,
       "so_loi": 0,
@@ -206,11 +363,28 @@
       }
     }
   },
+  "tach_tu_dong_va_dau_cuoi": {
+    "ket_qua/kiem_tra/tach_tu_dong/tach_chinh_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 205,
+      "sha256": "89a3370343a2bce4eca77cba1ce99395d6ec541bf6a59989b874981f93c7efc0"
+    },
+    "ket_qua/kiem_tra/tach_tu_dong/tach_chinh_gpt-oss_120b_bai.jsonl": {
+      "so_ban_ghi": 64,
+      "sha256": "ce060f9db0a7f1f11dc57da277e1dc66f3e25fd919abc7258b39bd6487895f77",
+      "so_bai_loi": 0
+    },
+    "ket_qua/kiem_tra/dau_cuoi/tuyen_bo_tu_dong.jsonl": {
+      "so_ban_ghi": 205,
+      "sha256": "026dae1349f819bd4f0aa6abdcda521edaf20b58485ba56609612605398ba9c3"
+    }
+  },
   "su_co": [
     "Lần chạy đầu không gọi LLM: script chặn tập kiểm tra khi thiếu cờ --cho-phep-tap-kiem-tra; xóa đầu ra rỗng, chạy lại có cờ.",
     "Lần thứ hai bị dừng sau 6 lượt gọi vì script chạy P-NN bằng chay_trich_xuat ở thư mục riêng (sẽ gọi LLM lại). Đổi sang tính P-NN offline bằng scripts/xu_ly_lai.py --khong-neo-nguon từ tra_ve_tho đã lưu (0 lượt gọi).",
     "tb-00300: hai lần gọi trích xuất đều rỗng (empty_blocked_or_incomplete_response); giữ LOI theo mục 3.5.1, không gọi lại.",
     "scripts/xu_ly_lai.py: với P-NN, đổi cờ neo_nguon, kiem_day_du của bản ghi LOI sang False để chay_p.py nhận tệp (bản ghi vẫn ra LOI). Tệp này không thuộc phần khóa; không đổi src, cấu hình hay câu lệnh.",
-    "scripts/chay_b3.py: thêm --tap-kiem-tra <tệp> (cần cờ cho phép) để chạy B3 trên phần kiểm tra; giữ mô hình, cách ghép, k đã khóa."
+    "scripts/chay_b3.py: thêm --tap-kiem-tra <tệp> (cần cờ cho phép) để chạy B3 trên phần kiểm tra; giữ mô hình, cách ghép, k đã khóa.",
+    "Đợt 2, B1 trên tuyên bố thường: tb-00300 ra LOI vì trích xuất đợt 1 của câu này đã LOI; giữ nguyên.",
+    "Đợt 2, tách tự động lần 1 (11:46 17/12) dừng sau 40 bài vì lỗi mạng (network_or_timeout: một lỗi đã gọi lại được, rồi bài thứ 41 hỏng cả 3 lần gọi), chưa ghi đầu ra. Lần 2 (12:11) chạy lại đúng lệnh và cấu hình: 40 bài lấy từ bộ nhớ đệm, các bài còn lại gọi mới (lenh_chay/chay_dot2_tiep.sh, log chay_dot2_tiep.log)."
   ]
 }
