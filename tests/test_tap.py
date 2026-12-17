@@ -269,3 +269,19 @@ def test_xu_ly_lai_co_cho_phep_giu_tap_kiem_tra(trich_xuat, tmp_path, capsys):
                            "--cho-phep-tap-kiem-tra"]) == 0
     assert len(doc(ra)) == 4
     assert "Bỏ " not in capsys.readouterr().err
+
+
+def test_xu_ly_lai_p_nn_doi_co_ca_ban_ghi_loi_roi_chay_p_ra_loi(trich_xuat, tmp_path):
+    # Bản ghi lỗi gọi LLM (không có tra_ve_tho) phải cùng cờ False với phần còn lại, để chay_p.py chạy được; P vẫn trả LOI.
+    ds = doc(trich_xuat)
+    ds[0] = {**ds[0], "tra_ve_tho": None, "loi": "llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response"}
+    vao = tmp_path / "co_loi.jsonl"
+    vao.write_text("".join(json.dumps(b, ensure_ascii=False) + "\n" for b in ds), encoding="utf-8")
+    ra = tmp_path / "p_nn.jsonl"
+    assert xu_ly_lai.main(["--trich-xuat", str(vao), "--ra", str(ra), "--khong-neo-nguon", "--thu-muc-cache", str(tmp_path / "cache"),
+                           "--cho-phep-tap-kiem-tra"]) == 0
+    lai = doc(ra)
+    assert {(b["neo_nguon"], b["kiem_day_du"]) for b in lai} == {(False, False)}
+    assert chay_p.main(["--trich-xuat", str(ra), "--thu-muc-ra", str(tmp_path / "p"), "--cho-phep-tap-kiem-tra"]) == 0
+    kq = {b["id"]: b for b in doc(next((tmp_path / "p").glob("P*.jsonl")))}
+    assert kq[ds[0]["id"]]["nhan"] == "LOI"

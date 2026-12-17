@@ -115,6 +115,16 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 36 (chạy tập kiểm tra, đợt 1)
+
+- Người thực hiện thấy ước 4–5 USD cho cả bước là nhiều, nên chia hai đợt và chỉ đồng ý "Chạy đợt 1": P, B0, B3, P−ĐK, P−NN, ước 1–1,5 USD. Đợt 2 (B1, B2, lượt đầu–cuối, khoảng 3 USD) chờ đồng ý sau khi biết chi phí thật. Người thực hiện không muốn chạy thử bằng LLM giả hay thử 10 câu trước ("làm như cũ").
+- Trước khi chạy: tag `khoa-cau-hinh` trên GitHub trỏ 5f8aaa2; mã băm `data/nhan/chinh_kiem_tra.jsonl`, `data/tuyen_bo/chinh.jsonl`, `data/cap_toi_thieu.jsonl` khớp tệp khóa; `src`, cấu hình, hướng dẫn gán nhãn không đổi từ tag.
+- Chạy trên 216 tuyên bố thường và 89 cặp tối thiểu của 8 mẫu kiểm tra: trích xuất P (gpt-oss:120b, k = 5, tách âm tiết) và B0 qua Ollama Cloud; P, P−ĐK, P−NN tính offline từ trích xuất; B3 (tc-infoxlm-viwikifc, ghép, k = 5) trên CPU. Đầu ra ở `ket_qua/kiem_tra/`, kèm `manifest.json`.
+- Sự cố: lần đầu script chặn tập kiểm tra vì thiếu cờ `--cho-phep-tap-kiem-tra` (0 lượt gọi). Lần hai dừng sau 6 lượt vì script chạy P−NN bằng `chay_trich_xuat` ở thư mục riêng, sẽ gọi LLM lại; đổi sang `xu_ly_lai.py --khong-neo-nguon` (0 lượt). tb-00300: hai lần gọi trích xuất đều rỗng, giữ LOI theo mục 3.5.1.
+- Sửa script ngoài phần khóa (kèm test): `xu_ly_lai.py` đổi cờ của bản ghi LOI khi làm P−NN để `chay_p.py` nhận tệp (bản ghi vẫn ra LOI); `chay_b3.py` thêm `--tap-kiem-tra`. Không đổi `src`, cấu hình hay câu lệnh.
+- Chi phí: P 302 lượt gọi thật (26 lần gọi lại), 1,52 triệu token vào, 1,36 triệu ra; B0 276 lượt, 0,42 triệu vào, 0,13 triệu ra. Ước khoảng 1,2 USD (0,15 và 0,60 USD mỗi triệu token vào, ra).
+- Quan sát trước khi so nhãn: P ra Chưa đủ thông tin 144/216 tuyên bố thường; 100 ca dừng ở D1a, phần lớn vì cụm điều kiện chưa có trong cấu hình ("phát video", "độ sâu 50 m; trong 10 phút", "tần số làm mới"...). Trên tập phát triển D1a chỉ 9/109. Đúng hướng dự đoán ghi trước ở Bước 8 (độ bao phủ thấp hơn với mẫu ngoài tập phát triển). Không sửa cấu hình theo tập kiểm tra; báo độ bao phủ ở Bước 37.
+
 ## 17/12/2026 — Bước 35 (đồng bộ Chương 3 với cấu hình đã khóa)
 
 - Người thực hiện bảo "Làm Bước 35". Chương 3 đã có nháp đủ mục từ 08/11, đồng bộ lần cuối 16/12 (Bước 28). Agent `architect` đối chiếu với mã ở tag `khoa-cau-hinh` và các thay đổi sau 16/12 (c940b34 Bước 32, a94cbc5 Bước 16, Bước 33); Claude kiểm lại và sửa câu gọi lại cho khớp `goi_json` (gọi lại cả khi dịch vụ báo JSON không hợp lệ).
