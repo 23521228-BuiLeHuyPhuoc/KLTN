@@ -115,6 +115,16 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 36 (chạy tập kiểm tra, đợt 2)
+
+- Người thực hiện đồng ý "Chạy đợt 2": B1, B2 và lượt đầu–cuối, ước khoảng 3 USD. `src`, cấu hình và câu lệnh không đổi từ tag `khoa-cau-hinh` (manifest kiểm lại).
+- B2 và B1 chạy trên 216 tuyên bố thường và 89 cặp tối thiểu của 8 mẫu kiểm tra (gpt-oss:120b qua Ollama Cloud; B1 dùng trích xuất của P ở đợt 1). B1 ra LOI ở tb-00300 vì trích xuất đợt 1 của câu này đã LOI; giữ nguyên.
+- Lượt đầu–cuối: tách tự động 64 bài quảng cáo, 0 bài LOI, ra 205 tuyên bố (mã `td-00001` đến `td-00205`). So với 216 câu tách tay: ghép 185, Precision 90,2%, Recall 85,6% (tập phát triển: 89,4% và 92,7%). Sau đó P trích xuất (k = 5, tách âm tiết, 0 LOI) rồi `chay_p.py`. Đầu ra ở `ket_qua/kiem_tra/tach_tu_dong/` và `ket_qua/kiem_tra/dau_cuoi/`.
+- Sự cố: bước tách tự động lần 1 (11:46) dừng sau 40 bài vì lỗi mạng (`network_or_timeout`), chưa ghi đầu ra. Phiên Claude mới (tài khoản mới) chạy lại đúng lệnh lúc 12:11 bằng `ket_qua/kiem_tra/lenh_chay/chay_dot2_tiep.sh`: 40 bài lấy từ bộ nhớ đệm, 24 bài gọi mới. Đây là chạy tiếp sau lỗi kỹ thuật, không phải chạy lại tập kiểm tra.
+- Chi phí đợt 2 (0,15 và 0,60 USD mỗi triệu token vào, ra): B2 0,77; B1 0,75; tách tự động 0,06; P trích xuất cho lượt đầu–cuối 0,61; tổng khoảng 2,20 USD. Cả Bước 36 khoảng 3,39 USD (đợt 1 khoảng 1,19).
+- Quan sát trước khi so nhãn: trên 205 tuyên bố tự động, P ra Chưa đủ thông tin 128, trong đó 98 ca dừng ở D1a (15 ca trích xuất thất bại, phần lớn còn lại vì cụm điều kiện lạ), cùng xu hướng với đợt 1 (144/216). Dòng "tỉ lệ thuộc tính khớp tách tay 0/205" trong thống kê trích xuất không có nghĩa: tuyên bố tự động không có trường `thuoc_tinh` để so; việc ghép tuyên bố tự động với tách tay làm ở Bước 37.
+- Đủ đầu ra của 7 hệ thống và lượt đầu–cuối, nên đóng Bước 36. `ket_qua/kiem_tra/manifest.json` ghi lại cả hai đợt (`scripts/ghi_manifest_kiem_tra.py`).
+
 ## 17/12/2026 — Bước 36 (chạy tập kiểm tra, đợt 1)
 
 - Người thực hiện thấy ước 4–5 USD cho cả bước là nhiều, nên chia hai đợt và chỉ đồng ý "Chạy đợt 1": P, B0, B3, P−ĐK, P−NN, ước 1–1,5 USD. Đợt 2 (B1, B2, lượt đầu–cuối, khoảng 3 USD) chờ đồng ý sau khi biết chi phí thật. Người thực hiện không muốn chạy thử bằng LLM giả hay thử 10 câu trước ("làm như cũ").

@@ -60,7 +60,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Tháng 12/2026**
 
-- [ ] [Bước 36](#b36) · 02/12 · Chạy tập kiểm tra một lần
+- [x] [Bước 36](#b36) · 02/12 · Chạy tập kiểm tra một lần
 - [ ] [Bước 37](#b37) · 03/12 – 04/12 · Tính chỉ số, khoảng tin cậy, kiểm định
 - [ ] [Bước 38](#b38) · 05/12 – 06/12 · Phân tích lỗi theo nguồn gốc
 - [ ] [Bước 39](#b39) · 07/12 – 08/12 · Kết luận giả thuyết, viết phần kết quả
@@ -949,10 +949,10 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 **Việc cần làm**
 
 - [x] Kiểm tag `khoa-cau-hinh` đã có trên GitHub và mã băm nhãn tập kiểm tra khớp với `khoa_cau_hinh.md`. *(17/12: tag trỏ 5f8aaa2; mã băm khớp; `src`, cấu hình, hướng dẫn không đổi từ tag.)*
-- [ ] Chạy P, B0–B3, P−ĐK, P−NN trên tuyên bố thường và tập cặp tối thiểu của tập kiểm tra. *(17/12, đợt 1 xong: P, B0, B3, P−ĐK, P−NN trên 216 tuyên bố thường và 89 cặp. Còn B1, B2 (đợt 2, chờ người thực hiện đồng ý chi phí).)*
-- [ ] Chạy thêm một lượt **đầu–cuối** (tách tuyên bố tự động rồi kiểm chứng) trên quảng cáo của tập kiểm tra.
-- [ ] Ghi `manifest.json`: tag khóa, mã băm cấu hình, thời điểm chạy, số tuyên bố. *(17/12: đã ghi cho đợt 1; cập nhật sau đợt 2.)*
-- [ ] Nếu chương trình lỗi giữa chừng thì chạy lại phần lỗi với đúng cấu hình đã khóa và ghi vào nhật ký. *(17/12: không có lần chạy hỏng giữa chừng; tb-00300 hai lần gọi trích xuất đều rỗng nên giữ LOI theo mục 3.5.1, ghi ở nhật ký và manifest.)*
+- [x] Chạy P, B0–B3, P−ĐK, P−NN trên tuyên bố thường và tập cặp tối thiểu của tập kiểm tra. *(17/12, đợt 1: P, B0, B3, P−ĐK, P−NN trên 216 tuyên bố thường và 89 cặp. Đợt 2: B1, B2 trên cùng 216 + 89 câu; B1 ra LOI ở tb-00300 vì trích xuất đợt 1 của câu này đã LOI.)*
+- [x] Chạy thêm một lượt **đầu–cuối** (tách tuyên bố tự động rồi kiểm chứng) trên quảng cáo của tập kiểm tra. *(17/12, đợt 2: tách 64 bài, 0 bài LOI, ra 205 tuyên bố; so với 216 câu tách tay: Precision 90,2%, Recall 85,6%. P trích xuất 0 LOI; nhãn P: Chưa đủ thông tin 128, Lệch 38, Đúng 31, Sai 8.)*
+- [x] Ghi `manifest.json`: tag khóa, mã băm cấu hình, thời điểm chạy, số tuyên bố. *(17/12: ghi đủ cả hai đợt bằng `scripts/ghi_manifest_kiem_tra.py`, gồm thống kê gọi LLM từng hệ.)*
+- [x] Nếu chương trình lỗi giữa chừng thì chạy lại phần lỗi với đúng cấu hình đã khóa và ghi vào nhật ký. *(17/12: đợt 1 không có lần chạy hỏng giữa chừng; tb-00300 hai lần gọi trích xuất đều rỗng nên giữ LOI theo mục 3.5.1. Đợt 2: bước tách tự động dừng vì lỗi mạng lúc 11:46, chạy lại đúng lệnh lúc 12:11, 40 bài đã tách lấy từ bộ nhớ đệm. Ghi ở nhật ký và manifest.)*
 
 **Làm ra:** `ket_qua/kiem_tra/*.jsonl`, `ket_qua/kiem_tra/manifest.json`.
 
