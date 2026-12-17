@@ -1,0 +1,7 @@
+gia_thuyet,muc,dat,chi_tiet,he_thieu
+H1,theo_phat_bieu,khong_dat,"FAR B0=0.268293; FAR B1=0.109756; FAR B2=0.073171; FAR B3=0.54878; FAR P=0.012195; đối chứng Recall Đúng cao nhất B0: 1.0, P: 0.285714",
+H1,y_nghia_thong_ke,khong_dat,"p_holm B0=1.7e-05 (b=1, c=22); p_holm B1=0.015625 (b=0, c=8); p_holm B2=0.125 (b=1, c=6); p_holm B3=0.0 (b=1, c=45); hiệu Recall Đúng P-B0: -0.714286 [-1.0, -0.28539]",
+H2,theo_phat_bieu,khong_dat,F1 Lệch P=0.380952; B1=0.729412; B2=0.777778,
+H2,y_nghia_thong_ke,khong_dat,"hiệu F1 Lệch P-B1: -0.348459 [-0.501243, -0.194795]; hiệu F1 Lệch P-B2: -0.396825 [-0.56315, -0.234885]",
+H3,theo_phat_bieu,khong_dat,"FAR P=0.012195, P-NN=0.012195; F1 Lệch P=0.380952, P-NN=0.333333",
+H3,y_nghia_thong_ke,khong_dat,"McNemar p=1.0 (b=0, c=0); hiệu F1 Lệch P-P-NN: 0.047619 [-0.051157, 0.152942]",

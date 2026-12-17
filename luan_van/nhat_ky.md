@@ -115,6 +115,13 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 37 (độ nhạy theo cách hiểu của người đọc)
+
+- Người thực hiện đồng ý làm nốt phần độ nhạy. Claude đề xuất nhãn, người thực hiện chọn trong hộp thoại: 2 câu OPPO "độ sáng tối đa 4500 nits" (hãng đo ở 1% màn hình) thành Chưa đủ thông tin; 5 câu zoom 100x/120x thành Đúng khi hiểu là zoom kỹ thuật số; giữ 3 câu AirPods 4, biến thể 6000 nits và 21 câu pin đồng hồ. 2 câu Xiaomi Watch S4 "độ sáng cực đại 2.200 nit" người thực hiện chưa chắc ("không biết rõ"), nên giữ Đúng ở bản chính và tính thêm hai bản Lệch, Chưa đủ thông tin.
+- Chế độ nguồn điện thấp không đổi nhãn nào: trang Xiaomi Watch S4 và Galaxy Watch8 không ghi số giờ ở chế độ tiết kiệm pin. P chạy lại cũng không đổi.
+- `scripts/do_nhay_mac_dinh.py` chạy lại bộ quyết định với cấu hình đổi trong bộ nhớ, không gọi LLM, không sửa tệp cấu hình đã khóa. Bản chạy với cấu hình gốc ra giống từng byte kết quả Bước 36. Lệnh chạy cả phần: `bash ket_qua/kiem_tra/lenh_chay/do_nhay.sh`.
+- Kết quả: ở mọi bản, P vẫn có FAR thấp nhất (1/53 tới 1/61) và Macro-F1 thấp nhất (0,278 tới 0,291), B2 cao nhất. H1–H3 trên câu thường vẫn không đạt. Riêng tập cặp tối thiểu, bản zoom kỹ thuật số, H3 đạt theo phát biểu nhờ đúng 1 biến thể, McNemar p = 1,0.
+
 ## 17/12/2026 — Bước 37 (tính chỉ số trên tập kiểm tra)
 
 - Người thực hiện bảo "Làm Bước 37". Mã băm 7 tệp niêm phong khớp tệp khóa trước khi tính. Chạy `bash ket_qua/kiem_tra/lenh_chay/danh_gia.sh` (không gọi LLM): `danh_gia_he.py` cho 216 tuyên bố thường và 89 cặp tối thiểu, bootstrap 1000 vòng theo cụm `ma_qc`, seed 2026. Số liệu và quan sát ở `ket_qua/kiem_tra/ket_qua_buoc37.md`.

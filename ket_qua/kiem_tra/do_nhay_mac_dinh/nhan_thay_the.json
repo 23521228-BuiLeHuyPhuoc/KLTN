@@ -1,0 +1,32 @@
+{
+  "buoc": 37,
+  "ngay": "2026-12-17",
+  "nguon_quyet_dinh": "Người thực hiện chọn trong hộp thoại ngày 17/12/2026; Claude đề xuất phương án, không tự gán.",
+  "bien_the": {
+    "nguoi_doc": {
+      "mo_ta": "Nhóm chep_nhan (QĐ15) chấm theo cách người đọc thường hiểu (hướng dẫn mục 5). 2 câu OPPO 'độ sáng tối đa 4500 nits' (hãng đo ở 1% APL): người thực hiện chọn Chưa đủ thông tin. Giữ nguyên: 2 câu Xiaomi Watch S4 'độ sáng cực đại 2.200 nit' (người thực hiện chưa chắc, tính thêm hai bản dưới), 3 câu AirPods 4 'thời gian nghe' (người đọc hiểu là nghe nhạc, đúng phép đo của hãng), biến thể ct-00157-doi_gia_tri 6000 nits (vẫn Sai vì cao hơn mọi số hãng ghi).",
+      "he": "goc",
+      "doi": {"tb-00157": "CHUA_DU", "tb-00167": "CHUA_DU"}
+    },
+    "nguoi_doc_dong_ho_lech": {
+      "mo_ta": "Như nguoi_doc, thêm 2 câu Xiaomi Watch S4 'độ sáng cực đại 2.200 nit' thành Lệch. Người thực hiện chưa chắc; bản này chỉ để xem kết quả có phụ thuộc vào 2 câu này không.",
+      "he": "goc",
+      "doi": {"tb-00157": "CHUA_DU", "tb-00167": "CHUA_DU", "tb-00135": "LECH", "tb-00140": "LECH"}
+    },
+    "nguoi_doc_dong_ho_chua_du": {
+      "mo_ta": "Như nguoi_doc, thêm 2 câu Xiaomi Watch S4 'độ sáng cực đại 2.200 nit' thành Chưa đủ thông tin (cùng cách chọn với 2 câu OPPO).",
+      "he": "goc",
+      "doi": {"tb-00157": "CHUA_DU", "tb-00167": "CHUA_DU", "tb-00135": "CHUA_DU", "tb-00140": "CHUA_DU"}
+    },
+    "ky_thuat_so": {
+      "mo_ta": "Zoom không nêu loại hiểu là zoom kỹ thuật số (khảo sát Bước 10, Q12, 6/10). Người thực hiện chọn: 4 câu và 1 biến thể 'zoom 100x/120x' từ Lệch thành Đúng. P, P-DK, P-NN chạy lại bộ quyết định với loai_zoom = ky_thuat_so; B0-B3 không dùng cấu hình nên giữ đầu ra.",
+      "he": "ky_thuat_so",
+      "doi": {"tb-00164": "DUNG", "tb-00190": "DUNG", "tb-00203": "DUNG", "tb-00214": "DUNG", "ct-00201-bo_dieu_kien": "DUNG"}
+    },
+    "nguon_thap": {
+      "mo_ta": "Đồng hồ không nêu chế độ nguồn hiểu là chế độ nguồn điện thấp (khảo sát Bước 10, Q06, 6/10). Không nhãn nào đổi: trang Xiaomi Watch S4 và Galaxy Watch8 không ghi số giờ ở chế độ tiết kiệm pin (21 câu có mac_dinh=che_do_nguon, người thực hiện đồng ý giữ). P, P-DK, P-NN chạy lại cũng không đổi nhãn nào, nên kết quả trùng bản chính.",
+      "he": "nguon_thap",
+      "doi": {}
+    }
+  }
+}

@@ -164,9 +164,23 @@ Khi không có thông số trong yêu cầu, LLM sinh quảng cáo hay bịa con
   + Như vậy kết luận về Macro-F1 phụ thuộc mạnh vào giả định cách hiểu mặc định của tệp cấu hình.
 - **Đổi nhóm `ngoai_bang`** (4 nhãn): gần như không đổi.
 - **Bỏ 37 ca D1b của P:** FAR của P 1/37, Recall Đúng 37/142 (26,1%). Không có ca `mau_thuan_khop_ca_hai`.
-- **Còn mở, cần người thực hiện quyết:**
-  + Nhóm `chep_nhan` (QĐ15): 7 câu thường và 1 biến thể. Cần gán lại theo mặc định của người đọc ở mục 5 của hướng dẫn. Đây là việc gán nhãn nên không tự làm.
-  + Hai mặc định thay thế theo khảo sát Bước 10: đồng hồ dùng chế độ nguồn điện thấp (14 câu có khóa `che_do_nguon`), zoom kỹ thuật số (4 câu có khóa `loai_zoom`). Cần chạy lại bộ quyết định offline với cấu hình thay thế, không gọi LLM.
+- **Chấm theo cách người đọc hiểu và hai mặc định thay thế** (17/12, `bash ket_qua/kiem_tra/lenh_chay/do_nhay.sh`, bảng `bang/do_nhay_nguoi_doc.csv`). Nhãn thay thế do người thực hiện chọn trong hộp thoại, Claude chỉ đề xuất phương án; quyết định ghi ở `do_nhay_mac_dinh/nhan_thay_the.json`.
+  + Nhóm `chep_nhan` (7 câu thường, 1 biến thể): 2 câu OPPO "độ sáng tối đa 4500 nits" (hãng đo ở 1% màn hình) đổi từ Đúng thành Chưa đủ thông tin. Giữ nguyên 3 câu AirPods 4 "thời gian nghe" (người đọc hiểu là nghe nhạc, đúng phép đo của hãng) và biến thể 6000 nits (vẫn Sai vì cao hơn mọi số hãng ghi). 2 câu Xiaomi Watch S4 "độ sáng cực đại 2.200 nit": người thực hiện chưa chắc, nên bản chính giữ Đúng, tính thêm hai bản Lệch và Chưa đủ thông tin.
+  + Zoom kỹ thuật số: 4 câu và 1 biến thể "zoom 100x/120x" đổi từ Lệch thành Đúng. P, P−ĐK, P−NN chạy lại bộ quyết định với `loai_zoom = ky_thuat_so` (`scripts/do_nhay_mac_dinh.py`, không gọi LLM, không sửa tệp cấu hình; bản chạy với cấu hình gốc ra giống từng byte kết quả Bước 36). P đổi 4 nhãn, P−NN đổi 7. B0–B3 không dùng cấu hình nên giữ đầu ra.
+  + Chế độ nguồn điện thấp: không nhãn nào đổi, ở cả nhãn chuẩn lẫn đầu ra của P. Trang Xiaomi Watch S4 và Galaxy Watch8 không ghi số giờ ở chế độ tiết kiệm pin, nên 21 câu có `mac_dinh=che_do_nguon` cho cùng kết quả với cách hiểu nào cũng vậy. Người thực hiện đồng ý giữ.
+
+| Bản (216 câu thường) | FAR của P | Macro-F1 của P | FAR của B2 | Macro-F1 của B2 | Macro-F1 cao nhất |
+|---|---|---|---|---|---|
+| Chính thức | 1/57 | 0,278 | 15/57 | 0,591 | B2 |
+| Người đọc (`chep_nhan`) | 1/59 | 0,285 | 17/59 | 0,583 | B2 |
+| Như trên, đồng hồ thành Lệch | 1/61 | 0,285 | 19/61 | 0,578 | B2 |
+| Như trên, đồng hồ thành Chưa đủ | 1/61 | 0,291 | 19/61 | 0,576 | B2 |
+| Zoom kỹ thuật số | 1/53 | 0,281 | 13/53 | 0,600 | B2 |
+| Chế độ nguồn điện thấp | 1/57 | 0,278 | 15/57 | 0,591 | B2 |
+
+  + Kết luận không đổi: ở mọi bản, P có FAR thấp nhất và Macro-F1 thấp nhất; H1, H2, H3 trên 216 câu thường đều không đạt.
+  + Một chỗ đổi trên tập cặp tối thiểu, bản zoom kỹ thuật số: H3 "theo phát biểu" thành đạt, vì P−NN chấp nhận nhầm thêm 1 biến thể (FAR 2/81 so với 1/81 của P). Mức ý nghĩa thống kê vẫn không đạt (McNemar p = 1,0). Chỗ đổi này chỉ dựa trên 1 câu.
+  + Khác với phép đổi mọi `mac_dinh` ở trên (144 nhãn), các phép này chỉ đổi 0–5 nhãn, nên không làm đảo thứ hạng.
 
 ## 10. Hình
 
