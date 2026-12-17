@@ -18,6 +18,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.ticker import FuncFormatter, ScalarFormatter  # noqa: E402
 
 matplotlib.rcParams["font.family"] = ["DejaVu Sans"]
 DPI = 200
@@ -38,7 +39,16 @@ def so(x):
     return None if x is None or x == "" else float(x)
 
 
+def dau_phay(v, _vi_tri=None):
+    """Nhãn số trên trục theo cách viết tiếng Việt: 0,2 thay cho 0.2."""
+    return f"{v:g}".replace(".", ",")
+
+
 def luu(fig, ra, ten):
+    # Trục số (không phải trục chữ của bảng nhầm lẫn) ghi số thập phân bằng dấu phẩy.
+    for ax in fig.axes:
+        if isinstance(ax.yaxis.get_major_formatter(), ScalarFormatter):
+            ax.yaxis.set_major_formatter(FuncFormatter(dau_phay))
     ra.mkdir(parents=True, exist_ok=True)
     duong = ra / ten
     fig.savefig(duong, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.1)

@@ -115,6 +115,17 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 37 (tính chỉ số trên tập kiểm tra)
+
+- Người thực hiện bảo "Làm Bước 37". Mã băm 7 tệp niêm phong khớp tệp khóa trước khi tính. Chạy `bash ket_qua/kiem_tra/lenh_chay/danh_gia.sh` (không gọi LLM): `danh_gia_he.py` cho 216 tuyên bố thường và 89 cặp tối thiểu, bootstrap 1000 vòng theo cụm `ma_qc`, seed 2026. Số liệu và quan sát ở `ket_qua/kiem_tra/ket_qua_buoc37.md`.
+- Kết quả chính (216 câu): P có FAR 1/57 (1,8%), thấp hơn cả bốn đối chứng (McNemar sau Holm p < 0,001, b = 0). Nhưng Recall Đúng của P chỉ 37/159 (23,3%), F1 Lệch 0,107, Macro-F1 0,278, thấp nhất trong 7 hệ (B2 0,591, B1 0,551). H1, H2, H3 đều không đạt ở cả hai mức. Trên tập phát triển P đạt 0,930; khoảng cách cho thấy luật và cấu hình không khái quát sang mẫu mới.
+- Nguyên nhân thấy ngay (phân tích kỹ ở Bước 38): P ra Chưa đủ thông tin 144/216 (D1a 100, D1b 37); 23 câu Đúng bị gán Lệch ở D4, đều là một lỗi trích điều kiện lặp lại trong cùng mẫu (OPPO Find X8 sạc 80W/50W, IP54/IP57 của AirPods gán cho hộp sạc, 120W của Redmi, zoom 100x của S25 Ultra). Dự đoán ghi trước về độ bao phủ (OPPO, Samsung thấp hơn) đúng hướng.
+- Độ nhạy: khi đổi mọi nhãn có `mac_dinh` thành Chưa đủ thông tin (144 nhãn), P có FAR thấp nhất và Macro-F1 cao nhất. Kết luận về Macro-F1 phụ thuộc mạnh vào giả định cách hiểu mặc định.
+- Đầu–cuối: kế hoạch chưa định cách chấm. Claude đề xuất dùng lại quy tắc ghép đã chốt ở Bước 29 (một đối một, cùng bài, thuộc tính, giá trị; cặp lấy nhãn câu tách tay). Kết quả: 185 cặp, FAR 3/49, Macro-F1 0,271; tính cả 31 câu sót thì FAR 11/57. Quy tắc này chờ người thực hiện duyệt.
+- Code thêm (không thuộc phần khóa): `scripts/danh_gia_dau_cuoi.py` kèm test, `scripts/thong_ke_du_lieu.py` (bảng 1 của T6.9), `ve_hinh_ket_qua.py` ghi trục số bằng dấu phẩy. Sửa cách gọi: `danh_gia_he.py` không lọc `--tach-tay` theo tập, nên truyền tệp tách tay chỉ gồm 216 câu kiểm tra (Recall tách 85,6% thay vì 71,4% sai).
+- Kiểm: Opus tự tính lại FAR, Recall Đúng, Macro-F1, F1 Lệch của 7 hệ bằng code riêng, khớp từng chữ số; chạy lại cho bảng giống hệt.
+- Còn mở, chờ người thực hiện quyết: gán lại 7 + 1 câu `chep_nhan` theo mục 5 của hướng dẫn; chạy lại bộ quyết định với hai mặc định thay thế (đồng hồ nguồn điện thấp, zoom kỹ thuật số); duyệt quy tắc chấm đầu–cuối. Chưa sửa cấu hình hay mã P theo tập kiểm tra.
+
 ## 17/12/2026 — Bước 36 (chạy tập kiểm tra, đợt 2)
 
 - Người thực hiện đồng ý "Chạy đợt 2": B1, B2 và lượt đầu–cuối, ước khoảng 3 USD. `src`, cấu hình và câu lệnh không đổi từ tag `khoa-cau-hinh` (manifest kiểm lại).
