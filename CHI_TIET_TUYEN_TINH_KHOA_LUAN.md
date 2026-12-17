@@ -56,7 +56,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [ ] [Bước 33](#b33) · 26/11 – 27/11 · Chọn cấu hình, khóa cấu hình, niêm phong nhãn
 - 🏁 [**Mốc 3** · 27/11 · Khóa cấu hình](#m3)
 - [x] [Bước 34](#b34) · 28/11 – 29/11 · Làm dịch vụ kiểm chứng (API)
-- [ ] [Bước 35](#b35) · 30/11 – 01/12 · Viết nháp Chương 3
+- [x] [Bước 35](#b35) · 30/11 – 01/12 · Viết nháp Chương 3
 
 **Tháng 12/2026**
 
@@ -923,7 +923,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Viết Chương 3 theo [T8.1](#t8-1): phát biểu bài toán, định nghĩa nhãn, bộ thông số, trích xuất có neo nguồn, chuẩn hóa, bộ quyết định A–D kèm mã giả, tệp cấu hình, sinh lý do, ví dụ xuyên suốt. *(08/11, Opus viết nháp sớm `luan_van/chuong_3.md`, mục 3.1–3.12, 6 bảng và Thuật toán 3.1, theo mã đã cài. 09/11: đã đưa lên Google Doc cùng danh mục bảng, hình; ảnh Hình 3.1 người thực hiện tự chèn. Sửa lại nếu Bước 28–33 đổi luật.)*
+- [x] Viết Chương 3 theo [T8.1](#t8-1): phát biểu bài toán, định nghĩa nhãn, bộ thông số, trích xuất có neo nguồn, chuẩn hóa, bộ quyết định A–D kèm mã giả, tệp cấu hình, sinh lý do, ví dụ xuyên suốt. *(08/11, Opus viết nháp sớm `luan_van/chuong_3.md`, mục 3.1–3.12, 6 bảng và Thuật toán 3.1, theo mã đã cài. 09/11: đã đưa lên Google Doc cùng danh mục bảng, hình; ảnh Hình 3.1 người thực hiện tự chèn. Sửa lại nếu Bước 28–33 đổi luật.)* *(17/12: đồng bộ với mã ở tag `khoa-cau-hinh`: thêm đoạn định nghĩa bốn nhãn ở 3.2, chốt k = 5, tách âm tiết kèm Recall@k ở 3.4, mô hình `gpt-oss:120b` qua Ollama ở 3.5.1, ngoại lệ QT4 ở 3.5.3, luật cấu hình Bước 16 và khóa cấu hình ở 3.7, ghi chú QT5 ở 3.9. Google Doc chưa đồng bộ vì chưa có connector.)*
 - [x] Vẽ lại Hình 1 của đề cương ở độ phân giải cao, mũi tên thẳng, chỉ tô khối chứa điểm mới. *(08/11: `luan_van/hinh/hinh_3_1.png`, `.svg`, sinh bằng `scripts/ve_hinh_3_1.py`; tô neo nguồn, kiểm tra đầy đủ và chuẩn hóa, bộ quyết định.)*
 
 **Làm ra:** `luan_van/chuong_3.md`, hình quy trình.
