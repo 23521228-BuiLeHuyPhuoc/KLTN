@@ -55,7 +55,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [x] [Bước 32](#b32) · 24/11 – 25/11 · Đo độ tin cậy nhãn: gán lại 20%, tính kappa
 - [ ] [Bước 33](#b33) · 26/11 – 27/11 · Chọn cấu hình, khóa cấu hình, niêm phong nhãn
 - 🏁 [**Mốc 3** · 27/11 · Khóa cấu hình](#m3)
-- [ ] [Bước 34](#b34) · 28/11 – 29/11 · Làm dịch vụ kiểm chứng (API)
+- [x] [Bước 34](#b34) · 28/11 – 29/11 · Làm dịch vụ kiểm chứng (API)
 - [ ] [Bước 35](#b35) · 30/11 – 01/12 · Viết nháp Chương 3
 
 **Tháng 12/2026**
@@ -905,7 +905,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 **Việc cần làm**
 
 - [x] Cài API theo [T7.2](#t7-2) bằng FastAPI: `GET /mau-san-pham` và `POST /kiem-chung` (tách tuyên bố tự động rồi chạy P với cấu hình đã khóa). *(08/11: `src/kiemchung/api.py` (`tao_app`), 22 test với LLM giả, gồm test kết quả API trùng với gọi `tach_bai` rồi `p.kiem_chung` trực tiếp; cài `fastapi==0.143.0`, `uvicorn==0.54.0` theo `requirements.txt`. Cấu hình hiện hành, chưa khóa (Bước 33).)*
-- [ ] Viết `Dockerfile`; chạy trên máy; thử với 3 quảng cáo của tập phát triển. *(08/11: đã viết `Dockerfile`, `.dockerignore` (không đưa `.env`, `data/nhan`, `ket_qua` vào ảnh); máy chưa có Docker nên chưa build; chưa thử với 3 quảng cáo thật vì Gemini hết hạn mức ngày. 17/11: build và chạy được trên máy cloud, `GET /mau-san-pham` trả 12 mẫu, thiếu khóa thì `POST /kiem-chung` báo lỗi gọn, ảnh không có `.env`, `data/nhan/`; còn thử 3 quảng cáo, cần khóa.)*
+- [x] Viết `Dockerfile`; chạy trên máy; thử với 3 quảng cáo của tập phát triển. *(08/11: đã viết `Dockerfile`, `.dockerignore` (không đưa `.env`, `data/nhan`, `ket_qua` vào ảnh); máy chưa có Docker nên chưa build; chưa thử với 3 quảng cáo thật vì Gemini hết hạn mức ngày. 17/11: build và chạy được trên máy cloud, `GET /mau-san-pham` trả 12 mẫu, thiếu khóa thì `POST /kiem-chung` báo lỗi gọn, ảnh không có `.env`, `data/nhan/`; còn thử 3 quảng cáo, cần khóa.)* *(17/12: máy vẫn chưa có Docker nên chạy API bằng `uvicorn` trên máy, cấu hình đã khóa (`gpt-oss:120b` qua Ollama, k = 5, âm tiết; API mặc định Gemini nên phải đặt `KIEMCHUNG_MO_HINH`). `scripts/thu_api.py` gửi 3 quảng cáo tập phát triển (iPhone 17, Apple Watch SE 3, Galaxy Buds3 Pro), rồi chạy `tach_bai` và `p.kiem_chung` trực tiếp cùng bộ nhớ đệm: 12 tuyên bố, trùng 12/12 (nhãn, đoạn nguồn, trích, lý do). 16 lượt gọi, 1 lượt trả rỗng được gọi lại, khoảng 123 nghìn token. Kết quả ở `ket_qua/thu_api/thu_api.md`. Ảnh Docker đã build và chạy trên máy cloud 17/11.)*
 
 **Làm ra:** `src/kiemchung/api.py`, `Dockerfile`.
 

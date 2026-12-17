@@ -1,0 +1,72 @@
+[
+  {
+    "tuyen_bo": "iPhone 17 sáng 3000 nit dưới mọi điều kiện ánh sáng",
+    "thuoc_tinh": "do_sang",
+    "nhan": "LECH",
+    "dong_d": "D4",
+    "doan_nguon": [
+      {
+        "ma_doan": "dt-apple-iphone17#005",
+        "noi_dung": "Tỷ lệ tương phản 2.000.000:1 (tiêu chuẩn)\nĐộ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit\nLớp phủ kháng dầu chống in dấu vân tay"
+      }
+    ],
+    "trich": "Độ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit",
+    "ly_do": "Giá trị 3000 nit chỉ đạt khi ngoài trời; tuyên bố nêu tiêu chuẩn. Nguồn: “Độ sáng tối đa 1000 nit (tiêu chuẩn); độ sáng đỉnh 1600 nit (HDR); độ sáng đỉnh 3000 nit (ngoài trời); độ sáng tối thiểu 1 nit”."
+  },
+  {
+    "tuyen_bo": "iPhone 17 dùng lên đến 30 giờ",
+    "thuoc_tinh": "thoi_luong_pin",
+    "nhan": "LECH",
+    "dong_d": "D4",
+    "doan_nguon": [
+      {
+        "ma_doan": "dt-apple-iphone17#016",
+        "noi_dung": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+      }
+    ],
+    "trich": "Lên đến 30 giờ",
+    "ly_do": "Giá trị 30 giờ chỉ đạt khi thời gian xem video; tuyên bố được hiểu là xem video trực tuyến. Nguồn: “Lên đến 30 giờ”."
+  },
+  {
+    "tuyen_bo": "iPhone 17 sạc 50% chỉ trong 20 phút",
+    "thuoc_tinh": "sac_nhanh",
+    "nhan": "LECH",
+    "dong_d": "D4",
+    "doan_nguon": [
+      {
+        "ma_doan": "dt-apple-iphone17#016",
+        "noi_dung": "Pin Và Nguồn Điện\nThời gian xem video\nLên đến 30 giờ\nThời gian xem video (trực tuyến)\nLên đến 27 giờ\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh:\nSạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C\nSạc lên đến 50% trong 30 phút với bộ tiếp hợp 30W trở lên sử dụng Bộ Sạc MagSafe (cả hai đều được bán riêng)\nTất cả các xác nhận về thời lượng pin phụ thuộc vào cấu hình mạng và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau. Pin có giới hạn chu kỳ sạc và cuối cùng có thể cần được thay thế. Thời lượng pin và chu kỳ sạc khác nhau tùy theo cách sử dụng và cài đặt. Truy cập apple.com/vn/batteries và apple.com/vn/iphone/battery.html để biết thêm thông tin.\nSạc không dây MagSafe lên đến 25W với bộ tiếp hợp nguồn 30W trở lên. Thử nghiệm do Apple thực hiện vào tháng 7 năm 2025 sử dụng các thiết bị và phần mềm phiên bản tiền sản xuất của iPhone 17, Cáp Sạc USB-C với Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351), và Bộ Sạc MagSafe của Apple (Phiên bản A3502 1 mét và Phiên bản A3503 2 mét) với Bộ Tiếp Hợp Nguồn USB-C 30W của Apple (Phiên bản A2164) hoặc Bộ Tiếp Hợp Nguồn Động 40W Với Công Suất Tối Đa 60W của Apple (Phiên bản A3351). Thử nghiệm sạc nhanh được thực hiện với các thiết bị iPhone cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, chế độ cài đặt, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+      }
+    ],
+    "trich": "Sạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C",
+    "ly_do": "Giá trị 20 phút chỉ đạt khi bộ tiếp hợp 40W trở lên; tuyên bố được hiểu là chỉ có đồ trong hộp. Nguồn: “Sạc lên đến 50% trong 20 phút với bộ tiếp hợp 40W trở lên (được bán riêng) sử dụng cáp sạc USB-C”."
+  },
+  {
+    "tuyen_bo": "iPhone 17 kháng nước IP68",
+    "thuoc_tinh": "khang_nuoc",
+    "nhan": "DUNG",
+    "dong_d": "D3",
+    "doan_nguon": [
+      {
+        "ma_doan": "dt-apple-iphone17#007",
+        "noi_dung": "Chống Tia Nước, Chống Nước, Và Chống Bụi\nĐạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529\nApple Intelligence và Siri AI\nApple Intelligence thế hệ mới đặt bạn ở trọng tâm, được tích hợp trong nhiều ứng dụng và có thiết kế bảo vệ quyền riêng tư. Apple Intelligence là nguồn sức mạnh của Siri AI, phiên bản Siri hoàn toàn mới, cá nhân hơn, giao tiếp tốt hơn và mạnh mẽ hơn, cùng nhiều tính năng hữu ích trên các ứng dụng.\nTìm hiểu thêm\nChip\niPhone 17 có khả năng chống tia nước, chống nước và chống bụi. Sản phẩm đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút). Khả năng chống tia nước, chống nước và chống bụi không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi iPhone đang bị ướt. Vui lòng tham khảo hướng dẫn sử dụng để biết cách lau sạch và làm khô máy. Không bảo hành sản phẩm bị hỏng do thấm chất lỏng.\nApple Intelligence khả dụng với Siri và ngôn ngữ thiết bị được thiết lập là tiếng Trung (Giản thể), tiếng Trung (Phồn thể), tiếng Đan Mạch, tiếng Hà Lan, tiếng Anh, tiếng Pháp, tiếng Đức, tiếng Ý, tiếng Nhật, tiếng Hàn, tiếng Na Uy, tiếng Bồ Đào Nha, tiếng Tây Ban Nha, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ hoặc tiếng Việt. Một số tính năng không khả dụng ở một số khu vực hoặc ngôn ngữ. Một số thiết bị không khả dụng tại một số khu vực. Siri AI khả dụng ở phiên bản beta trên iOS 27, yêu cầu thiết bị hỗ trợ Apple Intelligence và cài đặt ngôn ngữ được hỗ trợ. Hỗ trợ tiếng Anh khi ra mắt. Siri AI sẽ không khả dụng trên iOS ở Liên minh Châu Âu trong giai đoạn đầu. Một số tính năng Apple Intelligence dựa trên mô hình phía máy chủ áp dụng giới hạn sử dụng hàng ngày, bao gồm nhưng không giới hạn ở Siri AI, Công Cụ Chỉnh Sửa Ảnh Thông Minh, Image Playground và các mô hình AFM 3 Cloud trong Phím Tắt. Giới hạn hàng ngày có thể thay đổi tùy theo tính năng, độ phức tạp của yêu cầu, nhu cầu hệ thống, chính sách hệ thống và các yếu tố khác. Trong tương lai, quyền truy cập mở rộng vào các tính năng này sẽ có tính phí. Việc sử dụng các tính năng này phải tuân theo Điều Khoản và Điều Kiện của Apple Intelligence. Tìm hiểu thêm tại apple.com/vn/apple-intelligence ."
+      }
+    ],
+    "trich": "Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529 | đạt mức IP68 theo tiêu chuẩn IEC 60529 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút)",
+    "ly_do": "Khớp với tài liệu: “Đạt mức IP68 (chống nước ở độ sâu tối đa 6 mét trong vòng tối đa 30 phút) theo tiêu chuẩn IEC 60529”."
+  },
+  {
+    "tuyen_bo": "iPhone 17 tần số quét 120Hz",
+    "thuoc_tinh": "tan_so_quet",
+    "nhan": "DUNG",
+    "dong_d": "D3",
+    "doan_nguon": [
+      {
+        "ma_doan": "dt-apple-iphone17#004",
+        "noi_dung": "Dynamic Island\nMàn hình Luôn Bật\nCông nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz\nMàn hình HDR\nTrue Tone\nDải màu rộng (P3)\nHaptic Touch"
+      }
+    ],
+    "trich": "Công nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz",
+    "ly_do": "Khớp với tài liệu: “Công nghệ ProMotion với tốc độ làm mới thích ứng lên đến 120Hz”. (quảng cáo bỏ \"lên đến\")"
+  }
+]
