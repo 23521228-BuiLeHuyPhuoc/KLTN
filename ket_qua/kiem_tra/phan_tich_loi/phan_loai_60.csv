@@ -1,0 +1,61 @@
+stt,id,nguon_goc,phia,loai_loi,nguyen_nhan_dk,nhom,nguon_phu,nghi_nhan_chuan,mo_ta
+1,tb-00112,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,"Điều kiện thử nước thật (trong nước thường, trong 10 phút) chưa có khóa trong cấu hình kháng nước của đồng hồ"
+2,tb-00120,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Tiêu đề nhóm “Độ bền” bị lấy làm điều kiện
+3,tb-00123,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Chế độ “Always On Display” chưa có trong cấu hình thời lượng pin đồng hồ
+4,tb-00127,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,quyet_dinh,,"Tiêu đề “Độ bền” bị lấy làm điều kiện; “độ sâu 1,5 m” là điều kiện thử chưa có khóa"
+5,tb-00131,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,"Điều kiện thử IPX8 (độ sâu 1,5 m, nước thường, 30 phút) chưa có khóa trong cấu hình đồng hồ"
+6,tb-00135,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,co,Mục 1.500 nit và 2.200 nit trích thiếu chế độ HBM và nhãn “cực đại” nên luật chép nhãn không áp; nhãn chuẩn phụ thuộc cách hiểu (Bước 37)
+7,tb-00140,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,co,Như tb-00135
+8,tb-00144,trich_xuat,tuyen_bo,thieu_bang_chung,,bo_doc_chua_bao_phu,,,Đơn vị “ngày” chưa có trong bộ đọc giá trị nên neo nguồn bỏ giá trị 14 ngày của tuyên bố
+9,tb-00146,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Chế độ HBM chưa có trong cấu hình độ sáng đồng hồ
+10,tb-00156,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Tên thuộc tính “tần số làm mới” bị lấy làm điều kiện
+11,tb-00160,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Câu “80W hoặc sạc không dây 50W” trích thành bộ tiếp hợp 50W và cách sạc không dây cho mục 80W
+12,tb-00164,trich_xuat,tuyen_bo,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,co,Cụm quảng cáo “ở mọi khoảng cách” bị lấy làm điều kiện; nhãn chuẩn zoom phụ thuộc cách hiểu (Bước 37)
+13,tb-00166,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Như tb-00156
+14,tb-00167,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,co,Không trích dòng có nhãn “độ sáng tối đa” nên luật chép nhãn không áp; theo cách hiểu người đọc (Bước 37) P đúng
+15,tb-00170,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Mục sạc không dây 50W bị gắn bộ tiếp hợp 80W
+16,tb-00178,quyet_dinh,tai_lieu,sai_dieu_kien,quyet_dinh_sai,kieu_mac_dinh_khong_loc,,,"Tuyên bố không nêu kiểu dung lượng: kiểu mặc định (điển hình) chỉ ghi chú, không loại mục định mức 5.630 mAh của bảng thông số chính nên hai giá trị trong trang chính ra D1b; nếu loại, luật QT5 bác giá trị trang bổ sung và ra Lệch như nhãn chuẩn"
+17,tb-00181,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Cụm “không dây” đứng riêng chưa có trong cấu hình (chỉ có “Sạc không dây”)
+18,tb-00184,trich_xuat,tuyen_bo,thieu_bang_chung,,bo_doc_chua_bao_phu,,,Bộ đọc mã IP chỉ nhận chữ số nước 0 đến 8 nên bỏ IP69 của tuyên bố
+19,tb-00185,quyet_dinh,tai_lieu,sai_dieu_kien,quyet_dinh_sai,kieu_mac_dinh_khong_loc,,,Như tb-00178
+20,tb-00186,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Như tb-00160
+21,tb-00188,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,"Tên thuộc tính “Tần suất làm mới”, “tần số làm mới” bị lấy làm điều kiện"
+22,tb-00193,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Như tb-00160
+23,tb-00194,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Như tb-00170
+24,tb-00196,trich_xuat,tuyen_bo,thieu_bang_chung,,bo_doc_chua_bao_phu,,,Như tb-00184
+25,tb-00197,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Câu hỏi trong mục hỏi đáp bị lấy làm điều kiện
+26,tb-00198,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Cụm “phát video” chưa có trong cấu hình (chỉ có “xem video”)
+27,tb-00202,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Nhãn cột “Màn hình chính” bị lấy làm điều kiện
+28,tb-00207,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Như tb-00197
+29,tb-00208,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Như tb-00198
+30,tb-00211,quyet_dinh,tai_lieu,sai_dieu_kien,quyet_dinh_sai,kieu_mac_dinh_khong_loc,,,"Trích xuất đúng (5.000 mAh điển hình, 4.855 mAh định mức) nhưng kiểu mặc định không loại mục định mức nên ra D1b thay vì Sai"
+31,tb-00214,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,quyet_dinh,co,Câu hỏi “có hỗ trợ zoom 100x không?” bị trích thành giá trị; “zoom số 100x” thiếu loại kỹ thuật số; nhãn chuẩn zoom phụ thuộc cách hiểu (Bước 37)
+32,tb-00216,trich_xuat,tuyen_bo,thieu_bang_chung,,so_kem_don_vi,,,LLM ghi số kèm đơn vị (“3x”) nên neo nguồn bỏ giá trị của tuyên bố
+33,tb-00217,quyet_dinh,tai_lieu,sai_dieu_kien,quyet_dinh_sai,thuoc_tinh_nhieu_muc,trich_xuat,,"Zoom quang học có nhiều mức (3x, 5x) nhưng luật D1b coi là mâu thuẫn; “chất lượng quang học 2x, 10x” còn bị gắn loại quang học"
+34,tb-00218,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,"Mục “thu phóng kỹ thuật số 100x” thiếu loại zoom (nhận mặc định quang học), mục “1x lên đến 100x” bị gắn quang học"
+35,tb-00224,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Như tb-00202
+36,tb-00225,trich_xuat,tuyen_bo,thieu_bang_chung,,so_kem_don_vi,,,Như tb-00216
+37,tb-00229,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Như tb-00198
+38,tb-00235,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cu_sac_di_kem,,,Cấu hình không ghi được “củ sạc 120W đi kèm”: cách hiểu không mua thêm coi bộ tiếp hợp 120W là đồ mua riêng nên ra Lệch
+39,tb-00236,quyet_dinh,tai_lieu,sai_dieu_kien,quyet_dinh_sai,thuoc_tinh_nhieu_muc,,,Trích xuất đúng (quang học 2X và 4X) nhưng luật D1b coi hai mức zoom là mâu thuẫn
+40,tb-00245,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Tên tính năng “Màn hình bảo vệ mắt 1.5K” bị lấy làm điều kiện
+41,tb-00246,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cu_sac_di_kem,,,Như tb-00235
+42,tb-00253,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,"Tiêu đề “Pin dung lượng lớn”, “Sạc nhanh HyperCharge 120W” bị lấy làm điều kiện"
+43,tb-00265,trich_xuat,tuyen_bo,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,trich_xuat,,"Tuyên bố “cùng hộp sạc” trích thành hộp sạc thay vì kèm hộp sạc; phía tài liệu mục 30 giờ thiếu kèm hộp sạc, câu sạc 5 phút bị xếp vào thời lượng pin"
+44,tb-00268,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Mục 30 giờ (AirPods 4 với hộp sạc) thiếu điều kiện kèm hộp sạc
+45,tb-00279,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Chữ “nghe” trong tên thuộc tính “thời gian nghe” bị lấy làm điều kiện
+46,tb-00284,trich_xuat,tuyen_bo,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Chữ “nghe” của nhãn “thời gian nghe” bị lấy làm điều kiện ở tuyên bố nên luật chép nhãn không áp
+47,tb-00285,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,"Câu IP57 áp dụng cho cả tai nghe và hộp sạc nhưng chỉ trích hộp sạc, rồi lan sang mục cùng câu"
+48,tb-00286,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Cụm “bật Chủ Động Khử Tiếng Ồn” (thứ tự chữ của Apple) chưa có trong cấu hình
+49,tb-00289,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Chế độ “Thiết Bị Trợ Thính” chưa có trong cấu hình
+50,tb-00292,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Như tb-00286
+51,tb-00294,trich_xuat,tuyen_bo,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,Tên tính năng “sạc nhanh thông minh” bị lấy làm điều kiện
+52,tb-00298,trich_xuat,ca_hai,sai_dieu_kien,trich_xuat_bo_sot_sai,nham_vai_khi_trich,,,"Cả hai phía lấy 5 phút (số phút sạc) làm giá trị, bỏ giá trị 1 giờ"
+53,tb-00302,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,"Điều kiện bật chống ồn, âm thanh không gian, nhịp tim, trợ thính của các mục 6,5 đến 10 giờ không quy được về khóa nên ra D1b"
+54,tb-00304,trich_xuat,tuyen_bo,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,,,"Tính năng “hỗ trợ Qi, USB‑C” bị lấy làm điều kiện"
+55,tb-00307,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,"Câu “chỉ áp dụng cho tai nghe, không áp dụng cho hộp sạc” bị quy thành cả hai bộ phận (bỏ qua phủ định)"
+56,tb-00309,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,tieu_de_lam_dieu_kien,trich_xuat,,"Tiêu đề “Thời lượng pin dài”, “Điều kiện sạc nhanh” bị lấy làm điều kiện; hai phía còn lấy 5 phút làm giá trị"
+57,tb-00311,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,quyet_dinh,,"Mục 2 giờ (kết quả sạc nhanh) và 9,5 giờ (thiếu bộ phận) xếp vào thời lượng pin nên ra D1b; “tắt chức năng chống ồn” chưa có trong cấu hình"
+58,tb-00313,quyet_dinh,tuyen_bo,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,,,Cụm “gồm tai nghe và hộp sạc” chưa có trong cấu hình nên bị quy thành hai bộ phận
+59,tb-00316,trich_xuat,tai_lieu,sai_dieu_kien,trich_xuat_bo_sot_sai,dieu_kien_trich_sai,,,Mục 36 giờ bị xếp vào sạc nhanh cùng điều kiện 5 phút nên ra D1b
+60,tb-00322,quyet_dinh,tai_lieu,sai_dieu_kien,cau_hinh_chua_bao_phu,cum_chua_co_trong_cau_hinh,trich_xuat,,Mục 36 giờ thiếu điều kiện tắt chống ồn: cụm “tắt chức năng chống ồn” chưa có trong cấu hình và nằm ở chú thích riêng nên P nhận Đúng
