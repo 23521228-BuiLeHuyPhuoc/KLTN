@@ -948,11 +948,11 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Kiểm tag `khoa-cau-hinh` đã có trên GitHub và mã băm nhãn tập kiểm tra khớp với `khoa_cau_hinh.md`.
-- [ ] Chạy P, B0–B3, P−ĐK, P−NN trên tuyên bố thường và tập cặp tối thiểu của tập kiểm tra.
+- [x] Kiểm tag `khoa-cau-hinh` đã có trên GitHub và mã băm nhãn tập kiểm tra khớp với `khoa_cau_hinh.md`. *(17/12: tag trỏ 5f8aaa2; mã băm khớp; `src`, cấu hình, hướng dẫn không đổi từ tag.)*
+- [ ] Chạy P, B0–B3, P−ĐK, P−NN trên tuyên bố thường và tập cặp tối thiểu của tập kiểm tra. *(17/12, đợt 1 xong: P, B0, B3, P−ĐK, P−NN trên 216 tuyên bố thường và 89 cặp. Còn B1, B2 (đợt 2, chờ người thực hiện đồng ý chi phí).)*
 - [ ] Chạy thêm một lượt **đầu–cuối** (tách tuyên bố tự động rồi kiểm chứng) trên quảng cáo của tập kiểm tra.
-- [ ] Ghi `manifest.json`: tag khóa, mã băm cấu hình, thời điểm chạy, số tuyên bố.
-- [ ] Nếu chương trình lỗi giữa chừng thì chạy lại phần lỗi với đúng cấu hình đã khóa và ghi vào nhật ký.
+- [ ] Ghi `manifest.json`: tag khóa, mã băm cấu hình, thời điểm chạy, số tuyên bố. *(17/12: đã ghi cho đợt 1; cập nhật sau đợt 2.)*
+- [ ] Nếu chương trình lỗi giữa chừng thì chạy lại phần lỗi với đúng cấu hình đã khóa và ghi vào nhật ký. *(17/12: không có lần chạy hỏng giữa chừng; tb-00300 hai lần gọi trích xuất đều rỗng nên giữ LOI theo mục 3.5.1, ghi ở nhật ký và manifest.)*
 
 **Làm ra:** `ket_qua/kiem_tra/*.jsonl`, `ket_qua/kiem_tra/manifest.json`.
 

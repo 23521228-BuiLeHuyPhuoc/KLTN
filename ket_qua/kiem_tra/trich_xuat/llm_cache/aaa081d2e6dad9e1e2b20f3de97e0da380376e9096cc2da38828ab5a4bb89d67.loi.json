@@ -1,0 +1,1 @@
+{"error":"empty_blocked_or_incomplete_response","model":"gpt-oss:120b","parameters":{"max_output_tokens":16384,"reasoning_effort":"medium","temperature":0},"provider":"ollama","request_hash":"aaa081d2e6dad9e1e2b20f3de97e0da380376e9096cc2da38828ab5a4bb89d67","timestamp":"2026-12-17T02:35:17.694155+00:00"}

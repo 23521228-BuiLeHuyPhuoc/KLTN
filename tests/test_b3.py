@@ -193,6 +193,26 @@ def test_chay_tap_chay_tiep_bo_qua_id_da_co(nguon, tmp_path):
 
 def test_ten_tep_ra(tmp_path):
     assert chay_b3.ten_tep_ra(tmp_path, "SemViQA/tc-xlmr-viwikifc", "tung_doan").name == "b3_tc-xlmr-viwikifc_tung_doan_phat_trien.jsonl"
+    assert chay_b3.ten_tep_ra(tmp_path, "SemViQA/tc-infoxlm-viwikifc", "ghep", "kiem_tra_chinh").name == \
+        "b3_tc-infoxlm-viwikifc_ghep_kiem_tra_chinh.jsonl"
+
+
+def test_tap_kiem_tra_chi_giu_mau_kiem_tra(tmp_path):
+    tep = tmp_path / "tb.jsonl"
+    dong = [{"id": "tb-1", "ma_mau": "dt-a", "tuyen_bo": "x"}, {"id": "tb-2", "ma_mau": "dt-kt", "tuyen_bo": "y"}]
+    tep.write_text("".join(json.dumps(d) + "\n" for d in dong), encoding="utf-8")
+    assert [d["id"] for d in chay_b3.tap_kiem_tra(tep, {"dt-kt"})] == ["tb-2"]
+
+
+def test_tap_kiem_tra_that_khop_so_tuyen_bo():
+    goc = Path(chay_b3.__file__).resolve().parents[1]
+    assert len(chay_b3.tap_kiem_tra(goc / "data/tuyen_bo/chinh.jsonl")) == 216
+    assert len(chay_b3.tap_kiem_tra(goc / "data/cap_toi_thieu.jsonl")) == 89
+
+
+def test_tap_kiem_tra_thieu_co_cho_phep_thi_dung(tmp_path):
+    with pytest.raises(SystemExit):
+        chay_b3.main(["--tap-kiem-tra", str(tmp_path / "tb.jsonl"), "--thu-muc-ra", str(tmp_path)])
 
 
 def test_chon_theo_luat_macro_f1_roi_far():

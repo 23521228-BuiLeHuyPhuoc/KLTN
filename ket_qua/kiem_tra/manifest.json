@@ -1,0 +1,216 @@
+{
+  "buoc": 36,
+  "dot": "1 (P, B0, B3, P-ĐK, P-NN); đợt 2 (B1, B2, lượt đầu–cuối) chưa chạy, chờ người thực hiện đồng ý",
+  "tag_khoa": "khoa-cau-hinh",
+  "commit_tag_khoa": "5f8aaa2097ade5e60c1103a1ed948c34afbdff0e",
+  "commit_khi_chay": "1b56366fef77da17faa7b137db580a7fc391b2b0",
+  "ma_bam_tep_khoa": {
+    "ket_qua/khoa_cau_hinh.json (blob đã commit)": "634913d34ce02b3607852213516e83b3d999e2d43b2f2323cf5546d42884f179"
+  },
+  "tep_khoa_khong_doi_tu_tag_den_head": true,
+  "nhan_tap_kiem_tra_sha256_trong_tep_khoa": "a26bb3b464b160e22bd83727b817b6b486ba78237bc9e23908885047577eac4c",
+  "mo_hinh_llm": "gpt-oss:120b",
+  "tham_so_goi": {
+    "max_output_tokens": 8192,
+    "reasoning_effort": "medium",
+    "temperature": 0
+  },
+  "truy_hoi": {
+    "k": 5,
+    "cach_tach": "am_tiet",
+    "phuong_phap": "BM25Okapi (rank-bm25, tham số mặc định)"
+  },
+  "b3": {
+    "cach_dua": "ghep",
+    "do_dai_toi_da": 256,
+    "k": 5,
+    "mo_hinh": "SemViQA/tc-infoxlm-viwikifc"
+  },
+  "mau_kiem_tra": [
+    "dt-oppo-findx8",
+    "dt-samsung-galaxys25ultra",
+    "dt-xiaomi-redminote14proplus5g",
+    "tn-apple-airpodspro3",
+    "tn-apple-airpods4",
+    "tn-xiaomi-redmibuds6pro",
+    "dh-samsung-galaxywatch8",
+    "dh-xiaomi-watchs4"
+  ],
+  "so_tuyen_bo": {
+    "data/tuyen_bo/chinh.jsonl (phần kiểm tra)": 216,
+    "data/cap_toi_thieu.jsonl (phần kiểm tra)": 89
+  },
+  "thoi_diem": {
+    "trich_xuat_p_bat_dau": "2026-12-17T08:59:19+07:00",
+    "b0_bat_dau": "2026-12-17T10:02:10+07:00",
+    "b0_xong": "2026-12-17T10:24:21+07:00",
+    "p_pdk_pnn_b3_offline": "2026-12-17 (sau khi trích xuất xong, không gọi LLM)"
+  },
+  "goi_llm": {
+    "P (trích xuất, P-ĐK và P-NN dùng lại)": {
+      "so_dong": 337,
+      "theo_trang_thai": {
+        "success": 275,
+        "cache_hit": 35,
+        "api_error": 26,
+        "content_error_saved": 1
+      },
+      "token_vao": 1515107,
+      "token_ra": 1360205,
+      "uoc_usd": 1.043,
+      "tu": "2026-12-17T01:57:44.378520+00:00",
+      "den": "2026-12-17T03:02:09.595282+00:00"
+    },
+    "B0": {
+      "so_dong": 305,
+      "theo_trang_thai": {
+        "success": 276,
+        "cache_hit": 29
+      },
+      "token_vao": 421014,
+      "token_ra": 132988,
+      "uoc_usd": 0.143,
+      "tu": "2026-12-17T03:02:18.985109+00:00",
+      "den": "2026-12-17T03:24:20.641856+00:00"
+    },
+    "gia_dung_de_uoc": "0.15 USD/1M token vào, 0.6 USD/1M token ra",
+    "ghi_chu": "cache_hit là tuyên bố trùng câu lệnh trong cùng lượt (trùng chữ và cùng đoạn) và 6 lượt của lần chạy bị dừng; api_error là lần gọi đầu rỗng, đã gọi lại với trần gấp đôi."
+  },
+  "dau_ra_he_thong": {
+    "ket_qua/kiem_tra/b0/b0_cap_toi_thieu_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "SAI": 55,
+        "DUNG": 29,
+        "CHUA_DU": 5
+      },
+      "sha256": "9018a7f658535f23ee984c2c99e41044ea4c0dd1a172d6421d76997b2bc5044d"
+    },
+    "ket_qua/kiem_tra/b0/b0_chinh_gpt-oss_120b.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 186,
+        "CHUA_DU": 15,
+        "SAI": 15
+      },
+      "sha256": "41ad5f8766969c7b144da1dcd871a8a2699e855e62337be2ceec14aca81c398a"
+    },
+    "ket_qua/kiem_tra/b3/b3_tc-infoxlm-viwikifc_ghep_kiem_tra_cap_toi_thieu.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "SAI": 25,
+        "DUNG": 51,
+        "CHUA_DU": 13
+      },
+      "sha256": "d01a89d9012419e33125b2859f1fc4db4dc718303fe34384271e343e39500d4a"
+    },
+    "ket_qua/kiem_tra/b3/b3_tc-infoxlm-viwikifc_ghep_kiem_tra_chinh.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 154,
+        "SAI": 44,
+        "CHUA_DU": 18
+      },
+      "sha256": "3eaf6f9b7e29d9fe2ca6147ff63b7f15647343a415bbb73be250b9743faa811c"
+    },
+    "ket_qua/kiem_tra/p/P_cap_toi_thieu_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "CHUA_DU": 65,
+        "SAI": 8,
+        "LECH": 13,
+        "DUNG": 3
+      },
+      "sha256": "e6cdc8a4b525a9636eb49ef8328eed8a16c28310019351d9ca4eebd0eeb58eab"
+    },
+    "ket_qua/kiem_tra/p/P_chinh_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 38,
+        "CHUA_DU": 144,
+        "LECH": 26,
+        "SAI": 7,
+        "LOI": 1
+      },
+      "sha256": "e2969b0bbeedd32e7d2e896ef1e31338726306693a5c812862d2efbaae60197c"
+    },
+    "ket_qua/kiem_tra/p_dk/P-DK_cap_toi_thieu_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "SAI": 26,
+        "DUNG": 41,
+        "CHUA_DU": 10,
+        "LECH": 12
+      },
+      "sha256": "dec96ad173aacebc9b8e43060572b09a98b13ae8ad3d2bcaa6822a05459a4907"
+    },
+    "ket_qua/kiem_tra/p_dk/P-DK_chinh_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 171,
+        "CHUA_DU": 22,
+        "SAI": 22,
+        "LOI": 1
+      },
+      "sha256": "b58b96121cc5cd159058f6dc59b55bb6e42ab8fd177ce9ab92bd0fe1a1dd4ddb"
+    },
+    "ket_qua/kiem_tra/p_nn/P-NN_cap_toi_thieu_gpt-oss_120b_k5_am_tiet_p_nn.jsonl": {
+      "so_ban_ghi": 89,
+      "nhan": {
+        "CHUA_DU": 66,
+        "SAI": 10,
+        "LECH": 10,
+        "DUNG": 3
+      },
+      "sha256": "e370cc0b30ca67e9b3cfe5b5989567c99f1e8024b582ea3d64a48c5eed0f24c5"
+    },
+    "ket_qua/kiem_tra/p_nn/P-NN_chinh_gpt-oss_120b_k5_am_tiet_p_nn.jsonl": {
+      "so_ban_ghi": 216,
+      "nhan": {
+        "DUNG": 33,
+        "CHUA_DU": 165,
+        "LECH": 9,
+        "SAI": 8,
+        "LOI": 1
+      },
+      "sha256": "95ee3010860ca1800117b13e584ca448eb08047a38afcbe4bfa05bcba2ac12a7"
+    }
+  },
+  "trich_xuat": {
+    "ket_qua/kiem_tra/trich_xuat/cap_toi_thieu_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 89,
+      "so_loi": 0,
+      "sha256": "bd932ff5f26c2bcca77dba0d84f251fb7620333a4745501e7d732aa0b1db6f0f",
+      "loi": {}
+    },
+    "ket_qua/kiem_tra/trich_xuat/chinh_gpt-oss_120b_k5_am_tiet.jsonl": {
+      "so_ban_ghi": 216,
+      "so_loi": 1,
+      "sha256": "42688e518120231b728fc3d590232a7bb3af698cf5528a107280041566546060",
+      "loi": {
+        "tb-00300": "llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response"
+      }
+    },
+    "ket_qua/kiem_tra/trich_xuat_p_nn/cap_toi_thieu_gpt-oss_120b_k5_am_tiet_p_nn.jsonl": {
+      "so_ban_ghi": 89,
+      "so_loi": 0,
+      "sha256": "3f708d389c016e4a6abf1853f72a0766ed69c4f64176b0643910b8112238c29c",
+      "loi": {}
+    },
+    "ket_qua/kiem_tra/trich_xuat_p_nn/chinh_gpt-oss_120b_k5_am_tiet_p_nn.jsonl": {
+      "so_ban_ghi": 216,
+      "so_loi": 1,
+      "sha256": "596364e720ea350b4a40be54cabd34cda804b4d8bc1e00ff99d85c74279cb506",
+      "loi": {
+        "tb-00300": "llm_khong_tra_ve_dung: empty_blocked_or_incomplete_response"
+      }
+    }
+  },
+  "su_co": [
+    "Lần chạy đầu không gọi LLM: script chặn tập kiểm tra khi thiếu cờ --cho-phep-tap-kiem-tra; xóa đầu ra rỗng, chạy lại có cờ.",
+    "Lần thứ hai bị dừng sau 6 lượt gọi vì script chạy P-NN bằng chay_trich_xuat ở thư mục riêng (sẽ gọi LLM lại). Đổi sang tính P-NN offline bằng scripts/xu_ly_lai.py --khong-neo-nguon từ tra_ve_tho đã lưu (0 lượt gọi).",
+    "tb-00300: hai lần gọi trích xuất đều rỗng (empty_blocked_or_incomplete_response); giữ LOI theo mục 3.5.1, không gọi lại.",
+    "scripts/xu_ly_lai.py: với P-NN, đổi cờ neo_nguon, kiem_day_du của bản ghi LOI sang False để chay_p.py nhận tệp (bản ghi vẫn ra LOI). Tệp này không thuộc phần khóa; không đổi src, cấu hình hay câu lệnh.",
+    "scripts/chay_b3.py: thêm --tap-kiem-tra <tệp> (cần cờ cho phép) để chạy B3 trên phần kiểm tra; giữ mô hình, cách ghép, k đã khóa."
+  ]
+}

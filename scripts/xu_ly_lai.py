@@ -25,10 +25,18 @@ def doc_jsonl(duong):
 
 
 def xu_ly_lai_tep(duong_vao, khong_neo_nguon=False, thu_muc_cache=THU_MUC_CACHE, cho_phep_tap_kiem_tra=False):
-    """Danh sách bản ghi đã chạy lại của một tệp trích xuất; mặc định bỏ bản ghi của tập kiểm tra (T3.5 quy tắc 4)."""
+    """Danh sách bản ghi đã chạy lại của một tệp trích xuất; mặc định bỏ bản ghi của tập kiểm tra (T3.5 quy tắc 4).
+
+    Bản ghi lỗi gọi LLM (chưa có tra_ve_tho) được tx.xu_ly_lai giữ nguyên cả cờ; với P-NN script đổi cờ của chúng sang False
+    để cả tệp cùng thiết lập (chay_p.py đòi một thiết lập duy nhất). Bản ghi đó vẫn mang loi nên P vẫn trả LOI."""
     co = None if not khong_neo_nguon else False
     ban_ghi = tap.loc_va_bao(doc_jsonl(duong_vao), cho_phep_tap_kiem_tra)
-    return [tx.xu_ly_lai(b, neo_nguon=co, kiem_day_du=co, thu_muc_cache=thu_muc_cache) for b in ban_ghi]
+    ra = [tx.xu_ly_lai(b, neo_nguon=co, kiem_day_du=co, thu_muc_cache=thu_muc_cache) for b in ban_ghi]
+    if khong_neo_nguon:
+        for b in ra:
+            if b.get("tra_ve_tho") is None:
+                b["neo_nguon"] = b["kiem_day_du"] = False
+    return ra
 
 
 def main(argv=None):
