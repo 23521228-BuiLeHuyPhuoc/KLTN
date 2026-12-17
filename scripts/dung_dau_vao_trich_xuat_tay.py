@@ -60,7 +60,12 @@ def doan(mm):
 nfc = lambda s: ' '.join(unicodedata.normalize('NFC', s or '').split())
 # Câu người thực hiện chọn dòng trích khác câu trích đầu của nhãn (mã đoạn phải nằm trong bằng chứng của nhãn).
 # tb-00047: bảng thông số #044 có dòng ghi nhầm "bật ANC … 30" ngay cạnh dòng 26 giờ, nên trích ở bảng so sánh #042 (14/12/2026).
-CHON_DOAN = {'tb-00047': ('tn-samsung-buds3pro#042', 'Đến 6,0/26 giờ (Tính năng ANC Bật)')}
+# tb-00112 (tập kiểm tra): dòng "5ATM + IP68 / MIL-STD-810H" không ghi ISO 22810 hay 50 m như tuyên bố; người thực hiện chọn câu có
+# nguyên văn "ISO 22810:2010" ở #595 (17/12/2026).
+CHON_DOAN = {'tb-00047': ('tn-samsung-buds3pro#042', 'Đến 6,0/26 giờ (Tính năng ANC Bật)'),
+             'tb-00112': ('dh-samsung-galaxywatch8#595', 'Chứng nhận cấp độ kháng nước 5ATM: Đã được thử nghiệm bằng cách thả chìm thiết bị '
+                          'ở độ sâu 50 m trong nước thường trong 10 phút, để yên và không có bất kỳ chuyển động nào để đáp ứng các '
+                          'yêu cầu của ISO 22810:2010.')}
 ra, tu_vung = [], {}
 for i in mau:
     t = tb[i]; n = nhan[i]; nhom = tx.nhom_cua_mau(t['ma_mau'])
