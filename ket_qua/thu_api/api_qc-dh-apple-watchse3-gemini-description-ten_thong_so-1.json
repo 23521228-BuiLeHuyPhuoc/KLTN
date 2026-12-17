@@ -1,0 +1,58 @@
+{
+  "phien_ban_he_thong": "commit=5f8aaa2; mo_hinh=gpt-oss:120b; k=5; cach_tach=am_tiet; cau_lenh_trich_xuat=428e6f89bbe0; cau_lenh_tach=856f7895f3f7",
+  "ket_qua": [
+    {
+      "tuyen_bo": "Apple Watch SE 3 thời lượng pin lên đến 18 giờ",
+      "thuoc_tinh": "thoi_luong_pin",
+      "nhan": "DUNG",
+      "doan_nguon": [
+        {
+          "ma_doan": "dh-apple-watchse3#008",
+          "noi_dung": "Âm Thanh\nLoa\nMicrô\nPhát nhạc\nNguồn Điện Và Thời Lượng Pin\nPin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường\nLên đến 32 giờ ở Chế Độ Nguồn Điện Thấp\nLên đến 7 giờ khi tập luyện ngoài trời\nTích hợp pin sạc lithium-ion\nKhả năng sạc nhanh\nThời lượng pin cả ngày được tính dựa trên tình huống sử dụng sau đây: 300 lần xem giờ, 90 thông báo, 15 phút sử dụng ứng dụng, và một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, trong chu kỳ 18 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 18 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm tổng cộng 4 giờ kết nối mạng di động và 14 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 18 giờ. Thời lượng pin ở Chế Độ Nguồn Điện Thấp, bao gồm cả theo dõi giấc ngủ, được tính dựa trên tình huống sử dụng sau đây: 430 lần xem giờ, 130 thông báo, 20 phút sử dụng ứng dụng, một lần tập luyện 60 phút có phát nhạc từ Apple Watch qua Bluetooth, và 6 giờ theo dõi giấc ngủ trong chu kỳ 32 giờ; mức sử dụng Apple Watch SE 3 (GPS) bao gồm kết nối với iPhone qua Bluetooth trong suốt 32 giờ thử nghiệm; mức sử dụng Apple Watch SE 3 (GPS + Cellular) bao gồm kết nối mạng di động khi có nhu cầu và 24 giờ kết nối với iPhone qua Bluetooth trong chu kỳ 32 giờ. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nBài tập được thử nghiệm khi không ghép đôi với iPhone và có bật cảm biến nhịp tim trong suốt các buổi tập luyện chạy bộ ngoài trời. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) phiên bản tiền sản xuất; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành. Thời lượng pin thay đổi tùy thuộc cách sử dụng, cấu hình, mạng di động, cường độ tín hiệu, và nhiều yếu tố khác; các kết quả thực tế sẽ khác nhau.\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+        }
+      ],
+      "trich": "Pin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường",
+      "ly_do": "Khớp với tài liệu: “Pin dùng cả ngày, lên đến 18 giờ khi sử dụng bình thường”."
+    },
+    {
+      "tuyen_bo": "Apple Watch SE 3 sạc 80% trong 45 phút",
+      "thuoc_tinh": "sac_nhanh",
+      "nhan": "LECH",
+      "doan_nguon": [
+        {
+          "ma_doan": "dh-apple-watchse3#009",
+          "noi_dung": "Sạc lên đến 80% trong khoảng 45 phút\nSạc 15 phút cho thời gian sử dụng bình thường lên đến 8 giờ\nSạc 8 phút cho thời gian theo dõi giấc ngủ lên đến 8 giờ\nTìm hiểu thêm\nThời gian sạc là từ 0-80% và 0-100% bằng cách sử dụng Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch đi kèm. Thử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thử nghiệm sạc nhanh được thực hiện với các thiết bị Apple Watch cạn pin. Thời gian được đo từ thời điểm logo Apple xuất hiện khi thiết bị khởi động. Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 bằng cách ghép đôi từng phiên bản tiền sản xuất của Apple Watch SE 3 (GPS) và Apple Watch SE 3 (GPS + Cellular) với iPhone; tất cả các thiết bị đều được thử nghiệm với phần mềm tiền phát hành, Cáp Sạc Nhanh Từ Tính Có Đầu Nối USB-C Của Apple Watch (Phiên bản A2515) và Bộ Tiếp Hợp Nguồn USB-C 20W của Apple (Phiên bản A2305). Thời gian sạc thay đổi tùy thuộc vào bộ tiếp hợp, khu vực, chế độ cài đặt, mức pin ban đầu, cách sử dụng và các yếu tố môi trường; các kết quả thực tế sẽ khác nhau."
+        }
+      ],
+      "trich": "Sạc lên đến 80% trong khoảng 45 phút",
+      "ly_do": "Giá trị 45 phút chỉ đạt khi bộ tiếp hợp 20W trở lên; tuyên bố được hiểu là chỉ có đồ trong hộp. Nguồn: “Sạc lên đến 80% trong khoảng 45 phút”."
+    },
+    {
+      "tuyen_bo": "Apple Watch SE 3 sáng 1000 nit dưới ánh nắng",
+      "thuoc_tinh": "do_sang",
+      "nhan": "CHUA_DU",
+      "doan_nguon": [
+        {
+          "ma_doan": "dh-apple-watchse3#007",
+          "noi_dung": "Màn hình Retina Luôn Bật với OLED và LTPO\nKính cường lực Ion-X ở mặt trước với khả năng chống nứt gấp 4 lần\nĐộ sáng đỉnh 1000 nit\nĐộ sáng tối thiểu 2 nit\nMật độ 326 pixel mỗi inch\nMặt kính Ion-X của Apple Watch SE 3 có khả năng chống nứt tốt hơn gấp 4 lần so với Apple Watch SE 2."
+        }
+      ],
+      "trich": "Độ sáng đỉnh 1000 nit",
+      "ly_do": "Chưa xác định được điều kiện của tuyên bố: “dưới ánh nắng”."
+    },
+    {
+      "tuyen_bo": "Apple Watch SE 3 chống nước ở độ sâu 50m",
+      "thuoc_tinh": "khang_nuoc",
+      "nhan": "DUNG",
+      "doan_nguon": [
+        {
+          "ma_doan": "dh-apple-watchse3#016",
+          "noi_dung": "Phát Hiện Va Chạm\nGiám sát tiếng ồn\nQuay Về\nKiểm Tra\nĐộ Bền\nChống nước ở độ sâu 50m (chống nước khi bơi)\nKết Nối\nTất cả các phiên bản\nHỗ trợ mạng Wi-Fi 2,4GHz\nWi-Fi 4 (802.11n)\nBluetooth 5.3\nGPS L1 (GLONASS, Galileo, QZSS và BeiDou)\nApple Pay\nGymKit\nPhiên bản A3326 và A3328\nHỗ trợ RedCap cho LTE\nFDD-LTE (Băng tần 1, 2, 3, 4, 5, 7, 8, 12, 13, 14, 17, 18, 19, 20, 25, 26, 28, 66, 71)\nTDD-LTE (Băng tần 38, 39, 40, 41)\nTính năng SOS Khẩn Cấp yêu cầu kết nối mạng di động hoặc cuộc gọi Wi-Fi với kết nối Internet từ Apple Watch hoặc iPhone gần đó. Bạn có thể dùng các phiên bản Apple Watch hỗ trợ kết nối di động để gọi khẩn cấp tại nhiều địa điểm, với điều kiện phải có dịch vụ di động khả dụng. Một số mạng di động có thể không chấp nhận cuộc gọi khẩn cấp từ Apple Watch nếu Apple Watch của bạn chưa được kích hoạt, nếu không tương thích hoặc chưa được cấu hình để hoạt động trên một mạng di động nhất định, hoặc nếu chưa được thiết lập dịch vụ di động, hoặc nếu mạng di động không hỗ trợ cuộc gọi khẩn cấp qua IMS. Truy cập support.apple.com/vi-vn/108374 và apple.com/vn/watch/cellular để biết thêm thông tin.\nApple Watch SE 3 có khả năng chống nước ở độ sâu 50 mét theo tiêu chuẩn ISO 22810:2010. Điều này có nghĩa là sản phẩm có thể được sử dụng cho các hoạt động dưới nước nông như bơi lội trong bể bơi hoặc dưới biển. Khuyến nghị không sử dụng Apple Watch SE 3 cho hoạt động lặn với bình dưỡng khí, lướt ván, hoặc các môn thể thao dưới nước tốc độ cao hay các hoạt động dưới độ sâu cho phép. Khả năng chống nước không phải là điều kiện cố định và có thể giảm theo thời gian. Để biết thêm thông tin, vui lòng truy cập support.apple.com/vi-vn/109522 .\nApple Pay không khả dụng tại một số thị trường. Để biết danh sách các quốc gia và khu vực hỗ trợ Apple Pay, vui lòng truy cập support.apple.com/vi-vn/HT207957.\nCần có gói cước không dây cho dịch vụ dữ liệu di động. Vui lòng liên hệ với nhà cung cấp dịch vụ của bạn để biết thêm chi tiết. Khả năng kết nối có thể thay đổi tùy thuộc vào tình trạng sẵn có của mạng. Truy cập apple.com/vn/watch/cellular để biết danh sách các nhà cung cấp dịch vụ mạng không dây hợp tác và tính phù hợp. Truy cập support.apple.com/vi-vn/HT207578 để xem thêm hướng dẫn về cách thiết lập."
+        }
+      ],
+      "trich": "Chống nước ở độ sâu 50m (chống nước khi bơi) | Apple Watch SE 3 có khả năng chống nước ở độ sâu 50 mét theo tiêu chuẩn ISO 22810:2010.",
+      "ly_do": "Khớp với tài liệu: “Chống nước ở độ sâu 50m (chống nước khi bơi)”."
+    }
+  ],
+  "thoi_gian_ms": 45241.9
+}

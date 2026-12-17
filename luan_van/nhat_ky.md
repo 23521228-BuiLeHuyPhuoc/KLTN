@@ -115,6 +115,14 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 17/12/2026 — Bước 34 (thử API với 3 quảng cáo thật)
+
+- Người thực hiện bảo "Làm Bước 34". Agent `coder` viết `scripts/thu_api.py` (kèm `scripts/thu_api_gia.py` để bơm LLM giả cho uvicorn, 5 test); Claude kiểm và chạy bản thật.
+- Máy chưa có Docker nên chạy API bằng `uvicorn` ở 127.0.0.1 với cấu hình đã khóa (commit 5f8aaa2, `gpt-oss:120b` qua Ollama, k = 5, âm tiết). `api.py` vẫn mặc định `gemini-3.6-flash`; không sửa sau khi khóa, nên khi chạy phải đặt `KIEMCHUNG_MO_HINH=gpt-oss:120b`.
+- 3 bài tập phát triển, mỗi nhóm bài có mã nhỏ nhất: iPhone 17 (5 tuyên bố), Apple Watch SE 3 (4), Galaxy Buds3 Pro (3). `GET /mau-san-pham` trả 12 mẫu. Kết quả API trùng chạy trực tiếp `tach_bai` rồi `p.kiem_chung` (cùng bộ nhớ đệm LLM) ở 12/12 tuyên bố, so nhãn, thuộc tính, đoạn nguồn, trích và lý do. API chưa trả quy tắc D nên trường này chưa so.
+- Phía API 16 lượt gọi: 15 thành công, 1 lượt trả rỗng rồi gọi lại được; khoảng 72 nghìn token vào, 51 nghìn token ra.
+- Đây là phép thử nối dây, không phải đánh giá: nhãn của 12 tuyên bố tách tự động không so với nhãn chuẩn.
+
 ## 17/12/2026 — Bước 33 (khóa cấu hình, niêm phong nhãn)
 
 - Người thực hiện bảo không cần soạn thư CBHD, làm tiếp. Ô xin CBHD duyệt T6.6 và ô gửi CBHD tệp khóa để người thực hiện tự lo.
