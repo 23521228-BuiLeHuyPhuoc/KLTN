@@ -1,0 +1,9 @@
+phan_nhom,gia_tri,so_tu_dong,so_tach_tay,so_cap,precision,recall,so_cap_co_dieu_kien,so_cap_cung_dieu_kien,ty_le_cung_dieu_kien
+chung,tat_ca,205,216,185,0.902439,0.856481,0,0,
+che_do,ten,35,36,32,0.914286,0.888889,0,0,
+che_do,ten_thong_so,170,180,153,0.9,0.85,0,0,
+llm_sinh,gemini-3.6-flash,89,93,78,0.876404,0.83871,0,0,
+llm_sinh,openai/gpt-oss-120b,116,123,107,0.922414,0.869919,0,0,
+nhom,dien_thoai,106,110,100,0.943396,0.909091,0,0,
+nhom,dong_ho,39,45,31,0.794872,0.688889,0,0,
+nhom,tai_nghe,60,61,54,0.9,0.885246,0,0,

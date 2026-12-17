@@ -1,0 +1,4 @@
+ban,n,n_cum,far,far_tu,far_mau,far_duoi,far_tren,recall_dung,recall_dung_tu,recall_dung_mau,recall_dung_duoi,recall_dung_tren,macro_f1,macro_f1_duoi,macro_f1_tren,f1_lech,f1_lech_duoi,f1_lech_tren
+P_dau_cuoi_cap_ghep,185,50,0.061224,3,49,0.0,0.147086,0.198529,27,136,0.127115,0.276944,0.271274,0.157922,0.349078,0.067797,0.0,0.147059
+P_tach_tay_cung_cau,185,50,0.020408,1,49,0.0,0.067806,0.220588,30,136,0.154542,0.289109,0.272479,0.13536,0.350702,0.042553,0.0,0.130507
+P_dau_cuoi_tinh_ca_cau_sot,216,53,0.192982,11,57,0.090869,0.314861,0.314465,50,159,0.242231,0.386216,0.290517,0.183476,0.366454,0.0625,0.0,0.138889
