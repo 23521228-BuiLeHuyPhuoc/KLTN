@@ -16,6 +16,7 @@ Chạy: .venv/Scripts/python.exe -X utf8 scripts/tao_trang_do_trich_xuat.py --va
 """
 import argparse
 import hashlib
+import html
 import json
 from pathlib import Path
 import sys
@@ -115,8 +116,14 @@ def json_nhung(du_lieu):
     return json.dumps(du_lieu, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def dung_html(du_lieu):
-    return MAU_HTML.replace("__DU_LIEU__", json_nhung(du_lieu))
+TIEU_DE = "Dò bản nháp trích xuất tay - tập phát triển"
+TIEU_DE_DAI = TIEU_DE + " (Bước 28, việc 28.3)"
+
+
+def dung_html(du_lieu, tieu_de=TIEU_DE, tieu_de_dai=TIEU_DE_DAI):
+    """tieu_de vào thẻ title, tieu_de_dai vào h1; mặc định giữ đúng trang Bước 28."""
+    return (MAU_HTML.replace("__TIEU_DE_DAI__", html.escape(tieu_de_dai)).replace("__TIEU_DE__", html.escape(tieu_de))
+            .replace("__DU_LIEU__", json_nhung(du_lieu)))
 
 
 # Mẫu HTML. Chuỗi thô (r"""), nên các \n... bên trong là của JavaScript. Không dùng ba dấu nháy kép trong đây.
@@ -125,7 +132,7 @@ MAU_HTML = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dò bản nháp trích xuất tay - tập phát triển</title>
+<title>__TIEU_DE__</title>
 <style>
 :root {
   --nen: #f4f5f7; --khung: #ffffff; --chu: #1c2026; --phu: #5a6370; --vien: #d3d8df;
@@ -240,7 +247,7 @@ details.hd > summary { cursor: pointer; font-weight: 700; font-size: 13px; paddi
 </head>
 <body>
 <header id="dau">
-  <h1>Dò bản nháp trích xuất tay - tập phát triển (Bước 28, việc 28.3)</h1>
+  <h1>__TIEU_DE_DAI__</h1>
   <p class="nhac">Mỗi câu có hai phiếu: phiếu của tuyên bố và phiếu của dòng tài liệu được tô vàng. Chỉ ghi điều kiện chữ nêu rõ, <b>KHÔNG</b> ghi cách hiểu mặc định. Dòng tài liệu tính cả tiêu đề nhóm ngay phía trên và chú thích của đoạn. Bản nháp do AI soạn: sửa ô sai, ô đúng để nguyên, rồi bấm <b>Đã dò xong</b>.</p>
   <details class="hd">
     <summary>Cách điền từng dòng của phiếu</summary>
@@ -896,6 +903,10 @@ def main(argv=None):
     ap.add_argument("--nhap", type=Path, required=True, help="bản nháp JSONL (id, tuyen_bo, bang_chung, ghi_chu)")
     ap.add_argument("--ra", type=Path, required=True, help="đường dẫn HTML sinh ra")
     ap.add_argument("--nhap-cu", type=Path, help="bản nháp trang đang dùng trước đây: ô người dò chưa sửa sẽ lấy theo bản nháp mới")
+    ap.add_argument("--tieu-de", default=TIEU_DE, help="tiêu đề trang (thẻ title); h1 thêm phần trong ngoặc của --buoc")
+    ap.add_argument("--buoc", default="Bước 28, việc 28.3", help="ghi chú bước trong ngoặc ở h1")
+    ap.add_argument("--khoa-luu", default=KHOA_LUU, help="khóa localStorage; trang khác tập dữ liệu nên dùng khóa khác")
+    ap.add_argument("--tep-xuat", default=TEP_XUAT, help="tên tệp JSONL khi bấm Xuất JSONL")
     args = ap.parse_args(argv)
     with open(args.vao, encoding="utf-8-sig") as f:
         dau_vao = json.load(f)
@@ -906,8 +917,9 @@ def main(argv=None):
         sys.exit(str(e))
     for c in canh_bao:
         print("cảnh báo:", c, file=sys.stderr)
+    du_lieu["trang"]["khoa"], du_lieu["trang"]["tep_xuat"] = args.khoa_luu, args.tep_xuat
     args.ra.parent.mkdir(parents=True, exist_ok=True)
-    args.ra.write_text(dung_html(du_lieu), encoding="utf-8", newline="\n")
+    args.ra.write_text(dung_html(du_lieu, args.tieu_de, f"{args.tieu_de} ({args.buoc})"), encoding="utf-8", newline="\n")
     so_bc = sum(1 for t in du_lieu["tuyen_bo"] if t["bang_chung"])
     print(f"đã sinh {args.ra}: {len(du_lieu['tuyen_bo'])} tuyên bố ({so_bc} có bằng chứng), {len(dau_vao['tu_vung'])} nhóm/thuộc tính, "
           f"{args.ra.stat().st_size / 1024:.0f} KB")

@@ -4,20 +4,25 @@ Mỗi câu: chữ tuyên bố, mã mẫu, bằng chứng của nhãn (mã đoạ
 data/nhan/chinh.jsonl), từ vựng điều kiện theo nhóm và thuộc tính, các kiểu giá trị. Không đọc kết quả trích xuất của P.
 
 Dùng: python scripts/dung_dau_vao_trich_xuat_tay.py data/nhan/dau_vao_trich_xuat_tay.json
+Bước 38 (30 câu tập kiểm tra): thêm --kiem-tra; mẫu đọc ở data/nhan/mau_trich_xuat_tay_kiem_tra.json, bằng chứng lấy theo nhãn ở
+data/nhan/chinh_kiem_tra.jsonl. Đầu vào chỉ chứa mã đoạn, câu trích và văn bản đoạn, không chứa nhãn hay lý do nhãn.
+    python scripts/dung_dau_vao_trich_xuat_tay.py data/nhan/dau_vao_trich_xuat_tay_kiem_tra.json --kiem-tra
 """
 from pathlib import Path
 import difflib, json, re, sys, unicodedata
 GOC = str(Path(__file__).resolve().parents[1]) + '/'
 sys.path.insert(0, GOC + 'src')
 from kiemchung import trich_xuat as tx, truy_hoi
-mau = json.load(open(GOC + 'data/nhan/mau_trich_xuat_tay.json', encoding='utf-8'))['ma_tuyen_bo']
+KIEM_TRA = '--kiem-tra' in sys.argv[2:]
+mau = json.load(open(GOC + ('data/nhan/mau_trich_xuat_tay_kiem_tra.json' if KIEM_TRA else 'data/nhan/mau_trich_xuat_tay.json'),
+                     encoding='utf-8'))['ma_tuyen_bo']
 tb = {}
 for f in ('data/tuyen_bo/thu.jsonl', 'data/tuyen_bo/chinh.jsonl'):
     for l in open(GOC + f, encoding='utf-8'):
         if l.strip():
             r = json.loads(l); tb[r['id']] = r
 nhan = {}
-for f in ('data/nhan/thu_luot2.jsonl', 'data/nhan/chinh.jsonl'):
+for f in (('data/nhan/chinh_kiem_tra.jsonl',) if KIEM_TRA else ('data/nhan/thu_luot2.jsonl', 'data/nhan/chinh.jsonl')):
     for l in open(GOC + f, encoding='utf-8'):
         if l.strip():
             r = json.loads(l); nhan[r['id']] = r

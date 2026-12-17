@@ -999,12 +999,12 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Với mỗi lỗi của P (tối đa 60, lấy ngẫu nhiên nếu nhiều hơn), xác định nguồn gốc: tách tuyên bố, truy hồi, trích xuất, quyết định, hay nhãn chuẩn.
-- [ ] Lỗi do nhãn chuẩn thì không sửa nhãn; ghi vào mục mối đe dọa đến tính hợp lệ ([T6.3](#t6-3)).
-- [ ] Phân loại theo kiểu lỗi: sai sản phẩm, sai phiên bản, sai điều kiện, thiếu bằng chứng.
-- [ ] Với lỗi điều kiện, ghi thêm nguyên nhân: cấu hình chưa bao phủ/sai phạm vi áp dụng; truy hồi thiếu chú thích; trích xuất bỏ sót/sai; quyết định sai dù trường đầu vào đúng. Không sửa cấu hình theo tập kiểm tra sau khi khóa ở Bước 33.
-- [ ] Gán tay giá trị đúng của từng trường cho 30 tuyên bố tập kiểm tra rồi tính độ đúng trích xuất trên tập kiểm tra.
-- [ ] Chọn 3–5 trường hợp điển hình để đưa vào khóa luận.
+- [x] Với mỗi lỗi của P (tối đa 60, lấy ngẫu nhiên nếu nhiều hơn), xác định nguồn gốc: tách tuyên bố, truy hồi, trích xuất, quyết định, hay nhãn chuẩn. *(17/12: P sai 159/216 tuyên bố thường; mẫu 60 lỗi, seed 20261217. Trích xuất 39, quyết định 21 (cấu hình chưa bao phủ 16, luật 5), truy hồi 0, tách tuyên bố 0, nhãn chuẩn 0. Lỗi cấu hình xếp vào nguồn quyết định. `ket_qua/kiem_tra/phan_tich_loi/phan_loai_60.csv`, `scripts/phan_tich_loi.py`.)*
+- [x] Lỗi do nhãn chuẩn thì không sửa nhãn; ghi vào mục mối đe dọa đến tính hợp lệ ([T6.3](#t6-3)). *(17/12: không sửa nhãn nào. 5/60 lỗi có nhãn phụ thuộc cách hiểu đã đo ở Bước 37, cùng chỗ tài liệu OPPO tự mâu thuẫn về dung lượng pin, ghi ở mục 6 của `ket_qua/phan_tich_loi.md` để đưa vào T6.3.)*
+- [x] Phân loại theo kiểu lỗi: sai sản phẩm, sai phiên bản, sai điều kiện, thiếu bằng chứng. *(17/12: sai điều kiện 55/60, thiếu bằng chứng 5/60, không có lỗi sai sản phẩm hay sai phiên bản.)*
+- [x] Với lỗi điều kiện, ghi thêm nguyên nhân: cấu hình chưa bao phủ/sai phạm vi áp dụng; truy hồi thiếu chú thích; trích xuất bỏ sót/sai; quyết định sai dù trường đầu vào đúng. Không sửa cấu hình theo tập kiểm tra sau khi khóa ở Bước 33. *(17/12: trong 55 lỗi điều kiện: trích xuất 34, cấu hình 16, quyết định sai 5, truy hồi thiếu chú thích 0. Không sửa cấu hình. `nham_vai`: 0 trong nhãn chuẩn (216 câu thường, 89 cặp); P tự nhầm số phút sạc làm giá trị ở 3 câu.)*
+- [ ] Gán tay giá trị đúng của từng trường cho 30 tuyên bố tập kiểm tra rồi tính độ đúng trích xuất trên tập kiểm tra. *(17/12: đã chọn 30 câu phân tầng theo mẫu, seed 20261217; agent Sonnet soạn bản nháp không xem nhãn; trang dò `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html`. Chờ người thực hiện dò.)*
+- [x] Chọn 3–5 trường hợp điển hình để đưa vào khóa luận. *(17/12: 5 trường hợp ở mục 7 của `ket_qua/phan_tich_loi.md`: tb-00197, tb-00160, tb-00286, tb-00236, tb-00322.)*
 
 **Làm ra:** `ket_qua/phan_tich_loi.md`.
 
