@@ -16,6 +16,7 @@ Các tệp sau chỉ ghi khi có tham số (logic ở src/kiemchung/bao_cao_ket_
     tach_tu_dong.csv     --tach-tu-dong tệp --tach-tay tệp: Precision, Recall của tách tự động (chung, che_do, llm_sinh, nhom)
     chi_phi.csv          --chi-phi TEN=tệp (lặp lại; P dùng tệp của chay_trich_xuat.py) [--gia-token json] [--tran-mac-dinh TEN=SO]
     ty_le_theo_che_do.csv  --ty-le-che-do: số, tỷ lệ Lệch và Sai chuẩn theo che_do, KTC theo cụm
+    ty_le_lech_sai_theo_chieu.csv  cùng cờ: như trên theo che_do, llm_sinh, loai_bai và hai chiều ghép với che_do (Bước 39)
     bao_phu.csv          --bao-phu [--trich-xuat tệp]: độ bao phủ theo hãng, nhóm (bản ghi của hệ chính phải có dong_d, vet)
     bang_bo_nhom.csv     --bang-bo-nhom: FAR, Recall Đúng của mọi hệ khi giữ/bỏ D1b và mau_thuan_khop_ca_hai của hệ chính
     loai_bien_doi.csv    --f1-lech-theo-loai (cần --cap-toi-thieu): P, R, F1 nhãn Lệch theo loại biến đổi và cả tập, KTC theo cụm
@@ -91,7 +92,7 @@ def doc_mau_san_pham(duong):
 
 
 def chon_mau(tuyen_bo, tap, cap_toi_thieu, mau_san_pham, chia_tap):
-    """Danh sách hàng {id, cum, ma_mau, nhom, hang, llm_sinh, che_do, loai_bien_doi} của mẫu tính, theo thứ tự tệp tuyên bố."""
+    """Danh sách hàng {id, cum, ma_mau, nhom, hang, llm_sinh, che_do, loai_bai, loai_bien_doi} của mẫu tính, theo thứ tự tệp tuyên bố."""
     theo_id = {}
     for tb in tuyen_bo:
         if tb["id"] in theo_id:
@@ -121,6 +122,7 @@ def chon_mau(tuyen_bo, tap, cap_toi_thieu, mau_san_pham, chia_tap):
         hang.append({"id": tb["id"], "cum": goc["ma_qc"], "ma_mau": ma_mau, "nhom": sp["nhom"], "hang": sp["hang"],
                      "llm_sinh": tb.get("llm_sinh") or goc.get("llm_sinh"),
                      "che_do": tb.get("che_do") or goc.get("che_do"),
+                     "loai_bai": tb.get("loai_bai") or goc.get("loai_bai"),
                      "loai_bien_doi": khop.group(2) if khop else None})
     if not hang:
         raise ValueError("mẫu tính rỗng (kiểm --tap, --cap-toi-thieu và tệp tuyên bố)")
@@ -431,6 +433,9 @@ def ghi_bang_phu(args, phu, hang, he, ra):
     if args.ty_le_che_do:
         ghi_csv(ra / "ty_le_theo_che_do.csv", ["che_do", "n", "so_lech", "ty_le_lech", "lech_duoi", "lech_tren", "so_sai", "ty_le_sai",
                                                "sai_duoi", "sai_tren"], bc.ty_le_theo_che_do(hang, n, seed))
+        ghi_csv(ra / "ty_le_lech_sai_theo_chieu.csv", ["chieu", "gia_tri", "n", "so_lech", "ty_le_lech", "lech_duoi", "lech_tren",
+                                                       "so_sai", "ty_le_sai", "sai_duoi", "sai_tren"],
+                bc.ty_le_lech_sai_theo_chieu(hang, n, seed))
     if args.bao_phu:
         cot = ["chieu", "gia_tri", "n_tuyen_bo", "n_gia_tri_bang_chung", "n_co_dieu_kien_khac", "ty_le_co_dieu_kien_khac"]
         for c in ("dieu_kien_la", "chua_xac_dinh_khac", "khong_co_mac_dinh", "trich_xuat_that_bai", "mau_thuan_tai_lieu",

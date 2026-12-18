@@ -162,20 +162,41 @@ def chi_phi(ban_ghi_theo_he, cum_cua, gia_token=None, tran_ghi_de=None):
 
 # 4. Tỷ lệ Lệch và Sai theo chế độ sinh
 
+def _lech_sai(con, n, seed):
+    """{n, so_lech, ty_le_lech, lech_duoi, lech_tren, so_sai, ...} trên nhãn chuẩn của con; con rỗng: n = 0, các ô khác None."""
+    d = {"n": len(con)}
+    for nhan, khoa in (("LECH", "lech"), ("SAI", "sai")):
+        tu = sum(1 for h in con if h["chuan"] == nhan)
+        d[f"so_{khoa}"], d[f"ty_le_{khoa}"] = tu, _chia(tu, len(con))
+        d[f"{khoa}_duoi"], d[f"{khoa}_tren"] = _khoang(
+            con, lambda ds, nhan=nhan: _chia(sum(1 for h in ds if h["chuan"] == nhan), len(ds)), n, seed)
+    return d
+
+
 def ty_le_theo_che_do(hang, n=1000, seed=2026):
     """Trên nhãn chuẩn (hang có chuan): mỗi che_do (ten, ten_thong_so và mọi giá trị khác có mặt, rồi tat_ca) một dòng với số và tỷ lệ
     tuyên bố Lệch, Sai trên mọi tuyên bố của chế độ, kèm KTC bootstrap theo cụm. Chế độ không có tuyên bố nào: n = 0, các ô khác trống."""
     cac = sorted({h["che_do"] for h in hang if h["che_do"] is not None})
     cac = [*CHE_DO, *[c for c in cac if c not in CHE_DO]]
+    return [{"che_do": ten, **_lech_sai(con, n, seed)}
+            for ten, con in [(c, [h for h in hang if h["che_do"] == c]) for c in cac] + [("tat_ca", list(hang))]]
+
+
+CHIEU_LECH_SAI = ("che_do", "llm_sinh", "loai_bai", ("che_do", "llm_sinh"), ("che_do", "loai_bai"))
+
+
+def ty_le_lech_sai_theo_chieu(hang, n=1000, seed=2026, chieu=CHIEU_LECH_SAI):
+    """Như ty_le_theo_che_do nhưng theo nhiều chiều mô tả (T6.7, Bước 39): mỗi giá trị có mặt của mỗi chiều một dòng
+    {chieu, gia_tri, n, so_lech, ty_le_lech, KTC, so_sai, ...}, rồi dòng tat_ca. Chiều ghép (tuple) ghi "che_do+llm_sinh",
+    giá trị "ten+gemini-3.6-flash". Hàng thiếu giá trị (None) của một chiều không vào các dòng của chiều đó."""
     dong = []
-    for ten, con in [(c, [h for h in hang if h["che_do"] == c]) for c in cac] + [("tat_ca", list(hang))]:
-        d = {"che_do": ten, "n": len(con)}
-        for nhan, khoa in (("LECH", "lech"), ("SAI", "sai")):
-            tu = sum(1 for h in con if h["chuan"] == nhan)
-            d[f"so_{khoa}"], d[f"ty_le_{khoa}"] = tu, _chia(tu, len(con))
-            d[f"{khoa}_duoi"], d[f"{khoa}_tren"] = _khoang(
-                con, lambda ds, nhan=nhan: _chia(sum(1 for h in ds if h["chuan"] == nhan), len(ds)), n, seed)
-        dong.append(d)
+    for c in chieu:
+        khoa = c if isinstance(c, tuple) else (c,)
+        cua = [(tuple(h.get(k) for k in khoa), h) for h in hang]
+        for gt in sorted({g for g, _ in cua if None not in g}):
+            con = [h for g, h in cua if g == gt]
+            dong.append({"chieu": "+".join(khoa), "gia_tri": "+".join(gt), **_lech_sai(con, n, seed)})
+    dong.append({"chieu": "tat_ca", "gia_tri": "tat_ca", **_lech_sai(list(hang), n, seed)})
     return dong
 
 

@@ -82,7 +82,7 @@ So với tập phát triển: P đạt Macro-F1 0,930 và FAR 0/51 ở đó, B2 
 
 Vì mỗi mẫu có nhiều quảng cáo nói cùng một ý, một lỗi trích xuất ở trang nguồn lặp lại nhiều lần. Đây cũng là lý do KTC phải tính theo cụm.
 
-**Đối chiếu dự đoán ghi trước** (`data/cau_hinh/bao_phu_dieu_kien.md` mục 7): dự đoán đúng hướng. OPPO và Samsung (hai hãng không có trong tập phát triển) có tỷ lệ tuyên bố ra Chưa đủ thông tin do điều kiện lạ cao nhất:
+**Đối chiếu dự đoán ghi trước** (`data/cau_hinh/bao_phu_dieu_kien.md` mục 7): dự đoán đúng hướng. OPPO và Samsung (tập phát triển không có mẫu OPPO, và chỉ có tai nghe Samsung; sửa 18/12, bản trước ghi nhầm "hai hãng không có trong tập phát triển") có tỷ lệ tuyên bố ra Chưa đủ thông tin do điều kiện lạ cao nhất:
 
 | Hãng | Tuyên bố | Do điều kiện lạ | Giá trị bằng chứng có điều kiện lạ |
 |---|---|---|---|
