@@ -115,6 +115,14 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 18/12/2026 — Bước 40 (chạy thật trên CopyPro)
+
+- Gộp `main` mới nhất của CopyPro (`80556e9`: giao diện mới, CI/CD, 149 tệp) vào nhánh `kiem-chung-thong-so` trong worktree `NT114.Q21-Web-Copy-Writing-kiem-chung` (commit `6fe9bad`). Xung đột duy nhất ở `backend/package.json`: giữ `test`, `test:smoke` của `main` và `test:spec-verification` của nhánh. vitest 55/55, `tsc` không lỗi, `test:spec-verification` qua.
+- Bật ba phần bằng `.claude/launch.json` (tệp ở máy, không commit): dịch vụ Python cổng 8000 (`gpt-oss:120b`, k = 5, tách âm tiết, đúng cấu hình đã khóa), backend 4000 (`SPEC_VERIFIER_URL`), frontend 3000. Git Bash tự đổi `/api` thành đường dẫn Windows khi truyền biến môi trường, làm yêu cầu đăng nhập đi sai chỗ; thêm `MSYS2_ENV_CONV_EXCL='*'`.
+- Tài khoản mẫu trong `seed.js` không có trong MongoDB Atlas. Người thực hiện bảo Claude tự tạo tài khoản: tạo một tài khoản thử mới bằng mongoose (không chạy `seed.js` vì tệp này đặt lại mật khẩu tài khoản demo nếu đã có).
+- Gọi thẳng dịch vụ một bài OPPO Find X8 của tập kiểm tra: 10 tuyên bố, 111 giây khi kiểm lần lượt, quá giới hạn 60 giây của CopyPro. Người thực hiện chọn cách 1: `src/kiemchung/api.py` kiểm 4 tuyên bố cùng lúc (`KIEMCHUNG_SO_LUONG`, giữ thứ tự, cùng câu lệnh nên không đổi kết quả), `llm.py` khóa khi ghi nhật ký LLM; CopyPro chờ 180 giây (frontend 190 giây), commit CopyPro `538516c` (chưa đẩy). Hai tệp Python này không thuộc phần khóa nhưng nằm trong `src`, nên `src` nay khác tag `khoa-cau-hinh`; câu lệnh và cấu hình không đổi. Thêm 2 test.
+- Chạy qua giao diện: tạo bài OPPO Find X8 bằng Gemini 2.5 Flash, chọn mẫu, bấm kiểm chứng: 53 giây, 5 tuyên bố (Đúng 1, Lệch 1, Chưa đủ 3), trang chi tiết hiện lại kết quả đã lưu. Đủ điều kiện xong của Bước 40. Bảng hiện tuyên bố bằng chữ thường vì backend đổi bài sang chữ thường trước khi gửi (T7.3).
+
 ## 18/12/2026 — Bước 39 (duyệt và sửa cách chấm đầu–cuối)
 
 - Người thực hiện hỏi vì sao phép ghép không bắt cùng điều kiện. Opus đọc đủ 185 cặp ghép. Không bắt cùng điều kiện là chủ ý: nhãn chuẩn là nhãn của câu trong bài, máy tách đúng câu mà làm rơi điều kiện (khoảng 33 cặp theo Opus đếm, chưa dò; ví dụ bỏ "quang học", "cùng hộp sạc", "không dây") là lỗi đầu–cuối cần chấm.
