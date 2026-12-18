@@ -173,6 +173,17 @@ def test_doan_ngoai_truy_hoi_khong_cham_phia_tai_lieu(tmp_path):
     assert bo_sot["P"] == [1, 1, 0, 1] and dem[("P", "tai_lieu", "ca_phieu")][1] == 1
     md = dd.bao_cao_md(Path("d.jsonl"), [Path("a.jsonl")], 2, [], cac, False)
     assert "| P | 1 | 1/1 (100,0%) | 0 | 1 |" in md and "Ngoài truy hồi: tb-1." in md
+    assert md.startswith("# Độ đúng trích xuất bảy trường (Bước 28, việc 28.3)") and "Người dò sửa" not in md
+    # cách tính thứ hai: mục ngoài truy hồi vẫn chấm, tính như bỏ sót
+    kq2 = dd.cham_cau(dap_an(bang_chung=bc()), ghi, tinh_ngoai_truy_hoi=True)
+    assert kq2["ngoai_truy_hoi"] and kq2["bo_sot"] and not kq2["tai_lieu"]["ca_phieu"][0] and not kq2["tai_lieu"]["gia_tri"][0]
+    assert kq2["tuyen_bo"]["ca_phieu"][0]
+    cac2 = {"P": [("tb-1", kq2), ("tb-2", trong)], "P-NN": [("tb-1", kq2), ("tb-2", trong)]}
+    dem2, _, bo_sot2 = dd.tong_hop(cac2)
+    assert bo_sot2["P"] == [2, 2, 0, 1] and dem2[("P", "tai_lieu", "ca_phieu")][1] == 2
+    md2 = dd.bao_cao_md(Path("d.jsonl"), [Path("a.jsonl")], 2, [], cac2, False, "Bước 38", True, (0, 0))
+    assert md2.startswith("# Độ đúng trích xuất bảy trường (Bước 38)") and "tính như bỏ sót" in md2
+    assert "| P | 2 | 2/2 (100,0%) | 0 | 1 |" in md2 and "Người dò sửa 0 ô ở 0/2 câu" in md2
 
 
 # ---------- Mã IP ----------
