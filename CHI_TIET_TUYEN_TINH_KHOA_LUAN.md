@@ -62,7 +62,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 - [x] [Bước 36](#b36) · 02/12 · Chạy tập kiểm tra một lần
 - [x] [Bước 37](#b37) · 03/12 – 04/12 · Tính chỉ số, khoảng tin cậy, kiểm định
-- [ ] [Bước 38](#b38) · 05/12 – 06/12 · Phân tích lỗi theo nguồn gốc
+- [x] [Bước 38](#b38) · 05/12 – 06/12 · Phân tích lỗi theo nguồn gốc
 - [ ] [Bước 39](#b39) · 07/12 – 08/12 · Kết luận giả thuyết, viết phần kết quả
 - 🏁 [**Mốc 4** · 08/12 · Có kết quả tập kiểm tra](#m4)
 - [ ] [Bước 40](#b40) · 09/12 – 12/12 · Tích hợp vào CopyPro: backend và giao diện
@@ -1003,7 +1003,7 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 - [x] Lỗi do nhãn chuẩn thì không sửa nhãn; ghi vào mục mối đe dọa đến tính hợp lệ ([T6.3](#t6-3)). *(17/12: không sửa nhãn nào. 5/60 lỗi có nhãn phụ thuộc cách hiểu đã đo ở Bước 37, cùng chỗ tài liệu OPPO tự mâu thuẫn về dung lượng pin, ghi ở mục 6 của `ket_qua/phan_tich_loi.md` để đưa vào T6.3.)*
 - [x] Phân loại theo kiểu lỗi: sai sản phẩm, sai phiên bản, sai điều kiện, thiếu bằng chứng. *(17/12: sai điều kiện 55/60, thiếu bằng chứng 5/60, không có lỗi sai sản phẩm hay sai phiên bản.)*
 - [x] Với lỗi điều kiện, ghi thêm nguyên nhân: cấu hình chưa bao phủ/sai phạm vi áp dụng; truy hồi thiếu chú thích; trích xuất bỏ sót/sai; quyết định sai dù trường đầu vào đúng. Không sửa cấu hình theo tập kiểm tra sau khi khóa ở Bước 33. *(17/12: trong 55 lỗi điều kiện: trích xuất 34, cấu hình 16, quyết định sai 5, truy hồi thiếu chú thích 0. Không sửa cấu hình. `nham_vai`: 0 trong nhãn chuẩn (216 câu thường, 89 cặp); P tự nhầm số phút sạc làm giá trị ở 3 câu.)*
-- [ ] Gán tay giá trị đúng của từng trường cho 30 tuyên bố tập kiểm tra rồi tính độ đúng trích xuất trên tập kiểm tra. *(17/12: đã chọn 30 câu phân tầng theo mẫu, seed 20261217; agent Sonnet soạn bản nháp không xem nhãn; trang dò `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html`. Chờ người thực hiện dò.)*
+- [x] Gán tay giá trị đúng của từng trường cho 30 tuyên bố tập kiểm tra rồi tính độ đúng trích xuất trên tập kiểm tra. *(17/12: đã chọn 30 câu phân tầng theo mẫu, seed 20261217; trang dò `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html`. Bản nháp Sonnet bị bỏ trước khi dò; agent Opus soạn lại từ đầu, không xem nhãn hay đầu ra (18/30 câu phân vân). 18/12: người thực hiện dò đủ 30/30 câu, không sửa ô nào (giới hạn thiên lệch neo). Đáp án `data/nhan/trich_xuat_tay_kiem_tra.jsonl`; chấm bằng `scripts/do_dung_trich_xuat.py` (thêm `--buoc`, `--tinh-ngoai-truy-hoi`). Cả phiếu đúng: P tuyên bố 19/30 (63,3%), tài liệu 6/28 (21,4%; 2 câu ngoài truy hồi không chấm) hay 6/30 (20,0%; tính là bỏ sót); P−NN 17/30, 7/28. Tập phát triển: 41/50 và 32/44. Mục 8 của `ket_qua/phan_tich_loi.md`.)*
 - [x] Chọn 3–5 trường hợp điển hình để đưa vào khóa luận. *(17/12: 5 trường hợp ở mục 7 của `ket_qua/phan_tich_loi.md`: tb-00197, tb-00160, tb-00286, tb-00236, tb-00322.)*
 
 **Làm ra:** `ket_qua/phan_tich_loi.md`.

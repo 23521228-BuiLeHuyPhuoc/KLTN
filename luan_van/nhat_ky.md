@@ -115,6 +115,14 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 18/12/2026 — Bước 38 (độ đúng trích xuất trên tập kiểm tra, đóng bước)
+
+- Người thực hiện dò đủ 30/30 câu bản nháp Opus trên trang `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html` (787 giây, trung vị 17 giây mỗi câu) và không sửa ô nào, kể cả 18 câu có cờ phân vân. Đáp án lưu ở `data/nhan/trich_xuat_tay_kiem_tra.jsonl`, trùng bản nháp đã duyệt. Ghi vào T6.3 là giới hạn thiên lệch neo (tập phát triển: 22/788 ô đổi so với bản nháp).
+- `scripts/do_dung_trich_xuat.py` thêm `--buoc` (tiêu đề báo cáo) và `--tinh-ngoai-truy-hoi` (cách tính thứ hai: mục tài liệu ngoài truy hồi tính là bỏ sót), báo cáo ghi số ô người dò sửa; mặc định giữ như cũ, thêm test. Kết quả ở `ket_qua/kiem_tra/do_dung_trich_xuat/` và `ket_qua/kiem_tra/do_dung_trich_xuat_tinh_ngoai_truy_hoi/`.
+- Cả phiếu đúng: P tuyên bố 19/30 (63,3%), tài liệu 6/28 (21,4%) khi không chấm 2 câu ngoài truy hồi, 6/30 (20,0%) khi tính là bỏ sót; P−NN 17/30 và 7/28. Tập phát triển là 41/50 và 32/44. Phía tài liệu sai chủ yếu ở điều kiện (6/28 đúng): bỏ sót điều kiện hãng ghi rõ và đưa tiêu đề vào điều kiện khác, cùng hai nhóm lỗi lớn nhất của phần phân tích lỗi. Giá trị sai ở 4 câu tuyên bố: 3 câu lấy số phút sạc làm giá trị, 1 câu không đọc được "15 ngày".
+- Kiểm: Opus tự tính lại giá trị phía tuyên bố (26/30) và 2 câu ngoài truy hồi bằng code riêng, khớp. Độ nhạy: 3 phiếu tài liệu chỉ sai ở một ô phân vân; đổi theo đầu ra của P thì lên 9/28, kết luận không đổi. Lần chạy thử trước dùng bản nháp Sonnet làm đáp án tạm, không dùng số đó.
+- Đóng Bước 38. Kết quả điền ở mục 8 của `ket_qua/phan_tich_loi.md`.
+
 ## 17/12/2026 — Bước 38 (phân tích lỗi theo nguồn gốc)
 
 - P sai 159/216 tuyên bố thường. Opus đọc đủ dấu vết của 60 lỗi chọn ngẫu nhiên (seed 20261217) rồi xếp nguồn gốc: trích xuất 39 (65,0%), quyết định 21 (cấu hình chưa bao phủ 16, luật quyết định 5), truy hồi 0, tách tuyên bố 0, nhãn chuẩn 0. Loại lỗi: sai điều kiện 55, thiếu bằng chứng 5, không có lỗi sai sản phẩm hay sai phiên bản.

@@ -1,6 +1,6 @@
 # Phân tích lỗi của P theo nguồn gốc (Bước 38, 17/12/2026)
 
-Tệp này ghi số liệu và quan sát cho Bước 39 (thảo luận) và mục mối đe dọa đến tính hợp lệ (T6.3). Đây chưa phải văn bản Chương 4. Bảng 12 của T6.9 lấy từ mục 2. Độ đúng trích xuất trên tập kiểm tra (bảng 8) nằm ở mục 8 và chờ phần dò tay.
+Tệp này ghi số liệu và quan sát cho Bước 39 (thảo luận) và mục mối đe dọa đến tính hợp lệ (T6.3). Đây chưa phải văn bản Chương 4. Bảng 12 của T6.9 lấy từ mục 2. Độ đúng trích xuất trên tập kiểm tra (bảng 8) nằm ở mục 8 (dò tay xong 18/12).
 
 ## 0. Cách làm
 
@@ -161,10 +161,35 @@ Nhận xét:
 
 ## 8. Độ đúng trích xuất trên tập kiểm tra (bảng 8)
 
-Chờ dò tay. Ba bước đã làm:
+Làm ngày 17–18/12/2026.
 
-- Chọn 30/216 tuyên bố, phân tầng theo mẫu, seed 20261217 (`data/nhan/mau_trich_xuat_tay_kiem_tra.json`).
-- Dựng đầu vào chỉ gồm tuyên bố, đoạn và câu trích, không có nhãn (`data/nhan/dau_vao_trich_xuat_tay_kiem_tra.json`).
-- Có bản nháp do AI soạn (`data/nhan/nhap_trich_xuat_tay_kiem_tra.jsonl`). Trong đó 25/30 câu đánh dấu phân vân. Agent soạn nháp không được mở nhãn hay đầu ra của các hệ.
+- Chọn 30/216 tuyên bố, phân tầng theo mẫu, seed 20261217 (`data/nhan/mau_trich_xuat_tay_kiem_tra.json`). Đầu vào chỉ gồm tuyên bố, đoạn và câu trích, không có nhãn (`data/nhan/dau_vao_trich_xuat_tay_kiem_tra.json`).
+- Bản nháp: agent Opus soạn từ đầu, không mở nhãn, đầu ra của các hệ hay bản nháp cũ của Sonnet (bản Sonnet bị bỏ trước khi dò). 18/30 câu đánh dấu phân vân (`data/nhan/nhap_trich_xuat_tay_kiem_tra.jsonl`).
+- Người thực hiện dò đủ 30/30 câu trên trang `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html` (787 giây, trung vị 17 giây mỗi câu) và **không sửa ô nào**. Đáp án (`data/nhan/trich_xuat_tay_kiem_tra.jsonl`) vì vậy trùng bản nháp AI đã được duyệt. Ở tập phát triển, 22/788 ô (2,8%) đã đổi so với bản nháp. Đây là giới hạn thiên lệch neo, ghi vào T6.3.
+- Chấm bằng `scripts/do_dung_trich_xuat.py --buoc "Bước 38, việc 38.4"` như ở tập phát triển. Cách chính không chấm phía tài liệu của 2 câu có đoạn nằm ngoài truy hồi (`tb-00145`, `tb-00263`); cách thứ hai (`--tinh-ngoai-truy-hoi`) tính 2 câu này là bỏ sót. Kết quả: `ket_qua/kiem_tra/do_dung_trich_xuat/` và `ket_qua/kiem_tra/do_dung_trich_xuat_tinh_ngoai_truy_hoi/`.
 
-Người thực hiện dò từng câu trên trang `data/nhan/cong_cu_do_trich_xuat_kiem_tra.html` rồi xuất JSONL. Sau đó tính độ đúng của P và P−NN như ở tập phát triển, theo hai cách: có và không tính các đoạn nằm ngoài truy hồi. Báo kèm tỉ lệ ô người dò sửa, vì bản nháp AI có thể kéo người dò theo.
+**Cả phiếu đúng (mọi trường đều đúng):**
+
+| Phía | P | P−NN | P ở tập phát triển |
+|---|---|---|---|
+| Tuyên bố | 19/30 (63,3%) | 17/30 (56,7%) | 41/50 (82,0%) |
+| Tài liệu, không chấm mục ngoài truy hồi | 6/28 (21,4%) | 7/28 (25,0%) | 32/44 (72,7%) |
+| Tài liệu, tính mục ngoài truy hồi là bỏ sót | 6/30 (20,0%) | 7/30 (23,3%) | |
+
+Theo từng trường (P, cách chính; bảng đầy đủ trong báo cáo):
+
+| Trường | Tuyên bố | Tài liệu |
+|---|---|---|
+| Sản phẩm, thông số | 30/30 | 25/28 |
+| Giá trị | 26/30 (86,7%) | 25/28 (89,3%) |
+| Bộ phận | 28/30 | 20/28 (71,4%) |
+| Điều kiện 7 (7a+7b+7c) | 22/30 (73,3%) | 6/28 (21,4%) |
+
+Nhận xét:
+
+- Phía tài liệu sai chủ yếu ở điều kiện: P bỏ sót điều kiện hãng ghi rõ (zoom kỹ thuật số, tần số quét tối đa, dung lượng điển hình, diện tích đo 1%, chống ồn bật/tắt, bộ phận tai nghe), và đưa tiêu đề, nhãn dòng vào điều kiện khác ("Độ bền", "Độ sáng tối đa", "Thời gian phát lại Video (Giờ)", "Thời lượng pin dài"). Đây cùng là hai nhóm lỗi lớn nhất của mục 2.
+- Giá trị sai ở 4 câu phía tuyên bố: 3 câu sạc nhanh P lấy số phút sạc làm giá trị (`tb-00134`, `tb-00142`, `tb-00309`; kiểu `nham_vai` của mục 5), 1 câu P không đọc được "15 ngày" (`tb-00145`). Ba câu sạc nhanh đó cũng bỏ sót ở phía tài liệu.
+- Bộ phận: P gán mã IP của AirPods cho hộp sạc (`tb-00273`, `tb-00290`), cùng lỗi đã thấy ở Bước 37.
+- P−NN (bỏ neo nguồn) gần bằng P: tuyên bố kém hơn 2 câu, tài liệu hơn 1 câu. Neo nguồn không phải chỗ quyết định độ đúng trích xuất ở đây.
+- Độ nhạy theo ô phân vân: 3 phiếu tài liệu chỉ sai ở một ô bản nháp đã đánh dấu phân vân (`tb-00128` cụm "dưới nắng chói", `tb-00238` củ sạc 120W đi kèm, `tb-00291` cụm "AirPods Pro và hộp sạc"). Nếu ba ô này theo đầu ra của P, phía tài liệu lên 9/28 (32,1%). Kết luận không đổi: phía tài liệu thấp hơn nhiều so với tập phát triển.
+- Đơn vị "ngày" của đáp án quy ra giờ (2 ngày = 48 giờ). Cách quy này không đổi kết quả chấm: P không đọc ra số ngày ở cả 3 câu.

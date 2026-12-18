@@ -25,6 +25,9 @@ Trường (T5.1), mỗi phía, mỗi phiên bản:
 Cả phiếu đúng: mọi trường (1-6, 7a, 7b, 7c) đều đúng. Mỗi trường báo hai tỉ lệ: trên mọi ô, và chỉ trên ô có nội dung (đáp án hoặc đầu ra khác rỗng).
 
 Chạy: .venv/Scripts/python.exe -X utf8 scripts/do_dung_trich_xuat.py --dap-an <dap_an.jsonl> [--trich-xuat <tệp> ...] --ra <thư mục> [--ca-nhap]
+      [--buoc "<bước ghi ở tiêu đề>"] [--tinh-ngoai-truy-hoi]
+--tinh-ngoai-truy-hoi: mục tài liệu nằm ngoài truy hồi vẫn chấm, tính như bỏ sót (cách tính thứ hai, Bước 38). Đáp án có khóa o_sua thì báo
+cáo ghi số ô người dò sửa so với bản nháp.
 Ghi <thư mục>/do_dung_trich_xuat.md (bảng, số bỏ sót, danh sách ô sai theo id) và do_dung_trich_xuat.csv (id, phia, he, truong, dung_sai,
 dap_an, dau_ra, co_noi_dung; he là P hoặc P-NN).
 """
@@ -43,6 +46,7 @@ from kiemchung.chuan_hoa import bang_nhau  # noqa: E402
 
 TX = ROOT / "ket_qua/trich_xuat"
 TEP_MAC_DINH = (TX / "thu_openai_gpt-oss-120b_k5_am_tiet.jsonl", TX / "chinh_openai_gpt-oss-120b_k5_am_tiet.jsonl")
+BUOC_MAC_DINH = "Bước 28, việc 28.3"
 HE = (("P", {}), ("P-NN", {"neo_nguon": False, "kiem_day_du": False}))
 PHIA = ("tuyen_bo", "tai_lieu")
 TEN_PHIA = {"tuyen_bo": "Tuyên bố", "tai_lieu": "Tài liệu"}
@@ -217,9 +221,10 @@ def bi_neo_nguon_loai(ban_ghi, dap):
     return False
 
 
-def cham_cau(dap, ban_ghi):
+def cham_cau(dap, ban_ghi, tinh_ngoai_truy_hoi=False):
     """Chấm một câu. dap: dòng đáp án; ban_ghi: bản ghi đã hậu xử lý (một phiên bản). Trả {"tuyen_bo": kq, "tai_lieu": kq hoặc None,
-    "bo_sot": bool, "bi_neo_loai": bool}; kq là {trường: (đúng, có nội dung, đáp án, đầu ra)} có cả dieu_kien_pr."""
+    "bo_sot": bool, "bi_neo_loai": bool}; kq là {trường: (đúng, có nội dung, đáp án, đầu ra)} có cả dieu_kien_pr.
+    tinh_ngoai_truy_hoi: đoạn của đáp án nằm ngoài truy hồi thì vẫn chấm phía tài liệu, tính như bỏ sót (mọi trường sai)."""
     ma_mau = ban_ghi["ma_mau"]
     cau_hinh = tx.lay_cau_hinh(tx.nhom_cua_mau(ma_mau))
     ra_tb = phieu_tu_muc(ban_ghi.get("tuyen_bo"), "tuyen_bo", ban_ghi, cau_hinh)
@@ -232,6 +237,8 @@ def cham_cau(dap, ban_ghi):
     doan = ban_ghi.get("doan")
     if doan is not None and dap_bc["ma_doan"] not in doan:   # lỗi truy hồi: trích xuất không thấy đoạn này
         kq["ngoai_truy_hoi"] = True
+        if tinh_ngoai_truy_hoi:
+            kq["tai_lieu"], kq["bo_sot"] = ket_qua_bo_sot(dap_bc, ma_mau), True
         return kq
     tot = None
     for m in ban_ghi.get("bang_chung") or []:
@@ -310,16 +317,21 @@ def bang_md(dem, so_nd):
     return dong
 
 
-def bao_cao_md(dap_an_duong, tep_trich_xuat, so_cau, thieu, cac, ca_nhap):
+def bao_cao_md(dap_an_duong, tep_trich_xuat, so_cau, thieu, cac, ca_nhap, buoc=BUOC_MAC_DINH, tinh_ngoai_truy_hoi=False, o_sua=None):
+    """o_sua: (số ô người dò sửa, số câu có ô sửa) so với bản nháp, hoặc None khi đáp án không ghi o_sua."""
     dem, pr, bo_sot = tong_hop(cac)
-    md = ["# Độ đúng trích xuất bảy trường (Bước 28, việc 28.3)", ""]
+    md = [f"# Độ đúng trích xuất bảy trường ({buoc})", ""]
     md += [f"- Đáp án: `{dap_an_duong}`, {so_cau} câu" + (" (tính cả dòng chưa dò: --ca-nhap)" if ca_nhap else " (chỉ dòng da_do = true)") + ".",
            "- Trích xuất: " + ", ".join(f"`{t}`" for t in tep_trich_xuat) + ".",
            "- P = xu_ly_lai đầy đủ (neo nguồn, kiểm tra đầy đủ); P-NN = xu_ly_lai(neo_nguon=False, kiem_day_du=False)."]
+    if o_sua is not None:
+        md.append(f"- Người dò sửa {o_sua[0]} ô ở {o_sua[1]}/{so_cau} câu so với bản nháp AI (đáp án dựa trên bản nháp: giới hạn thiên lệch neo).")
     if thieu:
         md.append(f"- Không có bản ghi trích xuất cho {len(thieu)} câu của đáp án (bỏ qua): " + ", ".join(thieu) + ".")
+    cach_ngoai = ("vẫn chấm, tính như bỏ sót (mọi trường sai; cách tính --tinh-ngoai-truy-hoi)" if tinh_ngoai_truy_hoi else
+                  "không chấm (lỗi truy hồi, đếm riêng ở mục bỏ sót)")
     md += ["", "Mỗi ô bảng: đúng/tổng (tỉ lệ). Phía tài liệu: câu không có bằng chứng không có phiếu tài liệu; đoạn của đáp án nằm ngoài các "
-           "đoạn truy hồi thì không chấm (lỗi truy hồi, đếm riêng ở mục bỏ sót); mục bỏ sót tính sai mọi trường. Mục ghép theo đoạn và giá "
+           f"đoạn truy hồi thì {cach_ngoai}; mục bỏ sót tính sai mọi trường. Mục ghép theo đoạn và giá "
            "trị, nên ô 5 phía tài liệu chỉ sai ở mục bỏ sót.", "",
            "## Bảng 1. Trên mọi ô", ""] + bang_md(dem, False)
     md += ["", "## Bảng 2. Chỉ ô có nội dung (đáp án hoặc đầu ra khác rỗng)", ""] + bang_md(dem, True)
@@ -329,7 +341,8 @@ def bao_cao_md(dap_an_duong, tep_trich_xuat, so_cau, thieu, cac, ca_nhap):
             k, r, d = pr.get((h, p), [0, 0, 0])
             md.append(f"| {TEN_PHIA[p]} | {h} | {phan_tram(k, r)} | {phan_tram(k, d)} |")
     md += ["", "## Mục tài liệu bỏ sót", "",
-           "| Phiên bản | Mục được chấm | Bỏ sót | Trong đó neo nguồn loại | Ngoài truy hồi (không chấm) |", "|---|---|---|---|---|"]
+           "| Phiên bản | Mục được chấm | Bỏ sót | Trong đó neo nguồn loại | Ngoài truy hồi "
+           + ("(đã tính vào bỏ sót)" if tinh_ngoai_truy_hoi else "(không chấm)") + " |", "|---|---|---|---|---|"]
     for h, _ in HE:
         n, b, nl, nt = bo_sot[h]
         md.append(f"| {h} | {n} | {phan_tram(b, n)} | {nl} | {nt} |")
@@ -368,6 +381,9 @@ def main(argv=None):
     ap.add_argument("--trich-xuat", type=Path, nargs="+", default=list(TEP_MAC_DINH), help="tệp kết quả trích xuất JSONL (mặc định thu và chinh GPT-OSS)")
     ap.add_argument("--ra", type=Path, required=True, help="thư mục ghi do_dung_trich_xuat.md và .csv")
     ap.add_argument("--ca-nhap", action="store_true", help="tính cả dòng da_do = false (chạy thử)")
+    ap.add_argument("--buoc", default=BUOC_MAC_DINH, help="bước ghi trong ngoặc ở tiêu đề báo cáo")
+    ap.add_argument("--tinh-ngoai-truy-hoi", action="store_true",
+                    help="mục tài liệu nằm ngoài truy hồi vẫn chấm, tính như bỏ sót (mặc định: không chấm, đếm riêng)")
     args = ap.parse_args(argv)
     dap_an = [d for d in doc_jsonl(args.dap_an) if args.ca_nhap or d.get("da_do") is True]
     goc = {}
@@ -382,10 +398,14 @@ def main(argv=None):
     for d in dap_an:
         for h, tuy in HE:
             ban_ghi = tx.xu_ly_lai(goc[d["id"]], **tuy)
-            cac[h].append((d["id"], cham_cau(d, ban_ghi)))
+            cac[h].append((d["id"], cham_cau(d, ban_ghi, args.tinh_ngoai_truy_hoi)))
+    o_sua = None
+    if any("o_sua" in d for d in dap_an):
+        o_sua = (sum(len(d.get("o_sua") or []) for d in dap_an), sum(1 for d in dap_an if d.get("o_sua")))
     args.ra.mkdir(parents=True, exist_ok=True)
     (args.ra / "do_dung_trich_xuat.md").write_text(
-        bao_cao_md(args.dap_an, args.trich_xuat, len(dap_an), thieu, cac, args.ca_nhap), encoding="utf-8", newline="\n")
+        bao_cao_md(args.dap_an, args.trich_xuat, len(dap_an), thieu, cac, args.ca_nhap, args.buoc, args.tinh_ngoai_truy_hoi, o_sua),
+        encoding="utf-8", newline="\n")
     ghi_csv(args.ra / "do_dung_trich_xuat.csv", cac)
     dem, _, bo_sot = tong_hop(cac)
     print(f"đã chấm {len(dap_an)} câu ({len(thieu)} câu thiếu bản ghi trích xuất), ghi {args.ra}")
