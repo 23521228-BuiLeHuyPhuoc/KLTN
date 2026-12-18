@@ -1,0 +1,77 @@
+{
+ "ma_qc": "qc-tn-apple-airpodspro3-gptoss-description-ten_thong_so-1",
+ "ma_mau": "tn-apple-airpodspro3",
+ "giay": 37.7,
+ "backend": [
+  {
+   "claim": "AirPods Pro 3 thời lượng pin lên tới 24 giờ",
+   "attribute": "thoi_luong_pin",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "tn-apple-airpodspro3#008",
+     "text": "AirPods Pro 3 với Hộp Sạc MagSafe (USB-C)\nThời gian nghe lên đến 24 giờ khi bật tính năng Chủ Động Khử Tiếng Ồn\n5 phút để trong hộp sạc có thể tăng thời gian nghe khoảng 1 giờ\nCần có bộ sạc MagSafe tương thích để sử dụng tính năng sạc MagSafe. Cần có bộ sạc không dây chuẩn Qi để sử dụng tính năng sạc không dây. Hộp sạc cũng tương thích với bộ sạc Apple Watch hoặc đầu nối USB-C.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng AirPods Pro 3 với Hộp Sạc MagSafe phiên bản tiền sản xuất ghép nối với các thiết bị iPhone 17 Pro phiên bản tiền sản xuất, tất cả đều với phần mềm tiền phát hành. Danh sách phát bao gồm 358 bản nhạc khác nhau được mua từ iTunes Store (mã hóa ở định dạng AAC với tốc độ 256 Kbps). Âm lượng được đặt ở mức 50% và tính năng Chủ Động Khử Tiếng Ồn được bật. Thử nghiệm được thực hiện bằng cách xả toàn bộ pin AirPods Pro khi phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. AirPods Pro cạn pin được sạc đầy 100%, sau đó tiếp tục phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. Chu kỳ này được lặp lại cho đến khi cả AirPods Pro và hộp sạc được xả pin hoàn toàn. Thời lượng pin phụ thuộc vào cài đặt thiết bị, môi trường, cách sử dụng và nhiều yếu tố khác.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng AirPods Pro 3 với Hộp Sạc MagSafe phiên bản tiền sản xuất ghép nối với các thiết bị iPhone 17 Pro phiên bản tiền sản xuất, tất cả đều với phần mềm tiền phát hành. Danh sách phát bao gồm 358 bản nhạc khác nhau được mua từ iTunes Store (mã hóa ở định dạng AAC với tốc độ 256 Kbps). Âm lượng được đặt ở mức 50% và tính năng Chủ Động Khử Tiếng Ồn được bật. Thử nghiệm sạc 5 phút được thực hiện với AirPods Pro cạn pin được đem sạc 5 phút, sau đó bắt đầu phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. Thời lượng pin phụ thuộc vào cài đặt thiết bị, môi trường, cách sử dụng và nhiều yếu tố khác."
+    }
+   ],
+   "quote": "Thời gian nghe lên đến 24 giờ khi bật tính năng Chủ Động Khử Tiếng Ồn",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “bật tính năng Chủ Động Khử Tiếng Ồn”."
+  },
+  {
+   "claim": "AirPods Pro 3 sạc nhanh 1 giờ sau 5 phút",
+   "attribute": "sac_nhanh",
+   "label": "CHUA_DU",
+   "sources": [],
+   "quote": "",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “chưa trích được thông số của tuyên bố”."
+  },
+  {
+   "claim": "AirPods Pro 3 chống nước ip57",
+   "attribute": "khang_nuoc",
+   "label": "LECH",
+   "sources": [
+    {
+     "id": "tn-apple-airpodspro3#006",
+     "text": "Tương Tác Siri\nChống Bụi,\nChống Mồ Hôi\nVà Chống Nước\nChống bụi, chống mồ hôi và chống nước (IP57):\nAirPods Pro và hộp sạc\nKích Thước\nVà Trọng Lượng (Mỗi Bên)\n19,2 mm\n30,9 mm\nCao:\n30,9 mm\nRộng: 19,2 mm\nDày: 27,0 mm\nTrọng lượng: 5,55 gram\n62,2 mm\n47,2 mm\n21,8 mm\nCao:\n47,2 mm\nRộng: 62,2 mm\nDày: 21,8 mm\nTrọng lượng: 43,99 gram\nKhả dụng trên các thiết bị tương thích chạy iOS 18, iPadOS 18 hoặc macOS Sequoia trở lên khi ghép nối với AirPods Pro 2 trở lên chạy vi chương trình mới nhất.\nAirPods Pro 3 có khả năng chống bụi, chống mồ hôi và chống nước, có thể sử dụng trong các môn thể thao và luyện tập không liên quan đến nước. Các sản phẩm bao gồm hộp sạc đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát và đạt mức IP57 theo tiêu chuẩn IEC 60529. Khả năng chống bụi, chống mồ hôi và chống nước không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi bị ướt. Vui lòng tham khảo support.apple.com/vi-vn/HT210711 để biết cách lau sạch và làm khô sản phẩm.\nKích thước và trọng lượng khác nhau tùy theo cấu hình và quy trình sản xuất."
+    }
+   ],
+   "quote": "Chống bụi, chống mồ hôi và chống nước (IP57): | đạt mức IP57 theo tiêu chuẩn IEC 60529.",
+   "reason": "Giá trị IP57 chỉ đạt khi hộp sạc và “chống mồ hôi” và “theo tiêu chuẩn IEC 60529”; tuyên bố được hiểu là tai nghe, không nêu điều kiện lạ, không nêu điều kiện lạ. Nguồn: “Chống bụi, chống mồ hôi và chống nước (IP57):”."
+  }
+ ],
+ "goi_thang": [
+  {
+   "tuyen_bo": "AirPods Pro 3 thời lượng pin lên tới 24 giờ",
+   "thuoc_tinh": "thoi_luong_pin",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-apple-airpodspro3#008",
+     "noi_dung": "AirPods Pro 3 với Hộp Sạc MagSafe (USB-C)\nThời gian nghe lên đến 24 giờ khi bật tính năng Chủ Động Khử Tiếng Ồn\n5 phút để trong hộp sạc có thể tăng thời gian nghe khoảng 1 giờ\nCần có bộ sạc MagSafe tương thích để sử dụng tính năng sạc MagSafe. Cần có bộ sạc không dây chuẩn Qi để sử dụng tính năng sạc không dây. Hộp sạc cũng tương thích với bộ sạc Apple Watch hoặc đầu nối USB-C.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng AirPods Pro 3 với Hộp Sạc MagSafe phiên bản tiền sản xuất ghép nối với các thiết bị iPhone 17 Pro phiên bản tiền sản xuất, tất cả đều với phần mềm tiền phát hành. Danh sách phát bao gồm 358 bản nhạc khác nhau được mua từ iTunes Store (mã hóa ở định dạng AAC với tốc độ 256 Kbps). Âm lượng được đặt ở mức 50% và tính năng Chủ Động Khử Tiếng Ồn được bật. Thử nghiệm được thực hiện bằng cách xả toàn bộ pin AirPods Pro khi phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. AirPods Pro cạn pin được sạc đầy 100%, sau đó tiếp tục phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. Chu kỳ này được lặp lại cho đến khi cả AirPods Pro và hộp sạc được xả pin hoàn toàn. Thời lượng pin phụ thuộc vào cài đặt thiết bị, môi trường, cách sử dụng và nhiều yếu tố khác.\nThử nghiệm do Apple thực hiện vào tháng 7 và tháng 8 năm 2025 sử dụng AirPods Pro 3 với Hộp Sạc MagSafe phiên bản tiền sản xuất ghép nối với các thiết bị iPhone 17 Pro phiên bản tiền sản xuất, tất cả đều với phần mềm tiền phát hành. Danh sách phát bao gồm 358 bản nhạc khác nhau được mua từ iTunes Store (mã hóa ở định dạng AAC với tốc độ 256 Kbps). Âm lượng được đặt ở mức 50% và tính năng Chủ Động Khử Tiếng Ồn được bật. Thử nghiệm sạc 5 phút được thực hiện với AirPods Pro cạn pin được đem sạc 5 phút, sau đó bắt đầu phát âm thanh cho đến khi AirPods Pro đầu tiên dừng phát. Thời lượng pin phụ thuộc vào cài đặt thiết bị, môi trường, cách sử dụng và nhiều yếu tố khác."
+    }
+   ],
+   "trich": "Thời gian nghe lên đến 24 giờ khi bật tính năng Chủ Động Khử Tiếng Ồn",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “bật tính năng Chủ Động Khử Tiếng Ồn”."
+  },
+  {
+   "tuyen_bo": "AirPods Pro 3 sạc nhanh 1 giờ sau 5 phút",
+   "thuoc_tinh": "sac_nhanh",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [],
+   "trich": "",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “chưa trích được thông số của tuyên bố”."
+  },
+  {
+   "tuyen_bo": "AirPods Pro 3 chống nước ip57",
+   "thuoc_tinh": "khang_nuoc",
+   "nhan": "LECH",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-apple-airpodspro3#006",
+     "noi_dung": "Tương Tác Siri\nChống Bụi,\nChống Mồ Hôi\nVà Chống Nước\nChống bụi, chống mồ hôi và chống nước (IP57):\nAirPods Pro và hộp sạc\nKích Thước\nVà Trọng Lượng (Mỗi Bên)\n19,2 mm\n30,9 mm\nCao:\n30,9 mm\nRộng: 19,2 mm\nDày: 27,0 mm\nTrọng lượng: 5,55 gram\n62,2 mm\n47,2 mm\n21,8 mm\nCao:\n47,2 mm\nRộng: 62,2 mm\nDày: 21,8 mm\nTrọng lượng: 43,99 gram\nKhả dụng trên các thiết bị tương thích chạy iOS 18, iPadOS 18 hoặc macOS Sequoia trở lên khi ghép nối với AirPods Pro 2 trở lên chạy vi chương trình mới nhất.\nAirPods Pro 3 có khả năng chống bụi, chống mồ hôi và chống nước, có thể sử dụng trong các môn thể thao và luyện tập không liên quan đến nước. Các sản phẩm bao gồm hộp sạc đã qua kiểm nghiệm trong điều kiện phòng thí nghiệm có kiểm soát và đạt mức IP57 theo tiêu chuẩn IEC 60529. Khả năng chống bụi, chống mồ hôi và chống nước không phải là các điều kiện vĩnh viễn, và khả năng này có thể giảm do hao mòn thông thường. Không sạc pin khi bị ướt. Vui lòng tham khảo support.apple.com/vi-vn/HT210711 để biết cách lau sạch và làm khô sản phẩm.\nKích thước và trọng lượng khác nhau tùy theo cấu hình và quy trình sản xuất."
+    }
+   ],
+   "trich": "Chống bụi, chống mồ hôi và chống nước (IP57): | đạt mức IP57 theo tiêu chuẩn IEC 60529.",
+   "ly_do": "Giá trị IP57 chỉ đạt khi hộp sạc và “chống mồ hôi” và “theo tiêu chuẩn IEC 60529”; tuyên bố được hiểu là tai nghe, không nêu điều kiện lạ, không nêu điều kiện lạ. Nguồn: “Chống bụi, chống mồ hôi và chống nước (IP57):”."
+  }
+ ]
+}

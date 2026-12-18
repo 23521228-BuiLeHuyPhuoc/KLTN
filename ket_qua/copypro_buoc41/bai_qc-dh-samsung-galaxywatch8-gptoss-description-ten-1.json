@@ -1,0 +1,25 @@
+{
+ "ma_qc": "qc-dh-samsung-galaxywatch8-gptoss-description-ten-1",
+ "ma_mau": "dh-samsung-galaxywatch8",
+ "giay": 15.9,
+ "backend": [
+  {
+   "claim": "Galaxy Watch8 tối ưu thời lượng pin lên đến 2 tuần",
+   "attribute": "thoi_luong_pin",
+   "label": "CHUA_DU",
+   "sources": [],
+   "quote": "",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “chưa trích được thông số của tuyên bố”."
+  }
+ ],
+ "goi_thang": [
+  {
+   "tuyen_bo": "Galaxy Watch8 tối ưu thời lượng pin lên đến 2 tuần",
+   "thuoc_tinh": "thoi_luong_pin",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [],
+   "trich": "",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “chưa trích được thông số của tuyên bố”."
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "ma_qc": "qc-dt-samsung-galaxys25ultra-gptoss-landing-ten_thong_so-1",
+ "ma_mau": "dt-samsung-galaxys25ultra",
+ "giay": 57.5,
+ "backend": [
+  {
+   "claim": "Samsung Galaxy S25 Ultra tần số quét 120 Hz",
+   "attribute": "tan_so_quet",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#005",
+     "text": "Hiển Thị\nKích cỡ (Màn hình chính)\n174.2mm (6.9\" hình chữ nhật hoàn chỉnh) / 172.2mm (6.8\" tính đến các góc bo tròn)\nĐộ phân giải (Màn hình chính)\n3120 X 1440 (Độ phân giải Quad HD+)\nCông nghệ màn hình (màn hình chính)\nDynamic AMOLED 2X\nĐộ sâu màu sắc (Màn hình chính)\n16M\nTần số làm tươi màn hình (Màn hình chính)\n120 Hz\nHỗ trợ S Pen\nCó"
+    }
+   ],
+   "quote": "Tần số làm tươi màn hình (Màn hình chính) 120 Hz",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “Màn hình chính”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra zoom 3x",
+   "attribute": "zoom",
+   "label": "LECH",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#022",
+     "text": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#024",
+     "text": "• Những tính năng camera cao cấp của Galaxy S25 Ultra là gì?\nHệ thống camera của Galaxy S25 Ultra gồm200 MP (F1.7) + 50 MP (F3.4) + 50 MP (F1.9) + 10 MP (F2.4), hỗ trợ quay video UHD 8K (7680 x 4320) @ 30fps, quay chậm 240fps (FHD) và 120fps (UHD). Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.\n• Galaxy S25 Ultra có bao nhiêu RAM?\nGalaxy S25 Ultra có RAM 12GB.\n• Galaxy S25 Ultra có dung lượng lưu trữ bao nhiêu?\nGalaxy S25 Ultra có dung lượng lưu trữ 256GB ở phiên bản cơ bản, và còn các tùy chọn 512GB và 1TB."
+    }
+   ],
+   "quote": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography. | Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.",
+   "reason": "Giá trị 3x chỉ đạt khi quay video; tuyên bố được hiểu là chụp ảnh. Nguồn: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra zoom 5x",
+   "attribute": "zoom",
+   "label": "LECH",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#022",
+     "text": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#024",
+     "text": "• Những tính năng camera cao cấp của Galaxy S25 Ultra là gì?\nHệ thống camera của Galaxy S25 Ultra gồm200 MP (F1.7) + 50 MP (F3.4) + 50 MP (F1.9) + 10 MP (F2.4), hỗ trợ quay video UHD 8K (7680 x 4320) @ 30fps, quay chậm 240fps (FHD) và 120fps (UHD). Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.\n• Galaxy S25 Ultra có bao nhiêu RAM?\nGalaxy S25 Ultra có RAM 12GB.\n• Galaxy S25 Ultra có dung lượng lưu trữ bao nhiêu?\nGalaxy S25 Ultra có dung lượng lưu trữ 256GB ở phiên bản cơ bản, và còn các tùy chọn 512GB và 1TB."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#154",
+     "text": "Độ phân giải camera của Samsung Galaxy S25 Ultra là bao nhiêu?\nGalaxy S25 Ultra có cụm camera sau với độ phân giải 200MP (camera chính), 12MP (camera siêu rộng), 10MP (camera zoom quang học 3x), và 50MP (camera tele với zoom quang học 5x). Camera trước của máy có độ phân giải 12MP."
+    }
+   ],
+   "quote": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography. | Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography | và 50MP (camera tele với zoom quang học 5x).",
+   "reason": "Giá trị 5x chỉ đạt khi quay video; tuyên bố được hiểu là chụp ảnh. Nguồn: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra zoom 100x",
+   "attribute": "zoom",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#022",
+     "text": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    }
+   ],
+   "quote": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.",
+   "reason": "Tài liệu ghi hai giá trị khác nhau cho zoom ở quang học: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.” và “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra dung lượng pin 5000 mAh",
+   "attribute": "dung_luong_pin",
+   "label": "DUNG",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#013",
+     "text": "Android\nThông tin chung\nHình dạng thiết bị\nTouch Bar\nCảm biến\nGia tốc, Áp suất kế, Cảm biến vân tay, Cảm biến Gyro, Cảm biến Geomagnetic, Cảm biến Hall, Cảm biến ánh sáng, Cảm biến tiệm cận\nĐặc điểm kỹ thuật\nKích thước (HxWxD, mm)\n162.8 x 77.6 x 8.2\nTrọng lượng (g)\n218\nPin\nThời gian phát lại Video (Giờ)\nLên tới 31\nDung lượng pin (mAh, Typical)\n5000\nCó thể tháo rời\nKhông\nÂm thanh và Video\nHỗ Trợ Âm Thanh Nổi\nCó"
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#018",
+     "text": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#022",
+     "text": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#153",
+     "text": "Lợi ích của việc mua Galaxy S25 Ultra từ Samsung Official Store Việt Nam là gì?\nDung lượng RAM của Samsung Galaxy S25 Ultra là bao nhiêu?\nGalaxy S25 Ultra được trang bị RAM 12GB.\nChipset được sử dụng trên Samsung Galaxy S25 Ultra là gì?\nSamsung Galaxy S25 Ultra sử dụng chipset Snapdragon 8 Gen 3.\nDung lượng pin của Samsung Galaxy S25 Ultra là bao nhiêu?\nSamsung Galaxy S25 Ultra có pin dung lượng 5.000 mAh (giá trị thông thường)."
+    }
+   ],
+   "quote": "Dung lượng pin (mAh, Typical) 5000 | Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Với pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Samsung Galaxy S25 Ultra có pin dung lượng 5.000 mAh (giá trị thông thường).",
+   "reason": "Khớp với tài liệu: “Dung lượng pin (mAh, Typical) 5000”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra thời gian phát video lên tới 31 giờ",
+   "attribute": "thoi_luong_pin",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#013",
+     "text": "Android\nThông tin chung\nHình dạng thiết bị\nTouch Bar\nCảm biến\nGia tốc, Áp suất kế, Cảm biến vân tay, Cảm biến Gyro, Cảm biến Geomagnetic, Cảm biến Hall, Cảm biến ánh sáng, Cảm biến tiệm cận\nĐặc điểm kỹ thuật\nKích thước (HxWxD, mm)\n162.8 x 77.6 x 8.2\nTrọng lượng (g)\n218\nPin\nThời gian phát lại Video (Giờ)\nLên tới 31\nDung lượng pin (mAh, Typical)\n5000\nCó thể tháo rời\nKhông\nÂm thanh và Video\nHỗ Trợ Âm Thanh Nổi\nCó"
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#018",
+     "text": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#035",
+     "text": "ĐÁNH GIÁ\nCảnh quay một người phụ nữ và chú chó của cô ở ngoài trời vào buổi tối. Chú chó chạy về phía người phụ nữ và cảnh quay sắc nét nhờ camera của Galaxy S25 Ultra.\nBộ vi xử lý mạnh mẽ nhất, dành riêng cho Galaxy\nphát\nBộ vi xử lý 3 nm xoay vào khung hình. Những tia sáng phát ra từ AP trước khi biến thành một cảnh trong trò chơi.\nThời lượng pin vượt trội\nphát\nCảnh quan thành phố thay đổi theo thời gian trôi kéo dài từ ngày sang đêm trong 31 giờ nhờ thời lượng pin lâu của Galaxy S25 Ultra.\nTối giản. Ấn tượng\nphát"
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#128",
+     "text": "Di chuyển sang phía bên trái của đường viền màn hình phân chia\nDi chuyển sang phía bên phải của đường viền màn hình phân chia\nProScaler nâng cao độ phân giải bằng cách sử dụng xử lý thuật toán AI tiên tiến, mang đến trải nghiệm xem sắc nét mà không cần điều chỉnh cài đặt màn hình.\nTuổi thọ pin vượt trội\nCông nghệ mDNIe tiên tiến của chúng tôi đã được tích hợp vào AP tùy chỉnh, và việc tối ưu hóa phần mềm, thời gian sử dụng pin được cải thiện, giúp bạn thoải mái thưởng thức video hàng giờ đồng hồ.\nXem video lên đến\n31\ngiờ\nSo sánh pin\nPhát lại Video\nGalaxy S25 Ultra\nPhát lại Video\n31 giờ\nGalaxy S21 Ultra 5G\nSo sánh với điện thoại Galaxy S24 Ultra.\nDựa trên các điều kiện kiểm tra trong phòng thí nghiệm nội bộ của Samsung với phiên bản trước khi phát hành của sản phẩm nhất định được kết nối với tai nghe qua Bluetooth trong cài đặt mặc định trên LTE. Ước tính dựa trên dung lượng pin và dòng điện đo được trên mức tiêu thụ pin trong khi phát lại video có (độ phân giải tệp video 720 p, lưu trên thiết bị). Thời gian phát lại video thực tế có thể thay đổi theo kết nối mạng, cài đặt, định dạng tệp video, độ sáng màn hình, tình trạng pin và nhiều yếu tố khác."
+    }
+   ],
+   "quote": "Lên tới 31 | Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Cảnh quan thành phố thay đổi theo thời gian trôi kéo dài từ ngày sang đêm trong 31 giờ nhờ thời lượng pin lâu của Galaxy S25 Ultra. | 31 | 31 giờ",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “phát video”."
+  },
+  {
+   "claim": "Samsung Galaxy S25 Ultra chống nước chuẩn IP68",
+   "attribute": "khang_nuoc",
+   "label": "DUNG",
+   "sources": [
+    {
+     "id": "dt-samsung-galaxys25ultra#018",
+     "text": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#019",
+     "text": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Màu sắc: Galaxy S25 Ultra có các màu: Đen Titan, Xám Titan, Xanh Bạc Titan và Trắng Bạc Titan, cùng 3 màu độc quyền trực tuyến - Xanh Jade Titan, Đen Jet Titan và Vàng Hồng Titan.\n• Galaxy AI: Galaxy S25 Ultra được tích hợp các tính năng AI như Khoanh Tròn Để Tìm Kiếm (Circle to Search), Trợ Lý Chat (Chat Assist), Trợ Lý Ghi Chú (Note Assist), Dịch Trực Tiếp (Live Translate) và nhiều hơn nữa.\nCâu hỏi thường gặp:\n• Galaxy S25 Ultra có chống nước không?\nGalaxy S25 Ultra đạt tiêu chuẩn IP68, đảm bảo khả năng chống nước và bụi.\n• Galaxy S25 Ultra sử dụng bộ xử lý nào?"
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#038",
+     "text": "Khung titan chắc chắn, Galaxy S25 Ultra luôn được bảo vệ.\nLoại kính cứng nhất của Galaxy\nĐược tăng cường bảo vệ bởi kính Corning® Gorilla® Armor 2 bền bỉ, bảo vệ tốt cho máy Galaxy của bạn.\nKháng nước và bụi\nVới xếp hạng IP68, khả năng kháng nước và bụi khiến chiếc Galaxy vượt trội hơn những gì bạn nghĩ.\nDịch vụ chăm sóc được chứng nhận bởi các chuyên gia của Samsung\nTìm hiểu thêm\nTitan chỉ được sử dụng trên khung viền thiết bị. Khung viền không bao gồm các phím âm lượng và phím sườn.\nCorning® Gorilla® Armor 2 được sử dụng cho mặt trước của thiết bị.\nDựa trên các điều kiện thử nghiệm khi ngâm trong nước ở độ sâu lên đến 1,5 mét nước ngọt trong tối đa 30 phút. Không có bụi xâm nhập; bảo vệ hoàn toàn khỏi tiếp xúc (chống bụi). Khả năng chống nước và bụi của thiết bị không vĩnh viễn và có thể giảm dần theo thời gian do tác động hao mòn thông thường."
+    },
+    {
+     "id": "dt-samsung-galaxys25ultra#155",
+     "text": "Samsung Galaxy S25 Ultra có kháng nước không?\nCó, Galaxy S25 Ultra có khả năng kháng nước với xếp hạng IP68, cho phép thiết bị chịu nước ở độ sâu tối đa 1.5 mét trong tối đa 30 phút.\nSamsung Galaxy S25 Ultra có hỗ trợ sạc không dây không?\nCó, Samsung Galaxy S25 Ultra hỗ trợ sạc không dây.\nSamsung Galaxy S25 Ultra có khe cắm thẻ nhớ không?\nKhông, Samsung Galaxy S25 Ultra không có khe cắm thẻ nhớ.\nSamsung Galaxy S25 Ultra có hỗ trợ eSIM không?\nCó, Samsung Galaxy S25 Ultra hỗ trợ eSIM.\nGalaxy S25 ∣ S25+\nTìm hiểu thêm\nKhám phá những cách thông minh để mua Galaxy S25 Ultra\nMua ngay"
+    }
+   ],
+   "quote": "Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68. | Galaxy S25 Ultra đạt tiêu chuẩn IP68, đảm bảo khả năng chống nước và bụi. | Với xếp hạng IP68, khả năng kháng nước và bụi khiến chiếc Galaxy vượt trội hơn những gì bạn nghĩ. | Có, Galaxy S25 Ultra có khả năng kháng nước với xếp hạng IP68, cho phép thiết bị chịu nước ở độ sâu tối đa 1.5 mét trong tối đa 30 phút.",
+   "reason": "Khớp với tài liệu: “Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.”."
+  }
+ ],
+ "goi_thang": [
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra tần số quét 120 Hz",
+   "thuoc_tinh": "tan_so_quet",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#005",
+     "noi_dung": "Hiển Thị\nKích cỡ (Màn hình chính)\n174.2mm (6.9\" hình chữ nhật hoàn chỉnh) / 172.2mm (6.8\" tính đến các góc bo tròn)\nĐộ phân giải (Màn hình chính)\n3120 X 1440 (Độ phân giải Quad HD+)\nCông nghệ màn hình (màn hình chính)\nDynamic AMOLED 2X\nĐộ sâu màu sắc (Màn hình chính)\n16M\nTần số làm tươi màn hình (Màn hình chính)\n120 Hz\nHỗ trợ S Pen\nCó"
+    }
+   ],
+   "trich": "Tần số làm tươi màn hình (Màn hình chính) 120 Hz",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “Màn hình chính”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra zoom 3x",
+   "thuoc_tinh": "zoom",
+   "nhan": "LECH",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#022",
+     "noi_dung": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#024",
+     "noi_dung": "• Những tính năng camera cao cấp của Galaxy S25 Ultra là gì?\nHệ thống camera của Galaxy S25 Ultra gồm200 MP (F1.7) + 50 MP (F3.4) + 50 MP (F1.9) + 10 MP (F2.4), hỗ trợ quay video UHD 8K (7680 x 4320) @ 30fps, quay chậm 240fps (FHD) và 120fps (UHD). Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.\n• Galaxy S25 Ultra có bao nhiêu RAM?\nGalaxy S25 Ultra có RAM 12GB.\n• Galaxy S25 Ultra có dung lượng lưu trữ bao nhiêu?\nGalaxy S25 Ultra có dung lượng lưu trữ 256GB ở phiên bản cơ bản, và còn các tùy chọn 512GB và 1TB."
+    }
+   ],
+   "trich": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography. | Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.",
+   "ly_do": "Giá trị 3x chỉ đạt khi quay video; tuyên bố được hiểu là chụp ảnh. Nguồn: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra zoom 5x",
+   "thuoc_tinh": "zoom",
+   "nhan": "LECH",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#022",
+     "noi_dung": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#024",
+     "noi_dung": "• Những tính năng camera cao cấp của Galaxy S25 Ultra là gì?\nHệ thống camera của Galaxy S25 Ultra gồm200 MP (F1.7) + 50 MP (F3.4) + 50 MP (F1.9) + 10 MP (F2.4), hỗ trợ quay video UHD 8K (7680 x 4320) @ 30fps, quay chậm 240fps (FHD) và 120fps (UHD). Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography trong điều kiện thiếu sáng.\n• Galaxy S25 Ultra có bao nhiêu RAM?\nGalaxy S25 Ultra có RAM 12GB.\n• Galaxy S25 Ultra có dung lượng lưu trữ bao nhiêu?\nGalaxy S25 Ultra có dung lượng lưu trữ 256GB ở phiên bản cơ bản, và còn các tùy chọn 512GB và 1TB."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#154",
+     "noi_dung": "Độ phân giải camera của Samsung Galaxy S25 Ultra là bao nhiêu?\nGalaxy S25 Ultra có cụm camera sau với độ phân giải 200MP (camera chính), 12MP (camera siêu rộng), 10MP (camera zoom quang học 3x), và 50MP (camera tele với zoom quang học 5x). Camera trước của máy có độ phân giải 12MP."
+    }
+   ],
+   "trich": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography. | Camera hỗ trợ zoom quang học chất lượng cao 3x và 5x, cùng với zoom AI Nightography | và 50MP (camera tele với zoom quang học 5x).",
+   "ly_do": "Giá trị 5x chỉ đạt khi quay video; tuyên bố được hiểu là chụp ảnh. Nguồn: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra zoom 100x",
+   "thuoc_tinh": "zoom",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#022",
+     "noi_dung": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    }
+   ],
+   "trich": "Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.",
+   "ly_do": "Tài liệu ghi hai giá trị khác nhau cho zoom ở quang học: “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.” và “Camera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra dung lượng pin 5000 mAh",
+   "thuoc_tinh": "dung_luong_pin",
+   "nhan": "DUNG",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#013",
+     "noi_dung": "Android\nThông tin chung\nHình dạng thiết bị\nTouch Bar\nCảm biến\nGia tốc, Áp suất kế, Cảm biến vân tay, Cảm biến Gyro, Cảm biến Geomagnetic, Cảm biến Hall, Cảm biến ánh sáng, Cảm biến tiệm cận\nĐặc điểm kỹ thuật\nKích thước (HxWxD, mm)\n162.8 x 77.6 x 8.2\nTrọng lượng (g)\n218\nPin\nThời gian phát lại Video (Giờ)\nLên tới 31\nDung lượng pin (mAh, Typical)\n5000\nCó thể tháo rời\nKhông\nÂm thanh và Video\nHỗ Trợ Âm Thanh Nổi\nCó"
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#018",
+     "noi_dung": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#022",
+     "noi_dung": "• Galaxy S25 Ultra có hỗ trợ zoom 100x không?\nCamera của Galaxy S25 Ultra hỗ trợ zoom số lên đến 100x, cùng với zoom quang học chất lượng cao 3x và 5x, kết hợp với zoom AI Nightography.\n• Pin Galaxy S25 Ultra sử dụng được bao lâu?\nVới pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#153",
+     "noi_dung": "Lợi ích của việc mua Galaxy S25 Ultra từ Samsung Official Store Việt Nam là gì?\nDung lượng RAM của Samsung Galaxy S25 Ultra là bao nhiêu?\nGalaxy S25 Ultra được trang bị RAM 12GB.\nChipset được sử dụng trên Samsung Galaxy S25 Ultra là gì?\nSamsung Galaxy S25 Ultra sử dụng chipset Snapdragon 8 Gen 3.\nDung lượng pin của Samsung Galaxy S25 Ultra là bao nhiêu?\nSamsung Galaxy S25 Ultra có pin dung lượng 5.000 mAh (giá trị thông thường)."
+    }
+   ],
+   "trich": "Dung lượng pin (mAh, Typical) 5000 | Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Với pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Samsung Galaxy S25 Ultra có pin dung lượng 5.000 mAh (giá trị thông thường).",
+   "ly_do": "Khớp với tài liệu: “Dung lượng pin (mAh, Typical) 5000”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra thời gian phát video lên tới 31 giờ",
+   "thuoc_tinh": "thoi_luong_pin",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#013",
+     "noi_dung": "Android\nThông tin chung\nHình dạng thiết bị\nTouch Bar\nCảm biến\nGia tốc, Áp suất kế, Cảm biến vân tay, Cảm biến Gyro, Cảm biến Geomagnetic, Cảm biến Hall, Cảm biến ánh sáng, Cảm biến tiệm cận\nĐặc điểm kỹ thuật\nKích thước (HxWxD, mm)\n162.8 x 77.6 x 8.2\nTrọng lượng (g)\n218\nPin\nThời gian phát lại Video (Giờ)\nLên tới 31\nDung lượng pin (mAh, Typical)\n5000\nCó thể tháo rời\nKhông\nÂm thanh và Video\nHỗ Trợ Âm Thanh Nổi\nCó"
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#018",
+     "noi_dung": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#035",
+     "noi_dung": "ĐÁNH GIÁ\nCảnh quay một người phụ nữ và chú chó của cô ở ngoài trời vào buổi tối. Chú chó chạy về phía người phụ nữ và cảnh quay sắc nét nhờ camera của Galaxy S25 Ultra.\nBộ vi xử lý mạnh mẽ nhất, dành riêng cho Galaxy\nphát\nBộ vi xử lý 3 nm xoay vào khung hình. Những tia sáng phát ra từ AP trước khi biến thành một cảnh trong trò chơi.\nThời lượng pin vượt trội\nphát\nCảnh quan thành phố thay đổi theo thời gian trôi kéo dài từ ngày sang đêm trong 31 giờ nhờ thời lượng pin lâu của Galaxy S25 Ultra.\nTối giản. Ấn tượng\nphát"
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#128",
+     "noi_dung": "Di chuyển sang phía bên trái của đường viền màn hình phân chia\nDi chuyển sang phía bên phải của đường viền màn hình phân chia\nProScaler nâng cao độ phân giải bằng cách sử dụng xử lý thuật toán AI tiên tiến, mang đến trải nghiệm xem sắc nét mà không cần điều chỉnh cài đặt màn hình.\nTuổi thọ pin vượt trội\nCông nghệ mDNIe tiên tiến của chúng tôi đã được tích hợp vào AP tùy chỉnh, và việc tối ưu hóa phần mềm, thời gian sử dụng pin được cải thiện, giúp bạn thoải mái thưởng thức video hàng giờ đồng hồ.\nXem video lên đến\n31\ngiờ\nSo sánh pin\nPhát lại Video\nGalaxy S25 Ultra\nPhát lại Video\n31 giờ\nGalaxy S21 Ultra 5G\nSo sánh với điện thoại Galaxy S24 Ultra.\nDựa trên các điều kiện kiểm tra trong phòng thí nghiệm nội bộ của Samsung với phiên bản trước khi phát hành của sản phẩm nhất định được kết nối với tai nghe qua Bluetooth trong cài đặt mặc định trên LTE. Ước tính dựa trên dung lượng pin và dòng điện đo được trên mức tiêu thụ pin trong khi phát lại video có (độ phân giải tệp video 720 p, lưu trên thiết bị). Thời gian phát lại video thực tế có thể thay đổi theo kết nối mạng, cài đặt, định dạng tệp video, độ sáng màn hình, tình trạng pin và nhiều yếu tố khác."
+    }
+   ],
+   "trich": "Lên tới 31 | Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ. | Cảnh quan thành phố thay đổi theo thời gian trôi kéo dài từ ngày sang đêm trong 31 giờ nhờ thời lượng pin lâu của Galaxy S25 Ultra. | 31 | 31 giờ",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “phát video”."
+  },
+  {
+   "tuyen_bo": "Samsung Galaxy S25 Ultra chống nước chuẩn IP68",
+   "thuoc_tinh": "khang_nuoc",
+   "nhan": "DUNG",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#018",
+     "noi_dung": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Độ bền: Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.\n• Chip xử lý: Galaxy S25 Ultra sử dụng chip Snapdragon® 8 Elite với tốc độ CPU lên đến 4.47 GHz.\n• Thời lượng pin: Với dung lượng pin 5000mAh, Galaxy S25 Ultra có thể hoạt động liên tục lên đến 31 giờ.\n• Giá bán: Galaxy S25 Ultra có giá 33.990.000đ cho bản 256GB, 37.490.000đ cho bản 512GB và 44.790.000đ cho bản 1TB."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#019",
+     "noi_dung": "Thời gian Cập nhật Bảo mật (Có hiệu lực đến)\n• Màu sắc: Galaxy S25 Ultra có các màu: Đen Titan, Xám Titan, Xanh Bạc Titan và Trắng Bạc Titan, cùng 3 màu độc quyền trực tuyến - Xanh Jade Titan, Đen Jet Titan và Vàng Hồng Titan.\n• Galaxy AI: Galaxy S25 Ultra được tích hợp các tính năng AI như Khoanh Tròn Để Tìm Kiếm (Circle to Search), Trợ Lý Chat (Chat Assist), Trợ Lý Ghi Chú (Note Assist), Dịch Trực Tiếp (Live Translate) và nhiều hơn nữa.\nCâu hỏi thường gặp:\n• Galaxy S25 Ultra có chống nước không?\nGalaxy S25 Ultra đạt tiêu chuẩn IP68, đảm bảo khả năng chống nước và bụi.\n• Galaxy S25 Ultra sử dụng bộ xử lý nào?"
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#038",
+     "noi_dung": "Khung titan chắc chắn, Galaxy S25 Ultra luôn được bảo vệ.\nLoại kính cứng nhất của Galaxy\nĐược tăng cường bảo vệ bởi kính Corning® Gorilla® Armor 2 bền bỉ, bảo vệ tốt cho máy Galaxy của bạn.\nKháng nước và bụi\nVới xếp hạng IP68, khả năng kháng nước và bụi khiến chiếc Galaxy vượt trội hơn những gì bạn nghĩ.\nDịch vụ chăm sóc được chứng nhận bởi các chuyên gia của Samsung\nTìm hiểu thêm\nTitan chỉ được sử dụng trên khung viền thiết bị. Khung viền không bao gồm các phím âm lượng và phím sườn.\nCorning® Gorilla® Armor 2 được sử dụng cho mặt trước của thiết bị.\nDựa trên các điều kiện thử nghiệm khi ngâm trong nước ở độ sâu lên đến 1,5 mét nước ngọt trong tối đa 30 phút. Không có bụi xâm nhập; bảo vệ hoàn toàn khỏi tiếp xúc (chống bụi). Khả năng chống nước và bụi của thiết bị không vĩnh viễn và có thể giảm dần theo thời gian do tác động hao mòn thông thường."
+    },
+    {
+     "ma_doan": "dt-samsung-galaxys25ultra#155",
+     "noi_dung": "Samsung Galaxy S25 Ultra có kháng nước không?\nCó, Galaxy S25 Ultra có khả năng kháng nước với xếp hạng IP68, cho phép thiết bị chịu nước ở độ sâu tối đa 1.5 mét trong tối đa 30 phút.\nSamsung Galaxy S25 Ultra có hỗ trợ sạc không dây không?\nCó, Samsung Galaxy S25 Ultra hỗ trợ sạc không dây.\nSamsung Galaxy S25 Ultra có khe cắm thẻ nhớ không?\nKhông, Samsung Galaxy S25 Ultra không có khe cắm thẻ nhớ.\nSamsung Galaxy S25 Ultra có hỗ trợ eSIM không?\nCó, Samsung Galaxy S25 Ultra hỗ trợ eSIM.\nGalaxy S25 ∣ S25+\nTìm hiểu thêm\nKhám phá những cách thông minh để mua Galaxy S25 Ultra\nMua ngay"
+    }
+   ],
+   "trich": "Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68. | Galaxy S25 Ultra đạt tiêu chuẩn IP68, đảm bảo khả năng chống nước và bụi. | Với xếp hạng IP68, khả năng kháng nước và bụi khiến chiếc Galaxy vượt trội hơn những gì bạn nghĩ. | Có, Galaxy S25 Ultra có khả năng kháng nước với xếp hạng IP68, cho phép thiết bị chịu nước ở độ sâu tối đa 1.5 mét trong tối đa 30 phút.",
+   "ly_do": "Khớp với tài liệu: “Galaxy S25 Ultra được chế tác với khung vỏ titanium, màn hình Corning® Gorilla® Victus® 2 và đạt chuẩn kháng nước, kháng bụi IP68.”."
+  }
+ ]
+}

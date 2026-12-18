@@ -1073,9 +1073,9 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Chạy tính năng trên khoảng 10 quảng cáo thuộc tập kiểm tra; kết quả trên giao diện phải trùng kết quả gọi dịch vụ trực tiếp.
-- [ ] Đo thời gian kiểm chứng một bài, từ lúc bấm đến lúc có kết quả; ghi trung vị và p90 (90% số lần nhanh hơn mức này).
-- [ ] Chụp ảnh giao diện; quay video 2–3 phút: tạo quảng cáo → kiểm chứng → sửa tuyên bố lệch → kiểm chứng lại.
+- [x] Chạy tính năng trên khoảng 10 quảng cáo thuộc tập kiểm tra; kết quả trên giao diện phải trùng kết quả gọi dịch vụ trực tiếp. *(18/12: `scripts/do_tinh_nang_copypro.py`, 10 bài (mỗi mẫu kiểm tra một bài, thêm 2 bài, seed 41) qua backend CopyPro: 10/10 thành công, 10/10 trùng gọi thẳng dịch vụ (so chữ, thuộc tính, nhãn, mã đoạn, trích, lý do của từng tuyên bố). Kết quả ở `ket_qua/copypro_buoc41/`.)*
+- [x] Đo thời gian kiểm chứng một bài, từ lúc bấm đến lúc có kết quả; ghi trung vị và p90 (90% số lần nhanh hơn mức này). *(18/12: trung vị 21,1 giây, p90 39,7 giây, từ 4,3 đến 57,5 giây; 0–7 tuyên bố mỗi bài; đo lời gọi `verify-specs`, kiểm 4 tuyên bố cùng lúc.)*
+- [ ] Chụp ảnh giao diện; quay video 2–3 phút: tạo quảng cáo → kiểm chứng → sửa tuyên bố lệch → kiểm chứng lại. *(18/12: đã có 2 ảnh ở `ket_qua/copypro_buoc41/anh/` và kịch bản quay `ket_qua/copypro_buoc41/kich_ban_video.md`; chờ người thực hiện quay video.)*
 - [ ] Gửi CBHD video.
 
 **Làm ra:** ảnh chụp, video, bảng thời gian.

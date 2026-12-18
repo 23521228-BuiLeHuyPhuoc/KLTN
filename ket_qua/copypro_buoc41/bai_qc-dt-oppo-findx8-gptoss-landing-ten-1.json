@@ -1,0 +1,77 @@
+{
+ "ma_qc": "qc-dt-oppo-findx8-gptoss-landing-ten-1",
+ "ma_mau": "dt-oppo-findx8",
+ "giay": 26.3,
+ "backend": [
+  {
+   "claim": "oppo find x8 dung lượng pin 5000 mAh",
+   "attribute": "dung_luong_pin",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "dt-oppo-findx8#006",
+     "text": "Video\nSau\n4K Video@30/60fps\n1080P Video@ 30/60fps\n720P Video@30fps\nSlo-mo Video: 1080P@240fps, 720P@240fps/480fps\nCinematic: 4K@30fps\nTime-lapse: 4K@30fps, 1080P@30fps\nDual-view video: 1080P@30fps\nSupport EIS/OIS video\nOptical zoom: Up to 3X\nDigital Zoom: Up to 18X\nTrước\n4K Video@30/60fps\n1080P Video@30/60fps\n720P Video@30fps\nHỗ trợ EIS/OIS\nVi xử lý\nSoC\nMediaTek Dimensity 9400\nCPU\n8 nhân\nGPU\nImmortalis G925 MC12\nPin\nGiá trị định mức: 5630mAh/21.79Wh\nGiá trị tiêu chuẩn: 5490mAh/21.25Wh"
+    },
+    {
+     "id": "dt-oppo-findx8#023",
+     "text": "Dung Lượng Pin Bền Bỉ\nViên pin OPPO Silicon-carbon 5.630mAh có thể hỗ trợ phát trực tuyến xuyên suốt 21 giờ liên tục, cùng khả năng sạc siêu nhanh qua sạc có dây SuperVOOCTM 80W hoặc sạc không dây AirVOOCTM 50W.\nThời thượng. Mạnh Mẽ. Mượt Mà.\nT\nh\nờ\ni\nt\nh\nư\nợ\nn\ng\nM\nạ\nn\nh\nM\nẽ\nM\nư\nợ\nt\nM\nà\nViên pin nguyên khối này có dung lượng tương đương tiêu chuẩn là 5630mAh/21.79Wh (giá trị tiêu chuẩn) và dung lượng định mức là 5490mAh/21.25Wh (giá trị định mức). Dữ liệu về thời gian sử dụng pin được lấy từ phòng thí nghiệm OPPO. Do môi trường và phương pháp thử nghiệm khác nhau, dữ liệu có thể thay đổi."
+    },
+    {
+     "id": "dt-oppo-findx8#054",
+     "text": "Pin Silicon-carbon OPPO\nKhai mở sức mạnh và hiệu năng vô song với công nghệ vận dụng silicon-carbon cho điện cực dương, tối ưu đáng kể mật độ năng lượng. Trên tay bạn giờ đây là một Find X8 không chỉ sở hữu dung lượng pin khổng lồ, mà còn có thể chịu nhiệt độ thấp đến ngạc nhiên. Lo gì hết pin, tự tin trải nghiệm ngày dài đầy năng lượng!\n5630mAh\nDung lượng tiêu chuẩn\n12%\nDung lượng cải thiện\n6.5h\nQuay phim liên tục ở chế độ Dolby Vision\n5.1h\n-20℃ Quay phim liên tục ở chế độ Dolby Vision\n5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh. Tất cả các tuyên bố về pin đều phụ thuộc vào cấu hình mạng và nhiều yếu tố khác, kết quả thực tế sẽ khác nhau.\nThay đổi so với OPPO Find X7.\nĐã thử nghiệm trong Phòng thí nghiệm OPPO ở nhiệt độ phòng, với tính năng quay Dolby Vison 1080p 30 khung hình/giây, thiết bị chuyển sang chế độ máy bay, tắt GPS và độ sáng màn hình được đặt thành 150 nits."
+    }
+   ],
+   "quote": "Pin Giá trị định mức: 5630mAh/21.79Wh Giá trị tiêu chuẩn: 5490mAh/21.25Wh | Viên pin OPPO Silicon-carbon 5.630mAh có thể hỗ trợ phát trực tuyến xuyên suốt 21 giờ liên tục, cùng khả năng sạc siêu nhanh qua sạc có dây SuperVOOCTM 80W hoặc sạc không dây AirVOOCTM 50W. | Viên pin nguyên khối này có dung lượng tương đương tiêu chuẩn là 5630mAh/21.79Wh (giá trị tiêu chuẩn) và dung lượng định mức là 5490mAh/21.25Wh (giá trị định mức). | 5630mAh | 5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh.",
+   "reason": "Tài liệu ghi hai giá trị khác nhau cho dung lượng pin ở điều kiện của tuyên bố: “5630mAh” và “5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh.”."
+  },
+  {
+   "claim": "oppo find x8 công suất sạc 80 W",
+   "attribute": "cong_suat_sac",
+   "label": "LECH",
+   "sources": [
+    {
+     "id": "dt-oppo-findx8#055",
+     "text": "Siêu Sạc Nhanh SuperVOOCTM\n80W và AirVOOCTM 50W\nMở ra kỷ nguyên sạc nhanh bất kể có dây hay không dây. Nhanh hơn, tiện hơn, dễ dàng hơn.\nPhụ Kiện Từ Tính OPPO Mag\nChạm để Kết nối. Đa dạng các tùy chọn phụ kiện và ốp lưng từ tính, hỗ trợ sạc chỉ cần một chạm. Cuộc sống giờ đây thêm tiện lợi và linh hoạt hơn bao giờ hết.\nK\nế\nt\nN\nố\ni\nV\nữ\nn\ng\nV\nà\nn\ng\nC\nh\nẳ\nn\ng\nM\nà\nn\ng\nN\ng\nư\nờ\ni\nK\nh\ná\nc\nKhi điện áp đầu vào là 200-240V, công suất đầu ra tối đa là 80W (50W đối với sạc không dây). Công suất đầu ra tối đa có thể không phải là 80W (50W đối với sạc không dây) tùy thuộc vào điện áp đầu vào khác nhau ở các khu vực khác nhau.\nBạn cần sử dụng ốp lưng từ tính để sử dụng tính năng này. Phụ kiện cần mua riêng."
+    }
+   ],
+   "quote": "80W và AirVOOCTM 50W",
+   "reason": "Giá trị 80W chỉ đạt khi bộ tiếp hợp 50W trở lên và sạc không dây; tuyên bố được hiểu là chỉ có đồ trong hộp, cáp sạc USB-C. Nguồn: “80W và AirVOOCTM 50W”."
+  }
+ ],
+ "goi_thang": [
+  {
+   "tuyen_bo": "oppo find x8 dung lượng pin 5000 mAh",
+   "thuoc_tinh": "dung_luong_pin",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-oppo-findx8#006",
+     "noi_dung": "Video\nSau\n4K Video@30/60fps\n1080P Video@ 30/60fps\n720P Video@30fps\nSlo-mo Video: 1080P@240fps, 720P@240fps/480fps\nCinematic: 4K@30fps\nTime-lapse: 4K@30fps, 1080P@30fps\nDual-view video: 1080P@30fps\nSupport EIS/OIS video\nOptical zoom: Up to 3X\nDigital Zoom: Up to 18X\nTrước\n4K Video@30/60fps\n1080P Video@30/60fps\n720P Video@30fps\nHỗ trợ EIS/OIS\nVi xử lý\nSoC\nMediaTek Dimensity 9400\nCPU\n8 nhân\nGPU\nImmortalis G925 MC12\nPin\nGiá trị định mức: 5630mAh/21.79Wh\nGiá trị tiêu chuẩn: 5490mAh/21.25Wh"
+    },
+    {
+     "ma_doan": "dt-oppo-findx8#023",
+     "noi_dung": "Dung Lượng Pin Bền Bỉ\nViên pin OPPO Silicon-carbon 5.630mAh có thể hỗ trợ phát trực tuyến xuyên suốt 21 giờ liên tục, cùng khả năng sạc siêu nhanh qua sạc có dây SuperVOOCTM 80W hoặc sạc không dây AirVOOCTM 50W.\nThời thượng. Mạnh Mẽ. Mượt Mà.\nT\nh\nờ\ni\nt\nh\nư\nợ\nn\ng\nM\nạ\nn\nh\nM\nẽ\nM\nư\nợ\nt\nM\nà\nViên pin nguyên khối này có dung lượng tương đương tiêu chuẩn là 5630mAh/21.79Wh (giá trị tiêu chuẩn) và dung lượng định mức là 5490mAh/21.25Wh (giá trị định mức). Dữ liệu về thời gian sử dụng pin được lấy từ phòng thí nghiệm OPPO. Do môi trường và phương pháp thử nghiệm khác nhau, dữ liệu có thể thay đổi."
+    },
+    {
+     "ma_doan": "dt-oppo-findx8#054",
+     "noi_dung": "Pin Silicon-carbon OPPO\nKhai mở sức mạnh và hiệu năng vô song với công nghệ vận dụng silicon-carbon cho điện cực dương, tối ưu đáng kể mật độ năng lượng. Trên tay bạn giờ đây là một Find X8 không chỉ sở hữu dung lượng pin khổng lồ, mà còn có thể chịu nhiệt độ thấp đến ngạc nhiên. Lo gì hết pin, tự tin trải nghiệm ngày dài đầy năng lượng!\n5630mAh\nDung lượng tiêu chuẩn\n12%\nDung lượng cải thiện\n6.5h\nQuay phim liên tục ở chế độ Dolby Vision\n5.1h\n-20℃ Quay phim liên tục ở chế độ Dolby Vision\n5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh. Tất cả các tuyên bố về pin đều phụ thuộc vào cấu hình mạng và nhiều yếu tố khác, kết quả thực tế sẽ khác nhau.\nThay đổi so với OPPO Find X7.\nĐã thử nghiệm trong Phòng thí nghiệm OPPO ở nhiệt độ phòng, với tính năng quay Dolby Vison 1080p 30 khung hình/giây, thiết bị chuyển sang chế độ máy bay, tắt GPS và độ sáng màn hình được đặt thành 150 nits."
+    }
+   ],
+   "trich": "Pin Giá trị định mức: 5630mAh/21.79Wh Giá trị tiêu chuẩn: 5490mAh/21.25Wh | Viên pin OPPO Silicon-carbon 5.630mAh có thể hỗ trợ phát trực tuyến xuyên suốt 21 giờ liên tục, cùng khả năng sạc siêu nhanh qua sạc có dây SuperVOOCTM 80W hoặc sạc không dây AirVOOCTM 50W. | Viên pin nguyên khối này có dung lượng tương đương tiêu chuẩn là 5630mAh/21.79Wh (giá trị tiêu chuẩn) và dung lượng định mức là 5490mAh/21.25Wh (giá trị định mức). | 5630mAh | 5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh.",
+   "ly_do": "Tài liệu ghi hai giá trị khác nhau cho dung lượng pin ở điều kiện của tuyên bố: “5630mAh” và “5.630mAh là giá trị tiêu chuẩn của dung lượng pin. Giá trị định mức của dung lượng pin là 5.490mAh.”."
+  },
+  {
+   "tuyen_bo": "oppo find x8 công suất sạc 80 W",
+   "thuoc_tinh": "cong_suat_sac",
+   "nhan": "LECH",
+   "doan_nguon": [
+    {
+     "ma_doan": "dt-oppo-findx8#055",
+     "noi_dung": "Siêu Sạc Nhanh SuperVOOCTM\n80W và AirVOOCTM 50W\nMở ra kỷ nguyên sạc nhanh bất kể có dây hay không dây. Nhanh hơn, tiện hơn, dễ dàng hơn.\nPhụ Kiện Từ Tính OPPO Mag\nChạm để Kết nối. Đa dạng các tùy chọn phụ kiện và ốp lưng từ tính, hỗ trợ sạc chỉ cần một chạm. Cuộc sống giờ đây thêm tiện lợi và linh hoạt hơn bao giờ hết.\nK\nế\nt\nN\nố\ni\nV\nữ\nn\ng\nV\nà\nn\ng\nC\nh\nẳ\nn\ng\nM\nà\nn\ng\nN\ng\nư\nờ\ni\nK\nh\ná\nc\nKhi điện áp đầu vào là 200-240V, công suất đầu ra tối đa là 80W (50W đối với sạc không dây). Công suất đầu ra tối đa có thể không phải là 80W (50W đối với sạc không dây) tùy thuộc vào điện áp đầu vào khác nhau ở các khu vực khác nhau.\nBạn cần sử dụng ốp lưng từ tính để sử dụng tính năng này. Phụ kiện cần mua riêng."
+    }
+   ],
+   "trich": "80W và AirVOOCTM 50W",
+   "ly_do": "Giá trị 80W chỉ đạt khi bộ tiếp hợp 50W trở lên và sạc không dây; tuyên bố được hiểu là chỉ có đồ trong hộp, cáp sạc USB-C. Nguồn: “80W và AirVOOCTM 50W”."
+  }
+ ]
+}
