@@ -112,25 +112,28 @@ Theo nhóm sản phẩm, đồng hồ tệ nhất: Macro-F1 của P 0,082 trên 
 
 ## 6. Lượt đầu–cuối (bảng 9)
 
-**Quy tắc chấm (đề xuất của Claude ngày 17/12, chờ người thực hiện duyệt).** Kế hoạch chưa định cách chấm (rà soát R1-08, T-15). Đề xuất dùng lại quy tắc ghép đã chốt ở Bước 29 từ trước khi chạy tập kiểm tra:
+**Quy tắc chấm (đề xuất của Claude ngày 17/12, người thực hiện duyệt 18/12 kèm một chỗ sửa).** Kế hoạch chưa định cách chấm (rà soát R1-08, T-15). Đề xuất dùng lại quy tắc ghép đã chốt ở Bước 29 từ trước khi chạy tập kiểm tra:
 - Ghép một đối một khi cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa.
+- Sửa 18/12, sau khi đã thấy kết quả: khi một câu có nhiều câu ứng viên, chọn cách ghép có nhiều cặp nhất, rồi ưu tiên cặp có câu gốc trong bài giống nhau nhất (`ghep_uu_tien_cau_goc` trong `scripts/danh_gia_dau_cuoi.py`). Phép ghép tham lam của Bước 29 lấy câu ứng viên đầu tiên, nên ở bài có hai câu cùng con số, câu máy tách của câu này có thể nhận nhãn của câu kia. Opus đọc đủ 185 cặp và thấy 3 cặp như vậy: hai bài Galaxy S25 Ultra (câu máy tách lấy từ "Zoom kỹ thuật số lên đến/tới 100x" ghép với câu tách tay của câu "Zoom 100x"), một bài Redmi ("3000 nit dưới ánh nắng mạnh" ghép với "độ sáng cực đại 3000 nit"). Cách ghép mới đổi 4 cặp (3 cặp trên và một cặp 120 Hz không đổi nghĩa), số cặp vẫn 185 và vẫn đúng các câu tự động cũ, nên Precision, Recall tách ở mục 7 không đổi.
+- Không xét điều kiện, và đây là chủ ý: nhãn chuẩn là nhãn của câu trong bài, câu tách tay là bản chuẩn của câu đó. Máy tách đúng câu nhưng làm rơi điều kiện (khoảng 33/185 cặp theo Opus đọc, ví dụ "zoom quang học 3x" thành "zoom 3x", bỏ "cùng hộp sạc", "không dây") là lỗi đầu–cuối cần chấm; bắt cùng điều kiện sẽ loại các cặp này và giấu lỗi.
 - Cặp ghép được lấy nhãn chuẩn của câu tách tay.
 - Câu tự động không ghép được chỉ đếm, không vào chỉ số.
 - Một dòng tính thêm cả câu bị sót, coi như P không cảnh báo, tức cách nhìn của người dùng CopyPro.
 
-Quy tắc ghép không xét điều kiện. Vì vậy một câu tự động có thể ghép với câu tách tay khác điều kiện mà vẫn nhận nhãn của câu đó: đây là giới hạn của cách chấm.
+Giới hạn còn lại: câu gốc do máy chép có thể sai vài chữ, nên ưu tiên câu gốc giống nhất vẫn có thể chọn nhầm khi hai câu trong bài rất giống nhau.
 
 | Bản | n | FAR | Recall Đúng | Macro-F1 (KTC) |
 |---|---|---|---|---|
-| P đầu–cuối, 185 cặp ghép | 185 | 6,1% (3/49) | 27/136 | 0,271 (0,158–0,349) |
-| P tách tay, cùng 185 câu | 185 | 2,0% (1/49) | 30/136 | 0,272 (0,135–0,351) |
-| P đầu–cuối, tính cả 31 câu sót | 216 | 19,3% (11/57) | 50/159 | 0,291 (0,183–0,366) |
+| P đầu–cuối, 185 cặp ghép | 185 | 6,4% (3/47) | 27/138 | 0,271 (0,156–0,349) |
+| P tách tay, cùng 185 câu | 185 | 2,1% (1/47) | 30/138 | 0,272 (0,135–0,350) |
+| P đầu–cuối, tính cả 31 câu sót | 216 | 22,8% (13/57) | 48/159 | 0,286 (0,180–0,362) |
 
 - Tách tự động ra 205 câu, ghép được 185 (Precision 90,2%, Recall 85,6%).
 - 20 câu tự động không ghép được: P ra Chưa đủ thông tin 15, Lệch 4, Đúng 1.
-- 31 câu tách tay bị sót: Đúng 23, Lệch 5, Sai 2, Chưa đủ thông tin 1.
-- Trên 185 cặp, P cho cùng nhãn ở 136 cặp.
-- Tách tự động gần như không làm P tệ thêm trên các câu ghép được (Macro-F1 0,271 so với 0,272). Rủi ro chính khi dùng thật là câu bị sót: 8 câu không Đúng bị sót đẩy FAR lên 19,3%.
+- 31 câu tách tay bị sót: Đúng 21, Lệch 7, Sai 2, Chưa đủ thông tin 1.
+- Trên 185 cặp, P cho cùng nhãn ở 134 cặp.
+- Tách tự động gần như không làm P tệ thêm trên các câu ghép được (Macro-F1 0,271 so với 0,272). Rủi ro chính khi dùng thật là câu bị sót: 10 câu không Đúng bị sót đẩy FAR lên 22,8%.
+- So với số chấm theo phép ghép tham lam ngày 17/12 (FAR 3/49, 1/49 và 11/57; Recall Đúng 27/136, 30/136, 50/159; sót 8 câu không Đúng): hai câu "Zoom 100x" nhãn Lệch thật ra bị máy bỏ sót (máy chỉ tách câu "Zoom kỹ thuật số" của cùng bài), phép ghép cũ đã che việc đó.
 
 ## 7. Truy hồi, tách tự động, thời gian, chi phí (bảng 8, 10)
 

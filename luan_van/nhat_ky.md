@@ -115,6 +115,14 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 18/12/2026 — Bước 39 (duyệt và sửa cách chấm đầu–cuối)
+
+- Người thực hiện hỏi vì sao phép ghép không bắt cùng điều kiện. Opus đọc đủ 185 cặp ghép. Không bắt cùng điều kiện là chủ ý: nhãn chuẩn là nhãn của câu trong bài, máy tách đúng câu mà làm rơi điều kiện (khoảng 33 cặp theo Opus đếm, chưa dò; ví dụ bỏ "quang học", "cùng hộp sạc", "không dây") là lỗi đầu–cuối cần chấm.
+- Chỗ hở thật: phép ghép tham lam của Bước 29 lấy ứng viên đầu tiên, nên ở bài có hai câu cùng con số, câu máy tách của câu này nhận nhãn của câu kia. Có 3 cặp: hai bài Galaxy S25 Ultra ("Zoom kỹ thuật số lên đến/tới 100x" ghép với câu tách tay "Zoom 100x"), một bài Redmi ("3000 nit dưới ánh nắng mạnh" ghép với "độ sáng cực đại 3000 nit").
+- Người thực hiện đồng ý "Sửa và chấm lại". `scripts/danh_gia_dau_cuoi.py` thêm `ghep_uu_tien_cau_goc`: cùng điều kiện ghép như Bước 29, chọn cách ghép nhiều cặp nhất rồi ưu tiên câu gốc giống nhất (bài toán gán, `scipy`). Không sửa `src/kiemchung/tach_tuyen_bo.py` vì tệp này thuộc phần khóa; Precision, Recall tách ở Bảng 4.8 vẫn dùng phép ghép cũ và không đổi (185 cặp, cùng các câu tự động). Sửa sau khi đã thấy kết quả tập kiểm tra.
+- Cách ghép mới đổi 4 cặp (3 cặp trên và một cặp 120 Hz không đổi nghĩa). Số mới: 185 cặp FAR 3/47, Macro-F1 0,271; tính cả 31 câu sót FAR 13/57 (22,8%, trước 11/57), 10 câu sót khác Đúng (trước 8). Hai câu "Zoom 100x" nhãn Lệch thật ra bị máy bỏ sót; phép ghép cũ đã che việc đó. Các bảng khác chạy lại không đổi.
+- Sửa `ket_qua/kiem_tra/ket_qua_buoc37.md` mục 6 và Chương 4 mục 4.6.6, Bảng 4.9; bỏ ghi "chờ duyệt". Thêm 2 test. Lượt trước Opus giải thích sai giới hạn này (nói cứ khác điều kiện là mượn nhãn sai), câu giới hạn cũ trong Chương 4 cũng sai theo cùng kiểu; đã viết lại.
+
 ## 18/12/2026 — Bước 39 (kết luận giả thuyết, viết Kết quả và Thảo luận)
 
 - 39.1: H1, H2, H3 đều không đạt ở cả hai mức của T6.6, đúng như số Bước 37 đã báo. H1 trượt ở vế Recall Đúng (P 23,3%, B0 96,2%), vế FAR đạt. H2 đi ngược giả thuyết: B1, B2 phát hiện Lệch tốt hơn P có ý nghĩa. H3: P và P−NN không khác nhau đo được. Cách hiểu hai mức của T6.6 vẫn chưa được CBHD duyệt; văn bản ghi đúng tiêu chí đã ghi trước khi chạy.

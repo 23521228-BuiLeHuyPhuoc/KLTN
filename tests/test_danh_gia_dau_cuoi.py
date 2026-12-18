@@ -56,11 +56,44 @@ def test_ghep_cham_va_dem(tmp_path):
     assert (c["n"], c["far_tu"], c["far_mau"]) == ("4", "2", "3")
     dem = {(d["muc"], d["gia_tri"]): d["so"] for d in _doc_csv(ra / "dau_cuoi_dem.csv")}
     assert dem[("so_cap_ghep", "")] == "3"
+    assert dem[("so_cap_ghep_tham_lam_buoc_29", "")] == "3"
+    assert dem[("so_cap_khac_ghep_tham_lam", "")] == "0"
     assert dem[("so_cap_cung_nhan_P", "")] == "2"
     assert dem[("khong_ghep_theo_nhan_P", "CHUA_DU")] == "1"
     assert dem[("cau_sot_theo_nhan_chuan", "LECH")] == "1"
     nl = {d["nhan_chuan"]: d for d in _doc_csv(ra / "nham_lan_dau_cuoi.csv")}
     assert nl["LECH"]["DUNG"] == "1" and nl["DUNG"]["DUNG"] == "1"
+
+
+def test_ghep_uu_tien_cau_goc_khi_cung_gia_tri():
+    # Bài có hai câu cùng "100x": ghép tham lam nối câu máy tách của câu kỹ thuật số với tuyên bố tách tay đầu tiên
+    tay = [
+        {"id": "tb-1", "ma_qc": "qc-a", "thuoc_tinh": "zoom", "gia_tri": _gt(100.0, "x"), "tuyen_bo": "S zoom 100x",
+         "cau_goc": "Zoom 100x"},
+        {"id": "tb-2", "ma_qc": "qc-a", "thuoc_tinh": "zoom", "gia_tri": _gt(100.0, "x"),
+         "tuyen_bo": "S zoom kỹ thuật số 100x", "cau_goc": "Zoom kỹ thuật số lên đến 100x"},
+    ]
+    td = [{"id": "td-00001", "ma_qc": "qc-a", "thuoc_tinh_du_kien": "zoom", "gia_tri": _gt(100.0, "x"),
+           "tuyen_bo": "S zoom 100x kỹ thuật số", "cau_goc": "Zoom kỹ thuật  số lên đến 100x"}]
+    assert dc.tach.ghep(td, tay) == [(0, 0)]
+    assert dc.ghep_uu_tien_cau_goc(td, tay) == [(0, 1)]
+
+
+def test_ghep_uu_tien_cau_goc_moi_cau_mot_cap_va_cung_bai():
+    # mỗi tuyên bố tự động lấy tuyên bố tách tay có câu gốc giống nhất, một đối một; khác bài thì không ghép
+    tay = [
+        {"id": "tb-1", "ma_qc": "qc-a", "thuoc_tinh": "t", "gia_tri": _gt(1.0), "tuyen_bo": "x", "cau_goc": "câu một"},
+        {"id": "tb-2", "ma_qc": "qc-a", "thuoc_tinh": "t", "gia_tri": _gt(1.0), "tuyen_bo": "x", "cau_goc": "khác hẳn"},
+        {"id": "tb-3", "ma_qc": "qc-a", "thuoc_tinh": "u", "gia_tri": _gt(2.0), "tuyen_bo": "x", "cau_goc": "câu ba"},
+    ]
+    td = [
+        {"id": "td-1", "ma_qc": "qc-a", "thuoc_tinh_du_kien": "t", "gia_tri": _gt(1.0), "tuyen_bo": "x", "cau_goc": "câu một"},
+        {"id": "td-2", "ma_qc": "qc-a", "thuoc_tinh_du_kien": "t", "gia_tri": _gt(1.0), "tuyen_bo": "x", "cau_goc": "zzz"},
+        {"id": "td-3", "ma_qc": "qc-b", "thuoc_tinh_du_kien": "u", "gia_tri": _gt(2.0), "tuyen_bo": "x", "cau_goc": "câu ba"},
+    ]
+    cap = dc.ghep_uu_tien_cau_goc(td, tay)
+    assert cap == [(0, 0), (1, 1)]  # td-3 khác bài nên không ghép với tb-3
+    assert len(cap) == len(dc.tach.ghep(td, tay))
 
 
 def test_bao_loi_khi_ma_khong_khop(tmp_path):

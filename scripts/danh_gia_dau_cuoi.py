@@ -1,8 +1,12 @@
 """Bước 37: kết quả đầu–cuối (T6.4, bảng 9 của T6.9) trên quảng cáo tập kiểm tra. Không gọi LLM.
 
-Quy tắc chấm (đề xuất 17/12, dùng lại quy tắc ghép đã chốt ở Bước 29 trước khi chạy tập kiểm tra): tuyên bố tách tự
-động ghép một đối một với tuyên bố tách tay khi cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa
-(tach_tuyen_bo.ghep, không xét điều kiện). Cặp ghép được lấy nhãn chuẩn của tuyên bố tách tay. Tuyên bố tự động không
+Quy tắc chấm (đề xuất 17/12, người thực hiện duyệt 18/12): tuyên bố tách tự động ghép một đối một với tuyên bố tách tay
+khi cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa (điều kiện kiểm như tach_tuyen_bo.ghep của Bước 29). Khác
+Bước 29 ở cách chọn khi một tuyên bố có nhiều ứng viên: ghep_uu_tien_cau_goc lấy số cặp lớn nhất, rồi trong các cách
+ghép đó ưu tiên cặp có câu gốc giống nhau nhất. Sửa ngày 18/12 sau khi thấy phép ghép tham lam nối câu "Zoom kỹ thuật
+số lên đến 100x" với tuyên bố tách tay của câu "Zoom 100x" trong cùng bài; số cặp không đổi. Không xét điều kiện vì
+nhãn chuẩn là nhãn của câu trong bài: máy tách làm rơi điều kiện thì đó là lỗi đầu–cuối cần chấm, không phải lý do bỏ
+cặp. Cặp ghép được lấy nhãn chuẩn của tuyên bố tách tay. Tuyên bố tự động không
 ghép được không có nhãn chuẩn nên không vào chỉ số, chỉ đếm phân bố nhãn P. Tuyên bố tách tay bị sót được đếm theo
 nhãn chuẩn; dòng "tinh_ca_cau_sot" coi mỗi câu sót là P không cảnh báo (nhãn dự đoán DUNG), tức cách nhìn của người
 dùng CopyPro.
@@ -17,9 +21,14 @@ Ghi trong --ra:
 import argparse
 import collections
 import csv
+import difflib
 import json
 from pathlib import Path
+import re
 import sys
+
+import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -28,6 +37,42 @@ from kiemchung import danh_gia as dg, tach_tuyen_bo as tach, thong_ke as tk  # n
 
 def doc(p):
     return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+
+
+def _gon_cau(s):
+    return re.sub(r"\s+", " ", s or "").strip().lower()
+
+
+def giong_cau_goc(a, b):
+    """Độ giống câu gốc của hai tuyên bố, 0–1; câu này nằm trong câu kia thì 1. Thiếu câu gốc thì dùng tuyên bố."""
+    x = _gon_cau(a.get("cau_goc") or a.get("tuyen_bo"))
+    y = _gon_cau(b.get("cau_goc") or b.get("tuyen_bo"))
+    if not x or not y:
+        return 0.0
+    return 1.0 if x in y or y in x else difflib.SequenceMatcher(None, x, y).ratio()
+
+
+def ghep_uu_tien_cau_goc(tu_dong, tach_tay):
+    """Cặp chỉ số (tự động, tách tay) một đối một trong mỗi bài, cùng điều kiện ghép với tach_tuyen_bo.ghep.
+
+    Chọn cách ghép có nhiều cặp nhất; nếu nhiều cách cùng số cặp thì lấy cách có tổng độ giống câu gốc lớn nhất
+    (bài toán gán, scipy linear_sum_assignment). Trả theo thứ tự chỉ số tự động.
+    """
+    gt_td = [tach._gia_tri(d) for d in tu_dong]
+    gt_tay = [tach._gia_tri(d) for d in tach_tay]
+    cap = []
+    for qc in sorted({d["ma_qc"] for d in tu_dong} & {d["ma_qc"] for d in tach_tay}):
+        I = [i for i, d in enumerate(tu_dong) if d["ma_qc"] == qc]
+        J = [j for j, d in enumerate(tach_tay) if d["ma_qc"] == qc]
+        w = np.zeros((len(I), len(J)))
+        for a, i in enumerate(I):
+            for b, j in enumerate(J):
+                if (tach._thuoc_tinh(tu_dong[i]) == tach._thuoc_tinh(tach_tay[j])
+                        and tach._bang(gt_td[i], gt_tay[j])):
+                    w[a, b] = 1000.0 + giong_cau_goc(tu_dong[i], tach_tay[j])
+        hang, cot = linear_sum_assignment(-w)
+        cap += [(I[a], J[b]) for a, b in zip(hang, cot) if w[a, b] > 0]
+    return sorted(cap)
 
 
 def chi_so(cap):
@@ -78,7 +123,8 @@ def main(argv=None):
     if {d["id"] for d in td} != set(p_td) or not {d["id"] for d in tay} <= set(chuan) or not {d["id"] for d in tay} <= set(p_tay):
         ap.error("mã tuyên bố, nhãn chuẩn và đầu ra P không khớp nhau")
 
-    cap = tach.ghep(td, tay)
+    cap = ghep_uu_tien_cau_goc(td, tay)
+    cap_cu = tach.ghep(td, tay)
     ghep_td = {i for i, _ in cap}
     ghep_tay = {j for _, j in cap}
     hang_td = [{"cum": tay[j]["ma_qc"], "chuan": chuan[tay[j]["id"]], "du": p_td[td[i]["id"]]} for i, j in cap]
@@ -98,6 +144,8 @@ def main(argv=None):
     dem = [{"muc": "so_tu_dong", "gia_tri": "", "so": len(td)},
            {"muc": "so_tach_tay", "gia_tri": "", "so": len(tay)},
            {"muc": "so_cap_ghep", "gia_tri": "", "so": len(cap)},
+           {"muc": "so_cap_ghep_tham_lam_buoc_29", "gia_tri": "", "so": len(cap_cu)},
+           {"muc": "so_cap_khac_ghep_tham_lam", "gia_tri": "", "so": len(set(cap) - set(cap_cu))},
            {"muc": "so_cap_cung_nhan_P", "gia_tri": "", "so": sum(h["du"] == g["du"] for h, g in zip(hang_td, hang_tay))}]
     for k, v in sorted(collections.Counter(p_td[td[i]["id"]] for i in range(len(td)) if i not in ghep_td).items()):
         dem.append({"muc": "khong_ghep_theo_nhan_P", "gia_tri": k, "so": v})

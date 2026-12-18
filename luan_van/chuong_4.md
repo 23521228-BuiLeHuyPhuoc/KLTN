@@ -148,19 +148,19 @@ Tách tuyên bố tự động giữ được chất lượng của tập phát 
 
 ### 4.6.6. Kết quả đầu–cuối
 
-Khi tách tuyên bố tự động thay cho tách tay, P gần như không tệ thêm trên các tuyên bố tách được, nhưng tuyên bố bị sót làm FAR theo cách nhìn của người dùng tăng mạnh (Bảng 4.9). Bước tách tự động ra 205 tuyên bố từ 64 bài; 185 tuyên bố ghép được với tuyên bố tách tay theo quy tắc ghép một đối một (cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa) và nhận nhãn chuẩn của tuyên bố tách tay.
+Khi tách tuyên bố tự động thay cho tách tay, P gần như không tệ thêm trên các tuyên bố tách được, nhưng tuyên bố bị sót làm FAR theo cách nhìn của người dùng tăng mạnh (Bảng 4.9). Bước tách tự động ra 205 tuyên bố từ 64 bài; 185 tuyên bố ghép được với tuyên bố tách tay theo quy tắc ghép một đối một (cùng bài, cùng thuộc tính, cùng giá trị sau chuẩn hóa) và nhận nhãn chuẩn của tuyên bố tách tay. Khi một tuyên bố có nhiều ứng viên, phép ghép chọn cách ghép có nhiều cặp nhất, rồi ưu tiên cặp có câu gốc trong bài giống nhau nhất; nhờ vậy, ở bài có hai câu cùng con số (như "Zoom 100x" và "Zoom kỹ thuật số lên đến 100x"), tuyên bố tự động không nhận nhầm nhãn của câu kia. Phép ghép không xét điều kiện, và đây là chủ ý. Nhãn chuẩn là nhãn của câu trong bài. Nếu máy tách đúng câu nhưng làm rơi điều kiện (chẳng hạn "zoom quang học 3x" thành "zoom 3x"), đó là lỗi của hệ đầu–cuối và cần được chấm; bắt cùng điều kiện sẽ loại các cặp này và che lỗi đó.
 
 **Bảng 4.9.** Kết quả đầu–cuối của P trên quảng cáo của tập kiểm tra
 
 | Bản | n | FAR | Recall Đúng | Macro-F1 (KTC) |
 |---|---|---|---|---|
-| Tách tự động, 185 cặp ghép được | 185 | 6,1% (3/49) | 27/136 | 0,271 (0,158–0,349) |
-| Tách tay, cùng 185 tuyên bố | 185 | 2,0% (1/49) | 30/136 | 0,272 (0,135–0,351) |
-| Tách tự động, tính cả 31 tuyên bố bị sót là không cảnh báo | 216 | 19,3% (11/57) | 50/159 | 0,291 (0,183–0,366) |
+| Tách tự động, 185 cặp ghép được | 185 | 6,4% (3/47) | 27/138 | 0,271 (0,156–0,349) |
+| Tách tay, cùng 185 tuyên bố | 185 | 2,1% (1/47) | 30/138 | 0,272 (0,135–0,350) |
+| Tách tự động, tính cả 31 tuyên bố bị sót là không cảnh báo | 216 | 22,8% (13/57) | 48/159 | 0,286 (0,180–0,362) |
 
 *Nguồn: `ket_qua/kiem_tra/bang/dau_cuoi/dau_cuoi.csv`.*
 
-Trên 185 cặp, Macro-F1 của P gần như bằng nhau khi tách tay và tách tự động (0,272 và 0,271). Rủi ro chính khi dùng thật là tuyên bố bị sót: 31 tuyên bố tách tay không được tách tự động, trong đó 8 tuyên bố có nhãn khác Đúng. Nếu coi tuyên bố bị sót là tuyên bố P không cảnh báo, FAR tăng lên 19,3%. Quy tắc ghép không xét điều kiện, nên một tuyên bố tự động có thể nhận nhãn của tuyên bố tách tay khác điều kiện; đây là giới hạn của cách chấm. Chương 5 dùng lại kết quả này khi đánh giá tính năng trên CopyPro.
+Trên 185 cặp, Macro-F1 của P gần như bằng nhau khi tách tay và tách tự động (0,272 và 0,271). Rủi ro chính khi dùng thật là tuyên bố bị sót: 31 tuyên bố tách tay không được tách tự động, trong đó 10 tuyên bố có nhãn khác Đúng. Nếu coi tuyên bố bị sót là tuyên bố P không cảnh báo, FAR tăng lên 22,8%. Hai trong số này là câu "Zoom 100x" nhãn Lệch của hai bài Galaxy S25 Ultra: máy chỉ tách câu "Zoom kỹ thuật số" cùng con số trong bài, nên câu thiếu điều kiện, đúng loại câu cần cảnh báo, không được kiểm. Giới hạn còn lại của cách chấm là câu gốc do máy chép lại có thể sai vài chữ, nên khi hai câu trong bài rất giống nhau, phép ghép vẫn có thể chọn nhầm. Chương 5 dùng lại kết quả này khi đánh giá tính năng trên CopyPro.
 
 ### 4.6.7. Thời gian và chi phí
 
@@ -317,6 +317,7 @@ Mục này không đưa lên Google Doc.
 
 - Nháp đầu do Opus viết ngày 18/12/2026 (Bước 39). Số liệu lấy từ `ket_qua/kiem_tra/ket_qua_buoc37.md`, `ket_qua/phan_tich_loi.md` và các CSV ghi ở chân từng bảng. Bảng 4.11 mới tính ở Bước 39 (`ty_le_lech_sai_theo_chieu.csv`, cờ `--ty-le-che-do` của `scripts/danh_gia_he.py`); Opus đếm lại độc lập từ nhãn chuẩn và tệp tuyên bố, khớp từng số.
 - Số bảng theo thứ tự của T6.9 (Bảng 4.N là bảng N của T6.9; Bảng 4.4 là bảng giả thuyết, không có trong T6.9 nên chiếm số 4, Bảng 4.7 là phân tích thành phần). Thứ tự trình bày trong chương khác thứ tự số ở 4.7, 4.8; khi ghép Chương 4 ở Bước 42 cần đánh số lại theo thứ tự xuất hiện.
-- Quy tắc chấm đầu–cuối (mục 4.6.6) là đề xuất của Claude ngày 17/12, chờ người thực hiện duyệt.
+- Quy tắc chấm đầu–cuối (mục 4.6.6) do Claude đề xuất ngày 17/12; người thực hiện duyệt ngày 18/12 kèm chỗ sửa ưu tiên câu gốc. Chỗ sửa làm sau khi đã thấy kết quả: phép ghép tham lam của Bước 29 nối nhầm 3/185 cặp sang câu khác cùng con số (số cũ: FAR 3/49, tính cả câu sót 11/57). Ghi rõ ở `ket_qua/kiem_tra/ket_qua_buoc37.md` mục 6 và nhật ký 18/12.
+- Opus đọc 185 cặp và đếm khoảng 33 cặp máy tách đúng câu nhưng làm rơi hoặc đổi điều kiện. Con số này chưa được người thực hiện dò, nên văn bản chỉ nêu ví dụ, không nêu số.
 - Cách hiểu hai mức của T6.6 chưa được CBHD duyệt (người thực hiện tự lo, nhật ký 26/11). Văn bản ghi đúng tiêu chí đã ghi trước khi chạy.
 - Ở 4.9.4, nhận định "câu lệnh trích xuất được chỉnh trên trang của tập phát triển" và "bố cục khác" là diễn giải từ phân tích lỗi, chưa có phép đo riêng.
