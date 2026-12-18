@@ -1,0 +1,113 @@
+{
+ "ma_qc": "qc-tn-xiaomi-redmibuds6pro-gptoss-description-ten_thong_so-1",
+ "ma_mau": "tn-xiaomi-redmibuds6pro",
+ "giay": 24.1,
+ "backend": [
+  {
+   "claim": "redmi buds 6 pro thời lượng pin lên tới 36 giờ (2 giờ tai nghe + 34 giờ hộp sạc)",
+   "attribute": "thoi_luong_pin",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "tn-xiaomi-redmibuds6pro#025",
+     "text": "Kết nối hai thiết bị\nChuyển đổi dễ dàng\nHỗ trợ kết nối đồng thời với hai thiết bị, loại bỏ sự phiền phức khi phải chuyển đổi liên tục và dễ dàng xử lý nhiều tác vụ cùng lúc.\nThời lượng pin dài\n5 phút sạc\n2 giờ phát nhạc\n9,5 giờ\nThời lượng pin sau một lần sạc\n2 giờ\nSạc nhanh trong 5 phút\n36 giờ\nSử dụng cùng với hộp sạc\nNâng cấp trải nghiệm vuốt chạm\nVuốt để điều chỉnh âm lượng\nĐiều kiện thử nghiệm thời lượng pin: Tai nghe được thử nghiệm với mức pin sạc 100%, mức âm lượng 50%, chế độ Bluetooth codec AAC, tắt chức năng chống ồn và tất cả các cài đặt khác được đặt ở chế độ mặc định. Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc. Dữ liệu về thời lượng pin được lấy từ Phòng thí nghiệm của Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế.\nĐiều kiện sạc nhanh: Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc. Điều kiện thử nghiệm: Tai nghe bật codec AAC, âm lượng 50% và tắt chức năng khử tiếng ồn. Dữ liệu về khả năng sạc nhanh được lấy từ Phòng thí nghiệm Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế."
+    }
+   ],
+   "quote": "Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc.",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “bo_phan=tai_nghe/hop_sac”."
+  },
+  {
+   "claim": "redmi buds 6 pro sạc nhanh 5 phút nghe được 2 giờ",
+   "attribute": "sac_nhanh",
+   "label": "CHUA_DU",
+   "sources": [
+    {
+     "id": "tn-xiaomi-redmibuds6pro#025",
+     "text": "Kết nối hai thiết bị\nChuyển đổi dễ dàng\nHỗ trợ kết nối đồng thời với hai thiết bị, loại bỏ sự phiền phức khi phải chuyển đổi liên tục và dễ dàng xử lý nhiều tác vụ cùng lúc.\nThời lượng pin dài\n5 phút sạc\n2 giờ phát nhạc\n9,5 giờ\nThời lượng pin sau một lần sạc\n2 giờ\nSạc nhanh trong 5 phút\n36 giờ\nSử dụng cùng với hộp sạc\nNâng cấp trải nghiệm vuốt chạm\nVuốt để điều chỉnh âm lượng\nĐiều kiện thử nghiệm thời lượng pin: Tai nghe được thử nghiệm với mức pin sạc 100%, mức âm lượng 50%, chế độ Bluetooth codec AAC, tắt chức năng chống ồn và tất cả các cài đặt khác được đặt ở chế độ mặc định. Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc. Dữ liệu về thời lượng pin được lấy từ Phòng thí nghiệm của Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế.\nĐiều kiện sạc nhanh: Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc. Điều kiện thử nghiệm: Tai nghe bật codec AAC, âm lượng 50% và tắt chức năng khử tiếng ồn. Dữ liệu về khả năng sạc nhanh được lấy từ Phòng thí nghiệm Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế."
+    }
+   ],
+   "quote": "Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc.",
+   "reason": "Chưa xác định được điều kiện của tuyên bố: “sạc nhanh”."
+  },
+  {
+   "claim": "redmi buds 6 pro dung lượng pin 54 mAh (tai nghe)",
+   "attribute": "dung_luong_pin",
+   "label": "DUNG",
+   "sources": [
+    {
+     "id": "tn-xiaomi-redmibuds6pro#002",
+     "text": "Tím Oải Hương\nKích thước và trọng lượng\nKích thước một bên tai nghe\n30,6 mm x 21,4 mm x 24,5 mm\nKích thước của hộp sạc\n61,05 mm x 48,28 mm x 25,17 mm\nTrọng lượng một bên tai nghe\nKhoảng 5,2 g\nTrọng lượng của hộp sạc\nKhoảng 36,1 g\nTổng trọng lượng\nKhoảng 46,5 g\nSạc\nDung lượng pin\nTai nghe:\n54mAh\nHộp sạc:\n480mAh\nCổng sạc"
+    }
+   ],
+   "quote": "Tai nghe: 54mAh",
+   "reason": "Khớp với tài liệu: “Tai nghe: 54mAh”."
+  },
+  {
+   "claim": "redmi buds 6 pro dung lượng pin 480 mAh (hộp sạc)",
+   "attribute": "dung_luong_pin",
+   "label": "DUNG",
+   "sources": [
+    {
+     "id": "tn-xiaomi-redmibuds6pro#002",
+     "text": "Tím Oải Hương\nKích thước và trọng lượng\nKích thước một bên tai nghe\n30,6 mm x 21,4 mm x 24,5 mm\nKích thước của hộp sạc\n61,05 mm x 48,28 mm x 25,17 mm\nTrọng lượng một bên tai nghe\nKhoảng 5,2 g\nTrọng lượng của hộp sạc\nKhoảng 36,1 g\nTổng trọng lượng\nKhoảng 46,5 g\nSạc\nDung lượng pin\nTai nghe:\n54mAh\nHộp sạc:\n480mAh\nCổng sạc"
+    }
+   ],
+   "quote": "Hộp sạc: 480mAh",
+   "reason": "Khớp với tài liệu: “Hộp sạc: 480mAh”."
+  }
+ ],
+ "goi_thang": [
+  {
+   "tuyen_bo": "redmi buds 6 pro thời lượng pin lên tới 36 giờ (2 giờ tai nghe + 34 giờ hộp sạc)",
+   "thuoc_tinh": "thoi_luong_pin",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-xiaomi-redmibuds6pro#025",
+     "noi_dung": "Kết nối hai thiết bị\nChuyển đổi dễ dàng\nHỗ trợ kết nối đồng thời với hai thiết bị, loại bỏ sự phiền phức khi phải chuyển đổi liên tục và dễ dàng xử lý nhiều tác vụ cùng lúc.\nThời lượng pin dài\n5 phút sạc\n2 giờ phát nhạc\n9,5 giờ\nThời lượng pin sau một lần sạc\n2 giờ\nSạc nhanh trong 5 phút\n36 giờ\nSử dụng cùng với hộp sạc\nNâng cấp trải nghiệm vuốt chạm\nVuốt để điều chỉnh âm lượng\nĐiều kiện thử nghiệm thời lượng pin: Tai nghe được thử nghiệm với mức pin sạc 100%, mức âm lượng 50%, chế độ Bluetooth codec AAC, tắt chức năng chống ồn và tất cả các cài đặt khác được đặt ở chế độ mặc định. Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc. Dữ liệu về thời lượng pin được lấy từ Phòng thí nghiệm của Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế.\nĐiều kiện sạc nhanh: Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc. Điều kiện thử nghiệm: Tai nghe bật codec AAC, âm lượng 50% và tắt chức năng khử tiếng ồn. Dữ liệu về khả năng sạc nhanh được lấy từ Phòng thí nghiệm Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế."
+    }
+   ],
+   "trich": "Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc.",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “bo_phan=tai_nghe/hop_sac”."
+  },
+  {
+   "tuyen_bo": "redmi buds 6 pro sạc nhanh 5 phút nghe được 2 giờ",
+   "thuoc_tinh": "sac_nhanh",
+   "nhan": "CHUA_DU",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-xiaomi-redmibuds6pro#025",
+     "noi_dung": "Kết nối hai thiết bị\nChuyển đổi dễ dàng\nHỗ trợ kết nối đồng thời với hai thiết bị, loại bỏ sự phiền phức khi phải chuyển đổi liên tục và dễ dàng xử lý nhiều tác vụ cùng lúc.\nThời lượng pin dài\n5 phút sạc\n2 giờ phát nhạc\n9,5 giờ\nThời lượng pin sau một lần sạc\n2 giờ\nSạc nhanh trong 5 phút\n36 giờ\nSử dụng cùng với hộp sạc\nNâng cấp trải nghiệm vuốt chạm\nVuốt để điều chỉnh âm lượng\nĐiều kiện thử nghiệm thời lượng pin: Tai nghe được thử nghiệm với mức pin sạc 100%, mức âm lượng 50%, chế độ Bluetooth codec AAC, tắt chức năng chống ồn và tất cả các cài đặt khác được đặt ở chế độ mặc định. Thời lượng pin 36 giờ là thời lượng pin của tai nghe khi sử dụng cùng với hộp sạc. Dữ liệu về thời lượng pin được lấy từ Phòng thí nghiệm của Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế.\nĐiều kiện sạc nhanh: Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc. Điều kiện thử nghiệm: Tai nghe bật codec AAC, âm lượng 50% và tắt chức năng khử tiếng ồn. Dữ liệu về khả năng sạc nhanh được lấy từ Phòng thí nghiệm Xiaomi. Kết quả thực tế có thể khác biệt đôi chút tùy vào môi trường thử nghiệm, phiên bản phần mềm, kiểu máy và trạng thái thiết bị. Vui lòng tham khảo sản phẩm thực tế."
+    }
+   ],
+   "trich": "Khi hộp sạc còn ít nhất 20% pin, chỉ cần sạc 5 phút, bạn sẽ có thêm 2 giờ thưởng thức nhạc.",
+   "ly_do": "Chưa xác định được điều kiện của tuyên bố: “sạc nhanh”."
+  },
+  {
+   "tuyen_bo": "redmi buds 6 pro dung lượng pin 54 mAh (tai nghe)",
+   "thuoc_tinh": "dung_luong_pin",
+   "nhan": "DUNG",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-xiaomi-redmibuds6pro#002",
+     "noi_dung": "Tím Oải Hương\nKích thước và trọng lượng\nKích thước một bên tai nghe\n30,6 mm x 21,4 mm x 24,5 mm\nKích thước của hộp sạc\n61,05 mm x 48,28 mm x 25,17 mm\nTrọng lượng một bên tai nghe\nKhoảng 5,2 g\nTrọng lượng của hộp sạc\nKhoảng 36,1 g\nTổng trọng lượng\nKhoảng 46,5 g\nSạc\nDung lượng pin\nTai nghe:\n54mAh\nHộp sạc:\n480mAh\nCổng sạc"
+    }
+   ],
+   "trich": "Tai nghe: 54mAh",
+   "ly_do": "Khớp với tài liệu: “Tai nghe: 54mAh”."
+  },
+  {
+   "tuyen_bo": "redmi buds 6 pro dung lượng pin 480 mAh (hộp sạc)",
+   "thuoc_tinh": "dung_luong_pin",
+   "nhan": "DUNG",
+   "doan_nguon": [
+    {
+     "ma_doan": "tn-xiaomi-redmibuds6pro#002",
+     "noi_dung": "Tím Oải Hương\nKích thước và trọng lượng\nKích thước một bên tai nghe\n30,6 mm x 21,4 mm x 24,5 mm\nKích thước của hộp sạc\n61,05 mm x 48,28 mm x 25,17 mm\nTrọng lượng một bên tai nghe\nKhoảng 5,2 g\nTrọng lượng của hộp sạc\nKhoảng 36,1 g\nTổng trọng lượng\nKhoảng 46,5 g\nSạc\nDung lượng pin\nTai nghe:\n54mAh\nHộp sạc:\n480mAh\nCổng sạc"
+    }
+   ],
+   "trich": "Hộp sạc: 480mAh",
+   "ly_do": "Khớp với tài liệu: “Hộp sạc: 480mAh”."
+  }
+ ]
+}

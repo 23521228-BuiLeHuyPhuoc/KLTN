@@ -115,6 +115,12 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 18/12/2026 — Bước 41 (chạy 10 bài qua CopyPro, đo thời gian)
+
+- `scripts/do_tinh_nang_copypro.py`: chọn 10 bài tập kiểm tra (mỗi mẫu một bài, thêm 2 bài ngẫu nhiên, seed 41), đăng nhập tài khoản thử, tạo bài bằng API CopyPro, đo thời gian `verify-specs`, rồi gọi thẳng dịch vụ với văn bản làm sạch như backend và so từng tuyên bố. Cookie đăng nhập mang cờ Secure nên script gửi cookie bằng tay.
+- Kết quả: 10/10 thành công, 10/10 trùng gọi thẳng. Trung vị 21,1 giây, p90 39,7 giây (4,3–57,5 giây; 0–7 tuyên bố mỗi bài). Lời gọi thẳng dùng lại bộ nhớ đệm LLM nên phép so kiểm đường truyền, không kiểm độ ổn định của LLM.
+- Chụp 2 ảnh giao diện; soạn kịch bản quay video 8 cảnh. Còn: người thực hiện quay video và gửi CBHD.
+
 ## 18/12/2026 — Bước 40 (chạy thật trên CopyPro)
 
 - Gộp `main` mới nhất của CopyPro (`80556e9`: giao diện mới, CI/CD, 149 tệp) vào nhánh `kiem-chung-thong-so` trong worktree `NT114.Q21-Web-Copy-Writing-kiem-chung` (commit `6fe9bad`). Xung đột duy nhất ở `backend/package.json`: giữ `test`, `test:smoke` của `main` và `test:spec-verification` của nhánh. vitest 55/55, `tsc` không lỗi, `test:spec-verification` qua.
