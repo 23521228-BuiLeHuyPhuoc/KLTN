@@ -2,11 +2,13 @@ muc,gia_tri,so
 so_tu_dong,,205
 so_tach_tay,,216
 so_cap_ghep,,185
-so_cap_cung_nhan_P,,136
+so_cap_ghep_tham_lam_buoc_29,,185
+so_cap_khac_ghep_tham_lam,,4
+so_cap_cung_nhan_P,,134
 khong_ghep_theo_nhan_P,CHUA_DU,15
 khong_ghep_theo_nhan_P,DUNG,1
 khong_ghep_theo_nhan_P,LECH,4
 cau_sot_theo_nhan_chuan,CHUA_DU,1
-cau_sot_theo_nhan_chuan,DUNG,23
-cau_sot_theo_nhan_chuan,LECH,5
+cau_sot_theo_nhan_chuan,DUNG,21
+cau_sot_theo_nhan_chuan,LECH,7
 cau_sot_theo_nhan_chuan,SAI,2
