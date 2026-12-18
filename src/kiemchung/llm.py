@@ -2,7 +2,8 @@
 
 Credentials are read only from environment variables, never from request config.
 Transport injection is for offline tests and always uses a separate mock cache.
-Use one caller at a time: the file cache does not coalesce concurrent requests.
+Threads may share one client (api.py checks claims in parallel): cache files are written atomically per request
+hash and audit lines are appended under a lock. Identical concurrent requests are not coalesced (both may call the API).
 """
 from __future__ import annotations
 
@@ -15,9 +16,11 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import threading
 import time
 from typing import Any, Callable
 
+_KHOA_NHAT_KY = threading.Lock()  # dòng nhật ký có thể dài hàng chục KB: ghi từng dòng một
 KEY_ENV = {"gemini": "GEMINI_API_KEY", "groq": "GROQ_API_KEY", "ollama": "OLLAMA_API_KEY"}
 COMMON_PARAMS = {"temperature", "top_p", "max_output_tokens", "seed", "stop"}
 PROVIDER_PARAMS = {"gemini": {"thinking_budget"}, "groq": {"reasoning_effort"}, "ollama": {"reasoning_effort"}}
@@ -297,7 +300,7 @@ class LLMClient:
                  "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
                  "status": status, **extra}
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.log_path.open("a", encoding="utf-8") as stream:
+        with _KHOA_NHAT_KY, self.log_path.open("a", encoding="utf-8") as stream:
             stream.write(redact(canonical_json(event)) + "\n")
 
     def _request_digest(self, provider: str, model: str, messages: list[dict[str, str]],

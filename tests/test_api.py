@@ -221,3 +221,21 @@ def test_bo_nho_dem_mac_dinh_tach_khoi_thuc_nghiem(monkeypatch):
     c = api._tao_client()
     assert c.cache_dir == api.GOC / "ket_qua" / "llm_cache_api"
     assert Path(c.log_path) != api.GOC / "ket_qua" / "llm_calls.jsonl"
+
+
+def test_kiem_song_song_trung_kiem_lan_luot(tmp_path):
+    """Bước 40: kiểm nhiều tuyên bố cùng lúc ra đúng kết quả và đúng thứ tự như kiểm lần lượt; nhật ký LLM không bị trộn dòng."""
+    lan_luot = TestClient(api.tao_app(client=tao_client(tmp_path / "a"), mo_hinh=MODEL, so_luong=1)).post(
+        "/kiem-chung", json={"van_ban": VAN_BAN, "ma_mau": BUDS})
+    song_song = TestClient(api.tao_app(client=tao_client(tmp_path / "b"), mo_hinh=MODEL, so_luong=4)).post(
+        "/kiem-chung", json={"van_ban": VAN_BAN, "ma_mau": BUDS})
+    assert lan_luot.status_code == song_song.status_code == 200
+    assert lan_luot.json()["ket_qua"] == song_song.json()["ket_qua"]
+    assert len(song_song.json()["ket_qua"]) == 2
+    for dong in (tmp_path / "b" / "calls.jsonl").read_text(encoding="utf-8").splitlines():
+        json.loads(dong)
+
+
+def test_so_luong_phai_duong(tmp_path):
+    with pytest.raises(ValueError):
+        api.tao_app(client=tao_client(tmp_path), mo_hinh=MODEL, so_luong=0)

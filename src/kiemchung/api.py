@@ -11,7 +11,10 @@ tuyên bố; mỗi phần tử ket_qua: tuyen_bo, thuoc_tinh (thuộc tính dự
 Cấu hình qua biến môi trường (nạp thêm từ .env nếu có python-dotenv, lúc dựng client thật, không ghi đè biến đã có):
     KIEMCHUNG_MO_HINH (gemini-3.6-flash), KIEMCHUNG_K (5), KIEMCHUNG_CACH_TACH (am_tiet), KIEMCHUNG_TIMEOUT_S (90),
     KIEMCHUNG_CACHE_DIR (ket_qua/llm_cache_api, tách khỏi bộ nhớ đệm thực nghiệm), KIEMCHUNG_NHAT_KY (ket_qua/llm_calls_api.jsonl),
-    KIEMCHUNG_COMMIT (mã commit khi trong image không có .git). Đường dẫn tương đối tính từ gốc repo.
+    KIEMCHUNG_COMMIT (mã commit khi trong image không có .git), KIEMCHUNG_SO_LUONG (4: số tuyên bố kiểm cùng lúc trong một
+    yêu cầu; Bước 40 đo một bài 10 tuyên bố chạy lần lượt mất 111 giây, quá giới hạn chờ của CopyPro). Kiểm song song không
+    đổi kết quả: mỗi tuyên bố vẫn gọi p.kiem_chung với cùng câu lệnh, kết quả giữ thứ tự tuyên bố. Đường dẫn tương đối tính
+    từ gốc repo.
 
 Chạy thử:
     PYTHONPATH=src .venv/Scripts/python.exe -m uvicorn kiemchung.api:app --port 8000
@@ -22,6 +25,7 @@ from pathlib import Path
 import subprocess
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
@@ -42,6 +46,7 @@ K_MAC_DINH = 5
 CACH_TACH_MAC_DINH = "am_tiet"
 TIMEOUT_MAC_DINH = 90.0
 SO_LAN_THU_LAI = 2
+SO_LUONG_MAC_DINH = 4
 DO_DAI_TOI_DA = 20_000
 
 
@@ -91,12 +96,13 @@ def _tao_client():
                      timeout_s=float(os.environ.get("KIEMCHUNG_TIMEOUT_S") or TIMEOUT_MAC_DINH), max_retries=SO_LAN_THU_LAI)
 
 
-def tao_app(client=None, mo_hinh=None, k=None, cach_tach=None, thu_muc_nguon=None):
+def tao_app(client=None, mo_hinh=None, k=None, cach_tach=None, thu_muc_nguon=None, so_luong=None):
     """Dựng ứng dụng. client: llm.LLMClient tiêm từ ngoài (test dùng transport giả); None thì dựng client thật ở lần gọi đầu.
     Tham số để trống lấy từ biến môi trường rồi giá trị mặc định. thu_muc_nguon mặc định data/nguon."""
     mo_hinh = mo_hinh or os.environ.get("KIEMCHUNG_MO_HINH") or MO_HINH_MAC_DINH
     k = k if k is not None else int(os.environ.get("KIEMCHUNG_K") or K_MAC_DINH)
     cach_tach = cach_tach or os.environ.get("KIEMCHUNG_CACH_TACH") or CACH_TACH_MAC_DINH
+    so_luong = so_luong if so_luong is not None else int(os.environ.get("KIEMCHUNG_SO_LUONG") or SO_LUONG_MAC_DINH)
     thu_muc_nguon = Path(thu_muc_nguon) if thu_muc_nguon else th.THU_MUC_NGUON
     if mo_hinh not in NHA_CUNG_CAP:
         raise ValueError(f"mô hình chưa có nhà cung cấp: {mo_hinh!r}")
@@ -105,7 +111,9 @@ def tao_app(client=None, mo_hinh=None, k=None, cach_tach=None, thu_muc_nguon=Non
     if cach_tach not in th.CACH_TACH:
         raise ValueError(f"cách tách phải là một trong {th.CACH_TACH}")
     ma_commit = _ma_commit()
-    khoa = threading.Lock()   # LLMClient không gộp lời gọi đồng thời: mỗi lần chỉ một yêu cầu kiểm chứng
+    if so_luong < 1:
+        raise ValueError("số tuyên bố kiểm cùng lúc phải từ 1 trở lên")
+    khoa = threading.Lock()   # mỗi lần chỉ một yêu cầu kiểm chứng; trong một yêu cầu, các tuyên bố kiểm song song
     dung = {"client": client}
 
     def mau_trong_kho():
@@ -131,10 +139,14 @@ def tao_app(client=None, mo_hinh=None, k=None, cach_tach=None, thu_muc_nguon=Non
                 if kq_tach["loi"]:
                     raise LLMError(kq_tach["loi"])
                 van_doan = dict(th.doc_doan(yeu_cau.ma_mau, thu_muc_nguon)) if kq_tach["tuyen_bo"] else {}
+                def kiem_mot(tb):
+                    return pp.kiem_chung(tb["tuyen_bo"], yeu_cau.ma_mau, dung["client"], mo_hinh, k, cach_tach,
+                                         thu_muc_nguon=thu_muc_nguon)
+
+                with ThreadPoolExecutor(max_workers=so_luong) as nhom:
+                    ds_kq = list(nhom.map(kiem_mot, kq_tach["tuyen_bo"]))   # map giữ thứ tự tuyên bố
                 ket_qua = []
-                for tb in kq_tach["tuyen_bo"]:
-                    kq = pp.kiem_chung(tb["tuyen_bo"], yeu_cau.ma_mau, dung["client"], mo_hinh, k, cach_tach,
-                                       thu_muc_nguon=thu_muc_nguon)
+                for tb, kq in zip(kq_tach["tuyen_bo"], ds_kq):
                     if kq["nhan"] == "LOI":   # lỗi kỹ thuật ở bước trích xuất (T-06): không có nhãn, giống đầu ra không dùng được của bước tách
                         raise LLMError("dau_ra_trich_xuat_khong_dung_duoc")
                     ket_qua.append(_phan_tu(tb, kq, van_doan))
