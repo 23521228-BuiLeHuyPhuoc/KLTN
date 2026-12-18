@@ -1022,9 +1022,9 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Kết luận H1, H2, H3 theo đúng tiêu chí đã ghi trước ở [T6.6](#t6-6), ở cả hai mức: đạt theo phát biểu của đề cương, và có ý nghĩa thống kê.
-- [ ] Thống kê tỷ lệ tuyên bố Lệch điều kiện và Sai theo hai chế độ sinh (có và không có đoạn thông số), theo LLM và theo loại bài, để biết LLM bỏ, đổi điều kiện hoặc sai con số thường đến mức nào.
-- [ ] Viết mục Kết quả và Thảo luận của Chương 4: mỗi bảng có một đoạn "con số này nói gì"; giải thích bằng phân tích lỗi, kể cả khi không đạt giả thuyết.
+- [x] Kết luận H1, H2, H3 theo đúng tiêu chí đã ghi trước ở [T6.6](#t6-6), ở cả hai mức: đạt theo phát biểu của đề cương, và có ý nghĩa thống kê. *(18/12: cả ba không đạt ở cả hai mức. H1: vế FAR đạt (P 1/57, McNemar sau Holm p < 0,001 với B0–B3), vế Recall Đúng trượt (−73,0 điểm so với B0). H2: F1 Lệch P 0,107 dưới B1 0,303, B2 0,415, KTC hiệu nằm dưới 0. H3: FAR 1/57 so với 2/57 của P−NN, p = 1,0; F1 Lệch thấp hơn P−NN. Bảng 4.4 của `luan_van/chuong_4.md`.)*
+- [x] Thống kê tỷ lệ tuyên bố Lệch điều kiện và Sai theo hai chế độ sinh (có và không có đoạn thông số), theo LLM và theo loại bài, để biết LLM bỏ, đổi điều kiện hoặc sai con số thường đến mức nào. *(18/12: `ket_qua/kiem_tra/bang/chinh/ty_le_lech_sai_theo_chieu.csv`, Bảng 4.11. Không có thông số: Sai 14/36, cả 14 từ gpt-oss (14/28); gemini gần như không nêu con số (8 tuyên bố từ 16 bài). Có thông số: Sai 0/180, Lệch 27/180. 25/30 câu Lệch là bỏ điều kiện. Loại bài: KTC chồng nhau.)*
+- [x] Viết mục Kết quả và Thảo luận của Chương 4: mỗi bảng có một đoạn "con số này nói gì"; giải thích bằng phân tích lỗi, kể cả khi không đạt giả thuyết. *(18/12: `luan_van/chuong_4.md` mục 4.6–4.9 (Opus viết). Mục 4.1–4.5, 4.10 viết ở Bước 42.)*
 - [ ] Gửi CBHD bảng kết quả chính.
 
 **Làm ra:** `luan_van/chuong_4.md` (mục Kết quả và Thảo luận), bảng kết quả chính.

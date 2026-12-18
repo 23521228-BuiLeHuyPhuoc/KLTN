@@ -137,6 +137,24 @@ def test_ty_le_theo_che_do_dem_lech_sai_va_dong_trong():
     assert dong["tat_ca"]["n"] == 4
 
 
+
+def test_ty_le_lech_sai_theo_chieu_don_va_ghep():
+    hang = [{**h(1, "a", "LECH"), "loai_bai": "social"}, {**h(2, "a", "SAI"), "loai_bai": "landing"},
+            {**h(3, "b", "DUNG", che_do="ten_thong_so"), "llm_sinh": "gpt", "loai_bai": "social"},
+            {**h(4, "b", "LECH", che_do="ten_thong_so"), "llm_sinh": "gpt", "loai_bai": None}]
+    dong = {(d["chieu"], d["gia_tri"]): d for d in bc.ty_le_lech_sai_theo_chieu(hang, n=50)}
+    assert (dong[("llm_sinh", "gemini")]["so_lech"], dong[("llm_sinh", "gemini")]["so_sai"]) == (1, 1)
+    assert dong[("llm_sinh", "gpt")]["ty_le_lech"] == 0.5
+    # hàng thiếu loai_bai không vào chiều loai_bai, nhưng vẫn vào các chiều khác và tat_ca
+    assert dong[("loai_bai", "social")]["n"] == 2 and sum(d["n"] for (c, _), d in dong.items() if c == "loai_bai") == 3
+    assert dong[("che_do+llm_sinh", "ten_thong_so+gpt")]["n"] == 2
+    assert ("che_do+loai_bai", "ten_thong_so+social") in dong
+    assert dong[("tat_ca", "tat_ca")]["n"] == 4 and dong[("tat_ca", "tat_ca")]["so_lech"] == 2
+    # cùng số với ty_le_theo_che_do trên chiều che_do
+    cu = {d["che_do"]: d for d in bc.ty_le_theo_che_do(hang, n=50)}
+    assert dong[("che_do", "ten")] == {"chieu": "che_do", "gia_tri": "ten", **{k: v for k, v in cu["ten"].items() if k != "che_do"}}
+
+
 # Độ bao phủ
 
 def ban_p(i, dong_d, nn=None, ghi_chu=()):
@@ -252,7 +270,8 @@ def chay(tmp, *them, ra="ra", cap_toi_thieu=False):
 def test_khong_truyen_tham_so_thi_khong_ghi_tep_phu(mo_hinh):
     ma, ra = chay(mo_hinh)
     assert ma == 0
-    for ten in ("recall_k", "tach_tu_dong", "chi_phi", "ty_le_theo_che_do", "bao_phu", "bang_bo_nhom", "loai_bien_doi"):
+    for ten in ("recall_k", "tach_tu_dong", "chi_phi", "ty_le_theo_che_do", "ty_le_lech_sai_theo_chieu", "bao_phu", "bang_bo_nhom",
+                "loai_bien_doi"):
         assert not (ra / f"{ten}.csv").exists()
 
 
@@ -300,6 +319,8 @@ def test_ty_le_bao_phu_bo_nhom_tu_script(mo_hinh):
     assert ma == 0
     che_do = {d["che_do"]: d for d in doc_csv(ra / "ty_le_theo_che_do.csv")}
     assert che_do["ten"]["n"] == "3" and che_do["ten"]["so_sai"] == "1" and che_do["ten_thong_so"]["so_lech"] == "1"
+    chieu = {(d["chieu"], d["gia_tri"]): d for d in doc_csv(ra / "ty_le_lech_sai_theo_chieu.csv")}
+    assert chieu[("che_do", "ten")]["n"] == "3" and chieu[("tat_ca", "tat_ca")]["so_sai"] == che_do["tat_ca"]["so_sai"]
     bao_phu = {(d["chieu"], d["gia_tri"]): d for d in doc_csv(ra / "bao_phu.csv")}
     assert bao_phu[("tat_ca", "tat_ca")]["n_mau_thuan_tai_lieu"] == "1"
     assert bao_phu[("tat_ca", "tat_ca")]["n_gia_tri_bang_chung"] == ""  # không đưa --trich-xuat
