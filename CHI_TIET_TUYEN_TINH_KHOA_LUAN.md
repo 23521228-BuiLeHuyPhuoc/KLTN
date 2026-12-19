@@ -1102,9 +1102,9 @@ Kế hoạch bám theo [đề cương bản cuối](de_cuong/23521228_BuiLeHuyPh
 
 **Việc cần làm**
 
-- [ ] Chương 4 (Dữ liệu và thực nghiệm): thêm các mục xây dựng dữ liệu, hướng dẫn nhãn, độ tin cậy nhãn, thiết lập, đối chứng vào trước phần Kết quả và Thảo luận đã viết ở Bước 39; viết mục mối đe dọa đến tính hợp lệ ([T8.1](#t8-1)).
-- [ ] Chương 5 (Tích hợp vào CopyPro): kiến trúc, API, giao diện, thời gian, kết quả đầu–cuối.
-- [ ] Chương 6 (Kết luận): kết quả theo MT1–MT4, giới hạn, hướng phát triển.
+- [x] Chương 4 (Dữ liệu và thực nghiệm): thêm các mục xây dựng dữ liệu, hướng dẫn nhãn, độ tin cậy nhãn, thiết lập, đối chứng vào trước phần Kết quả và Thảo luận đã viết ở Bước 39; viết mục mối đe dọa đến tính hợp lệ ([T8.1](#t8-1)). *(19/12: thêm 4.1–4.5 và 4.10; đánh số lại bảng theo thứ tự xuất hiện; thêm tài liệu [26]–[30].)*
+- [x] Chương 5 (Tích hợp vào CopyPro): kiến trúc, API, giao diện, thời gian, kết quả đầu–cuối. *(19/12: `luan_van/chuong_5.md`; Hình 5.1 cần vẽ lại khi sang Word.)*
+- [x] Chương 6 (Kết luận): kết quả theo MT1–MT4, giới hạn, hướng phát triển. *(19/12: `luan_van/chuong_6.md`.)*
 - [ ] Ghép Chương 1–3 đã nháp; chuyển sang mẫu Word của Khoa; tự kiểm theo [T13](#t13).
 - [ ] Gửi CBHD toàn văn ngày 18/12.
 

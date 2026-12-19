@@ -115,6 +115,17 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 19/12/2026 — Bước 42 (viết nốt Chương 4, viết Chương 5 và 6)
+
+- Người thực hiện bảo "Bắt đầu Bước 42". Opus tự viết cả ba phần, không giao agent, vì chương 4 dẫn số nhãn và độ tin cậy nhãn.
+- Chương 4: thêm 4.1–4.5 (dữ liệu, hướng dẫn nhãn, độ tin cậy nhãn, thiết lập, đối chứng) và 4.10 (mối đe dọa đến tính hợp lệ, năm nhóm). Số liệu đọc lại từ nguồn gốc (`THE_DU_LIEU.md`, `thong_ke_du_lieu.csv`, `do_tin_cay_nhan.md`, `khao_sat_cach_hieu.md`, `sua_nhan.md`, `khoa_cau_hinh.md`, nhật ký); số đoạn 209/1.036 đếm từ `doan.jsonl`. Câu lưu trang nguồn sửa theo `meta.json`: kiểm 15/10/2026, lưu 19–20/10/2026.
+- Đánh số lại bảng theo thứ tự xuất hiện: 4.8→4.7, 4.9→4.8, 4.10→4.9, 4.11→4.10, 4.7→4.11. Tệp kết quả cũ vẫn dùng số cũ.
+- Sửa 4.9.4: câu lệnh trích xuất chỉ thử một lần (khớp quy tắc công bằng ở 4.4); đổi thành "câu lệnh trích xuất và các luật kiểm sau trích xuất được viết dựa trên trang của tập phát triển".
+- Thêm tài liệu tham khảo [26]–[30] (Landis–Koch, Efron–Tibshirani, McNemar, Holm, Wilson). Chưa có ghi chú số trang trong `ghi_chu_tai_lieu.md` (T13).
+- Chương 5 (`luan_van/chuong_5.md`): yêu cầu, kiến trúc, API, thay đổi trong CopyPro, giao diện, kiểm thử, thời gian 10 bài (Bảng 5.3), chất lượng đầu–cuối dẫn Bảng 4.8, giới hạn. Opus đối chiếu mã CopyPro nhánh `kiem-chung-thong-so` (`538516c`): backend đổi bài sang chữ thường (`htmlToLowerText`), giới hạn chờ cũ 60 giây/70 giây, nay 180/190 giây. Chương 5 nêu việc gửi chữ thường làm giới hạn: kết quả đầu–cuối ở Chương 4 đo trên văn bản giữ chữ hoa.
+- Chương 6 (`luan_van/chuong_6.md`): kết quả theo MT1–MT4 và CH1–CH3, giới hạn, 6 hướng phát triển. Hướng "hệ hai tầng P rồi B2" là đề xuất của Opus, ghi trong ghi chú cho người duyệt.
+- Pytest: 1761 đạt. Còn của Bước 42: ghép Chương 1–6 vào mẫu Word của Khoa, tự kiểm T13, gửi CBHD (người thực hiện gửi). Hình 5.1 cần vẽ lại khi sang Word.
+
 ## 18/12/2026 — Bước 41 (chạy 10 bài qua CopyPro, đo thời gian)
 
 - `scripts/do_tinh_nang_copypro.py`: chọn 10 bài tập kiểm tra (mỗi mẫu một bài, thêm 2 bài ngẫu nhiên, seed 41), đăng nhập tài khoản thử, tạo bài bằng API CopyPro, đo thời gian `verify-specs`, rồi gọi thẳng dịch vụ với văn bản làm sạch như backend và so từng tuyên bố. Cookie đăng nhập mang cờ Secure nên script gửi cookie bằng tay.
