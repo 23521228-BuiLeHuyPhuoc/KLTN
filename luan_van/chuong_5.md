@@ -16,16 +16,7 @@ Tính năng cho phép người dùng CopyPro kiểm các tuyên bố thông số
 
 Tính năng gồm ba phần: giao diện và backend sẵn có của CopyPro, cùng một dịch vụ kiểm chứng viết bằng Python (Hình 5.1). P được cài đặt bằng Python, còn backend CopyPro chạy Node.js, nên P được bọc thành một dịch vụ riêng có API HTTP thay vì viết lại trong backend. Cách này giữ một bản cài đặt duy nhất của P cho cả thực nghiệm ở Chương 4 lẫn tính năng, và cho phép chạy dịch vụ ở máy khác với CopyPro.
 
-**Hình 5.1.** Kiến trúc của tính năng "Kiểm chứng thông số" (vẽ lại khi chuyển sang Word)
-
-```mermaid
-flowchart LR
-    UI["Trình duyệt<br/>Next.js"] -->|"1. Bấm kiểm chứng"| BE["Backend CopyPro<br/>Express"]
-    BE -->|"2. Gọi API"| SV["Dịch vụ kiểm chứng<br/>FastAPI, Python"]
-    SV -->|"3. Kết quả"| BE
-    BE -->|"4. Lưu"| DB[("MongoDB")]
-    BE -->|"5. Trả về"| UI
-```
+**Hình 5.1.** Kiến trúc của tính năng "Kiểm chứng thông số" (`luan_van/hinh/hinh_5_1.png`)
 
 Một lần kiểm chứng đi qua năm bước:
 
@@ -50,9 +41,9 @@ Với một yêu cầu kiểm chứng, dịch vụ làm ba việc. Thứ nhất,
 
 Dịch vụ chạy đúng cấu hình đã khóa ở Chương 4: `gpt-oss:120b` qua Ollama Cloud, k = 5, tách âm tiết. Các giá trị này được đặt qua biến môi trường khi khởi động. Trường `phien_ban_he_thong` ghi mã commit của mã nguồn, mô hình, k, cách tách, cùng mã băm của câu lệnh trích xuất và câu lệnh tách, nên mỗi kết quả lưu trong CopyPro đều truy được phiên bản P đã tạo ra nó.
 
-Ban đầu dịch vụ kiểm các tuyên bố lần lượt. Khi chạy thật ở Bước 40, một bài 10 tuyên bố mất 111 giây, quá giới hạn chờ 60 giây của backend. Dịch vụ vì vậy kiểm tối đa 4 tuyên bố cùng lúc trong một yêu cầu và trả kết quả theo đúng thứ tự tuyên bố. Mỗi tuyên bố vẫn được kiểm bằng cùng câu lệnh và cùng bộ nhớ đệm, nên kiểm song song không đổi kết quả; một kiểm thử so kết quả khi kiểm lần lượt và khi kiểm 4 tuyên bố cùng lúc và đòi hai kết quả giống hệt. Giữa các yêu cầu, dịch vụ xử lý lần lượt từng yêu cầu một.
+Ban đầu dịch vụ kiểm các tuyên bố lần lượt. Khi chạy thử với LLM thật, một bài 10 tuyên bố mất 111 giây, quá giới hạn chờ 60 giây của backend. Dịch vụ vì vậy kiểm tối đa 4 tuyên bố cùng lúc trong một yêu cầu và trả kết quả theo đúng thứ tự tuyên bố. Mỗi tuyên bố vẫn được kiểm bằng cùng câu lệnh và cùng bộ nhớ đệm, nên kiểm song song không đổi kết quả; một kiểm thử so kết quả khi kiểm lần lượt và khi kiểm 4 tuyên bố cùng lúc và đòi hai kết quả giống hệt. Giữa các yêu cầu, dịch vụ xử lý lần lượt từng yêu cầu một.
 
-Khi LLM không dùng được (hết hạn mức, lỗi mạng, đầu ra không đọc được), dịch vụ trả mã HTTP 503 kèm một mã lỗi ngắn, không kèm khóa API hay chi tiết của nhà cung cấp. Mã mẫu không có trong kho tài liệu trả mã 422. Dịch vụ có `Dockerfile` để đóng gói; ảnh Docker đã được dựng và chạy thử ở Bước 34, không chứa khóa API hay tệp nhãn.
+Khi LLM không dùng được (hết hạn mức, lỗi mạng, đầu ra không đọc được), dịch vụ trả mã HTTP 503 kèm một mã lỗi ngắn, không kèm khóa API hay chi tiết của nhà cung cấp. Mã mẫu không có trong kho tài liệu trả mã 422. Dịch vụ có `Dockerfile` để đóng gói; ảnh Docker đã được dựng và chạy thử phần không cần LLM, không chứa khóa API hay tệp nhãn.
 
 ## 5.4. Thay đổi trong CopyPro
 
@@ -70,9 +61,9 @@ Mọi thay đổi nằm trên nhánh `kiem-chung-thong-so` của repo CopyPro. N
 | Giao diện | `GeneratorResults.tsx`, `Generator.tsx`, `persistGeneratedContent.ts`, `SpecVerificationPanel.tsx` (mới), `ContentDetail.tsx` | Ô chọn mẫu và nút kiểm chứng; lưu phiên bản đang chọn trước khi kiểm; bảng kết quả; hiển thị lại kết quả ở trang chi tiết |
 | Kiểm thử | `Generator.specVerification.integration.test.tsx`, `specVerificationRegressionTest.js` | Kiểm thử giao diện cho nút kiểm chứng; kiểm thử hồi quy cho phần gọi dịch vụ của backend |
 
-Backend xử lý lỗi theo từng trường hợp để giao diện báo đúng nguyên nhân: thiếu cấu hình địa chỉ dịch vụ hay không kết nối được thì trả 503, dịch vụ quá 3 phút thì trả 504, dịch vụ trả lỗi hay dữ liệu không đúng dạng thì trả 502. Giới hạn chờ ban đầu là 60 giây; sau khi đo thời gian thật ở Bước 40, giới hạn được nâng lên 3 phút ở backend và 190 giây ở giao diện.
+Backend xử lý lỗi theo từng trường hợp để giao diện báo đúng nguyên nhân: thiếu cấu hình địa chỉ dịch vụ hay không kết nối được thì trả 503, dịch vụ quá 3 phút thì trả 504, dịch vụ trả lỗi hay dữ liệu không đúng dạng thì trả 502. Giới hạn chờ ban đầu là 60 giây; sau khi đo thời gian chạy thật, giới hạn được nâng lên 3 phút ở backend và 190 giây ở giao diện.
 
-Hai quyết định thiết kế cần nêu rõ. Thứ nhất, kết quả được gắn với bài riêng của phiên bản đã kiểm, không gắn với bản gộp gốc. Nếu phiên bản đang chọn chưa có bài riêng, giao diện gọi cùng hàm lưu như nút "Lưu" trước khi kiểm; nếu đã có, giao diện cập nhật bài đó rồi mới kiểm, để nội dung được kiểm luôn là nội dung người dùng đang thấy. Thứ hai, backend đổi văn bản sang chữ thường trước khi gửi, theo thiết kế trong kế hoạch. Vì vậy bảng kết quả hiển thị tuyên bố ở dạng chữ thường (mục 5.7).
+Hai quyết định thiết kế cần nêu rõ. Thứ nhất, kết quả được gắn với bài riêng của phiên bản đã kiểm, không gắn với bản gộp gốc. Nếu phiên bản đang chọn chưa có bài riêng, giao diện gọi cùng hàm lưu như nút "Lưu" trước khi kiểm; nếu đã có, giao diện cập nhật bài đó rồi mới kiểm, để nội dung được kiểm luôn là nội dung người dùng đang thấy. Thứ hai, backend đổi văn bản sang chữ thường trước khi gửi, theo thiết kế ban đầu của tính năng. Vì vậy bảng kết quả hiển thị tuyên bố ở dạng chữ thường (mục 5.7).
 
 ## 5.5. Giao diện
 
@@ -96,15 +87,15 @@ Phần tích hợp có ba lớp kiểm thử. Ở dịch vụ Python, các kiể
 
 Tính năng được chạy thật trên máy với cả ba phần: dịch vụ kiểm chứng, backend nối MongoDB Atlas và giao diện. Có ba lần chạy:
 
-- Bước 34 (17/12/2026), thử nối dây: 3 bài của tập phát triển gửi thẳng tới dịch vụ cho kết quả trùng với chạy trực tiếp bước tách và P ở cả 12/12 tuyên bố.
-- Bước 40 (18/12/2026), chạy đủ luồng trên giao diện: tạo một bài OPPO Find X8 bằng Gemini 2.5 Flash, chọn mẫu, kiểm chứng (53 giây, 5 tuyên bố), xem bảng kết quả, rồi mở trang chi tiết thấy lại kết quả đã lưu.
-- Bước 41 (18/12/2026), chạy 10 bài của tập kiểm tra qua backend CopyPro, mỗi mẫu kiểm tra một bài và thêm 2 bài chọn ngẫu nhiên. Với từng bài, kết quả CopyPro lưu được so với kết quả gọi thẳng dịch vụ bằng cùng văn bản, theo từng tuyên bố: chữ tuyên bố, thuộc tính, nhãn, mã đoạn nguồn, câu trích và lý do.
+- Lần 1 (17/12/2026), thử nối dây: 3 bài của tập phát triển gửi thẳng tới dịch vụ cho kết quả trùng với chạy trực tiếp bước tách và P ở cả 12/12 tuyên bố.
+- Lần 2 (18/12/2026), chạy đủ luồng trên giao diện: tạo một bài OPPO Find X8 bằng Gemini 2.5 Flash, chọn mẫu, kiểm chứng (53 giây, 5 tuyên bố), xem bảng kết quả, rồi mở trang chi tiết thấy lại kết quả đã lưu.
+- Lần 3 (18/12/2026), chạy 10 bài của tập kiểm tra qua backend CopyPro, mỗi mẫu kiểm tra một bài và thêm 2 bài chọn ngẫu nhiên. Với từng bài, kết quả CopyPro lưu được so với kết quả gọi thẳng dịch vụ bằng cùng văn bản, theo từng tuyên bố: chữ tuyên bố, thuộc tính, nhãn, mã đoạn nguồn, câu trích và lý do.
 
-Ở Bước 41, cả 10/10 bài chạy thành công và cả 10/10 bài cho kết quả trùng khớp hoàn toàn với gọi thẳng dịch vụ. Lời gọi thẳng dùng lại bộ nhớ đệm LLM của lần chạy qua CopyPro, nên phép so này kiểm phần CopyPro thêm vào (làm sạch văn bản, chuyển tiếp, đổi tên trường, lưu và đọc lại), không kiểm độ ổn định của LLM khi gọi lại.
+Ở lần 3, cả 10/10 bài chạy thành công và cả 10/10 bài cho kết quả trùng khớp hoàn toàn với gọi thẳng dịch vụ. Lời gọi thẳng dùng lại bộ nhớ đệm LLM của lần chạy qua CopyPro, nên phép so này kiểm phần CopyPro thêm vào (làm sạch văn bản, chuyển tiếp, đổi tên trường, lưu và đọc lại), không kiểm độ ổn định của LLM khi gọi lại.
 
 ### 5.6.3. Thời gian
 
-Thời gian kiểm một bài có trung vị 21,1 giây và p90 39,7 giây trên 10 bài của Bước 41 (Bảng 5.3). Thời gian được đo phía máy khách, từ lúc gửi yêu cầu kiểm chứng tới backend đến lúc nhận kết quả. Số này chưa gồm bước giao diện tự lưu phiên bản và vẽ bảng, vốn dưới một giây.
+Thời gian kiểm một bài có trung vị 21,1 giây và p90 39,7 giây trên 10 bài của lần 3 (Bảng 5.3). Thời gian được đo phía máy khách, từ lúc gửi yêu cầu kiểm chứng tới backend đến lúc nhận kết quả. Số này chưa gồm bước giao diện tự lưu phiên bản và vẽ bảng, vốn dưới một giây.
 
 **Bảng 5.3.** Thời gian kiểm chứng 10 bài của tập kiểm tra qua CopyPro
 
@@ -138,7 +129,7 @@ Như vậy, ở trạng thái hiện tại, tính năng đáng tin nhất khi b�
 
 ## 5.7. Giới hạn của bản tích hợp
 
-- **Chữ thường.** Backend gửi văn bản chữ thường theo thiết kế trong kế hoạch, còn kết quả đầu–cuối ở Chương 4 đo trên văn bản giữ nguyên chữ hoa. Ảnh hưởng của việc đổi chữ thường lên bước tách và trích xuất chưa được đo riêng. Phép so ở Bước 41 chỉ cho thấy CopyPro và lời gọi thẳng cho cùng kết quả khi cùng nhận văn bản chữ thường.
+- **Chữ thường.** Backend gửi văn bản chữ thường theo thiết kế ban đầu, còn kết quả đầu–cuối ở Chương 4 đo trên văn bản giữ nguyên chữ hoa. Ảnh hưởng của việc đổi chữ thường lên bước tách và trích xuất chưa được đo riêng. Phép so ở lần 3 chỉ cho thấy CopyPro và lời gọi thẳng cho cùng kết quả khi cùng nhận văn bản chữ thường.
 - **Thời gian chờ và tải.** Một bài mất từ vài giây đến khoảng một phút, và dịch vụ xử lý lần lượt từng yêu cầu. Khi nhiều người dùng kiểm cùng lúc, yêu cầu sau phải chờ yêu cầu trước; bản hiện tại chưa phù hợp cho tải lớn.
 - **Kho tài liệu cố định.** Tính năng chỉ kiểm được 12 mẫu có trong kho tài liệu; thêm mẫu mới cần thu thập trang hãng, chia đoạn và, nếu hãng dùng cách viết mới, bổ sung tệp cấu hình.
 - **Phụ thuộc dịch vụ LLM bên ngoài.** Dịch vụ cần Ollama Cloud để tách tuyên bố và trích xuất; khi dịch vụ này lỗi hay hết hạn mức, tính năng trả lỗi 503.
@@ -153,6 +144,6 @@ Chương này đã đưa P vào CopyPro thành tính năng "Kiểm chứng thôn
 Mục này không đưa lên Google Doc.
 
 - Nháp đầu do Opus viết ngày 19/12/2026 (Bước 42). Nguồn: kế hoạch T7; `src/kiemchung/api.py`; mã CopyPro trên nhánh `kiem-chung-thong-so` (commit `538516c`); nhật ký Bước 34, 40, 41; `ket_qua/copypro_buoc41/`.
-- Hình 5.1 đang là sơ đồ mermaid chép từ T7.1; cần vẽ lại bằng công cụ vẽ khi chuyển sang Word (T8.2: hình tự vẽ, mũi tên thẳng). Hình 5.2, 5.3 là ảnh chụp Claude lấy bằng trình duyệt trong ứng dụng, khung 800 × 600 điểm ảnh; có thể chụp lại ở độ phân giải cao hơn khi quay video.
+- Hình 5.1 vẽ lại ngày 19/12 bằng `scripts/ve_hinh_5_1.py` (cùng kiểu Hình 3.1, mũi tên thẳng), thay sơ đồ mermaid chép từ T7.1. Hình 5.2, 5.3 là ảnh chụp Claude lấy bằng trình duyệt trong ứng dụng, khung 800 × 600 điểm ảnh; có thể chụp lại ở độ phân giải cao hơn khi quay video.
 - Câu "kết quả đầu–cuối ở Chương 4 đo trên văn bản giữ nguyên chữ hoa": `tach_tuyen_bo.ghep_cau_lenh` đưa thẳng `bai["noi_dung"]` của `data/quang_cao` vào câu lệnh tách (Opus kiểm 19/12).
 - Video 2–3 phút (Bước 41) chưa quay; chương không nhắc video.

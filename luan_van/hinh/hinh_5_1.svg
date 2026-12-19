@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="382.68pt" height="208.44pt" viewBox="0 0 382.68 208.44" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T21:36:49.144501</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.44 
+L 382.68 208.44 
+L 382.68 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 13.338 91.746 
+L 95.922 91.746 
+Q 99.27 91.746 99.27 88.4196 
+L 99.27 42.4044 
+Q 99.27 39.078 95.922 39.078 
+L 13.338 39.078 
+Q 9.99 39.078 9.99 42.4044 
+L 9.99 88.4196 
+Q 9.99 91.746 13.338 91.746 
+z
+" clip-path="url(#p16fbf858d9)" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 150.048 91.746 
+L 232.632 91.746 
+Q 235.98 91.746 235.98 88.4196 
+L 235.98 42.4044 
+Q 235.98 39.078 232.632 39.078 
+L 150.048 39.078 
+Q 146.7 39.078 146.7 42.4044 
+L 146.7 88.4196 
+Q 146.7 91.746 150.048 91.746 
+z
+" clip-path="url(#p16fbf858d9)" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 271.413 91.746 
+L 367.947 91.746 
+Q 371.295 91.746 371.295 88.4196 
+L 371.295 42.4044 
+Q 371.295 39.078 367.947 39.078 
+L 271.413 39.078 
+Q 268.065 39.078 268.065 42.4044 
+L 268.065 88.4196 
+Q 268.065 91.746 271.413 91.746 
+z
+" clip-path="url(#p16fbf858d9)" style="fill: #dbe8f7; stroke: #1f4e8c; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 150.048 187.38 
+L 232.632 187.38 
+Q 235.98 187.38 235.98 184.0536 
+L 235.98 151.8984 
+Q 235.98 148.572 232.632 148.572 
+L 150.048 148.572 
+Q 146.7 148.572 146.7 151.8984 
+L 146.7 184.0536 
+Q 146.7 187.38 150.048 187.38 
+z
+" clip-path="url(#p16fbf858d9)" style="fill: #ffffff; stroke: #6b6b6b; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 273.924 173.52 
+L 286.2 173.52 
+Q 287.874 173.52 287.874 171.8568 
+L 287.874 165.204 
+Q 287.874 163.5408 286.2 163.5408 
+L 273.924 163.5408 
+Q 272.25 163.5408 272.25 165.204 
+L 272.25 171.8568 
+Q 272.25 173.52 273.924 173.52 
+z
+" clip-path="url(#p16fbf858d9)" style="fill: #dbe8f7; stroke: #1f4e8c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(32.037188 62.002239)">Trình duyệt</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(18.366328 73.441995)">(giao diện Next.js)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(155.071406 62.039505)">Backend CopyPro</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(154.331016 73.441995)">(Express, Node.js)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(279.904922 57.096932)">Dịch vụ kiểm chứng</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(284.169375 67.74075)">(FastAPI, Python)</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(277.440469 79.105975)">chạy phương pháp P</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(171.330469 164.548661)">MongoDB</text>
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(152.56125 176.744276)">(lưu bài và kết quả)</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 99.27 54.324 
+Q 122.985 54.324 145.358359 54.324 
+" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 140.958359 52.124 
+L 145.358359 54.324 
+L 140.958359 56.524 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(88.295625 21.606792)">1. Bấm kiểm chứng</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(91.645625 30.877808)">(mã bài, mã mẫu)</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 146.7 76.5 
+Q 122.985 76.5 100.611641 76.5 
+" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 105.011641 78.7 
+L 100.611641 76.5 
+L 105.011641 74.3 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle" x="122.985" y="105.56025" transform="rotate(-0 122.985 105.56025)">5. Bảng kết quả</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 235.98 54.324 
+Q 252.0225 54.324 266.723359 54.324 
+" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 262.323359 52.124 
+L 266.723359 54.324 
+L 262.323359 56.524 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(213.860625 20.934917)">2. POST /kiem-chung</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(218.455 30.877808)">(văn bản, mã mẫu)</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 268.065 76.5 
+Q 252.0225 76.5 237.321641 76.5 
+" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 241.721641 78.7 
+L 237.321641 76.5 
+L 241.721641 74.3 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'; text-anchor: middle" x="252.0225" y="105.56025" transform="rotate(-0 252.0225 105.56025)">3. Nhãn, đoạn nguồn, lý do</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 191.34 91.746 
+Q 191.34 120.159 191.34 147.230359 
+" style="fill: none; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 193.54 142.830359 
+L 191.34 147.230359 
+L 189.14 142.830359 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(134.15125 124.892542)">4. Lưu kết quả</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(159.965 134.336058)">vào bài</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(291.78 167.171572)">Khối tô màu:</text>
+    <text style="font-size: 8px; font-family: 'Arial', 'DejaVu Sans'" transform="translate(291.78 176.183603)">phần đề tài thêm vào</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p16fbf858d9">
+   <rect x="7.2" y="7.2" width="368.28" height="194.04"/>
+  </clipPath>
+ </defs>
+</svg>

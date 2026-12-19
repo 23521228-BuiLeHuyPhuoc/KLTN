@@ -1,0 +1,13 @@
+# Tóm tắt khóa luận
+
+Quảng cáo do mô hình ngôn ngữ lớn (LLM) viết có thể nêu đúng con số mà hãng công bố nhưng bỏ hoặc đổi điều kiện đi kèm, ví dụ ghi "pin 36 giờ" trong khi hãng chỉ đạt 36 giờ khi tắt chống ồn. Các hệ kiểm chứng ba nhãn hiện có thường nhận những tuyên bố như vậy là đúng. Khóa luận nghiên cứu bài toán kiểm chứng tuyên bố về thông số kỹ thuật có điều kiện ràng buộc trong quảng cáo tiếng Việt do LLM tạo, với bốn nhãn Đúng, Sai, Lệch điều kiện và Chưa đủ thông tin, dựa trên tài liệu chính hãng của đúng sản phẩm được quảng cáo.
+
+Khóa luận đề xuất phương pháp P gồm hai thành phần chính. Thành phần thứ nhất là trích xuất có neo nguồn: LLM trích giá trị và điều kiện của tuyên bố và của tài liệu, kèm câu gốc để mã nguồn kiểm tra lại. Thành phần thứ hai là bộ quyết định: mã Python đối chiếu điều kiện của tuyên bố với từng điều kiện mà hãng công bố, theo một tệp cấu hình các cụm điều kiện, rồi gán nhãn theo sáu dòng quy tắc. P dùng BM25 để lấy 5 đoạn tài liệu cho mỗi tuyên bố.
+
+Để đánh giá, đề tài xây dựng bộ dữ liệu từ tài liệu chính hãng của 12 mẫu điện thoại, tai nghe và đồng hồ của bốn hãng, 104 bài quảng cáo do hai LLM sinh qua CopyPro, 325 tuyên bố gán bốn nhãn kèm đoạn nguồn và lý do, cùng 108 biến thể của tập cặp tối thiểu. P được so với bốn đối chứng (LLM gán ba nhãn, LLM gán bốn nhãn trên bộ thông số của P, LLM gán bốn nhãn theo hướng dẫn, và mô hình SemViQA) và hai bản bỏ thành phần, trên cùng tuyên bố và cùng bằng chứng. Cấu hình được khóa trước khi chạy tập kiểm tra một lần.
+
+Trên 216 tuyên bố của tập kiểm tra, P có tỷ lệ chấp nhận nhầm (FAR) thấp nhất: 1,8%, so với 26,3–57,9% của các đối chứng, mọi phép so đều có ý nghĩa thống kê. Nhưng P từ chối kết luận ở hai phần ba số tuyên bố, nên chỉ nhận ra 23,3% tuyên bố Đúng và có Macro-F1 thấp nhất (0,278). P cũng phát hiện Lệch điều kiện kém hơn các đối chứng để LLM gán nhãn trực tiếp. Cả ba giả thuyết đều không đạt. Phân tích lỗi cho thấy khoảng hai phần ba lỗi bắt đầu ở bước trích xuất và một phần tư ở tệp cấu hình chưa bao phủ cách viết của hãng mới. Dữ liệu cũng cho thấy khi chỉ có tên sản phẩm, LLM hay viết sai con số; khi có đoạn thông số trong yêu cầu, LLM giữ đúng con số nhưng bỏ hoặc đổi điều kiện ở 15,0% số tuyên bố.
+
+P được tích hợp vào CopyPro thành tính năng "Kiểm chứng thông số". Người dùng chọn mẫu sản phẩm, xem nhãn, đoạn nguồn và lý do của từng tuyên bố, và xem lại kết quả đã lưu. Trên 10 bài thử, kết quả trên giao diện trùng kết quả gọi thẳng dịch vụ; một bài cần trung vị 21,1 giây.
+
+Kết quả cho thấy đối chiếu điều kiện tường minh giữ tỷ lệ chấp nhận nhầm rất thấp, nhưng muốn dùng được trong thực tế cần sửa bước trích xuất và mở rộng tệp cấu hình cho hãng và sản phẩm mới.
