@@ -241,6 +241,16 @@ Hastak và Murphy, báo cáo tháng 5/2012, FTC công bố tháng 6/2012. [Bản
 
 Khảo sát 360 người ở Mỹ về quảng cáo cửa sổ; PDF tr. 3–5. Trong nhóm “up to”, 36% trả lời mở nhắc mức tiết kiệm 47% mà bỏ giới hạn; Bảng 1 tr. 7. Kết quả về **tiếp nhận thông điệp**, không đo hiệu quả cửa sổ. Vận dụng: làm động lực cho khảo sát tiếng Việt ở Bước 10; không thay thế khảo sát đó.
 
+## 4b. Năm tài liệu thống kê [26]–[30] (thêm 19/12/2026, Bước 42)
+
+Chưa mở bản gốc của năm tài liệu này. Khóa luận chỉ dẫn chúng làm nguồn của phương pháp, không trích con số hay câu chữ, trừ thang của Landis và Koch.
+
+- **[26] Landis và Koch, 1977, tr. 159–174.** Dùng ở 4.3.1: kappa 0,00–0,20 là "nhẹ" (slight), 0,21–0,40 là "khá" (fair). Hai khoảng này đã đối chiếu qua nguồn thứ cấp (ghi chú của Đại học York, https://www-users.york.ac.uk/~mb55/intro/kappa4.htm; bản ghi PubMed 843571 cho số trang bài). Trang chứa bảng thang (thường được dẫn là tr. 165) chưa dò được trên bản gốc.
+- **[27] Efron và Tibshirani, 1993 (sách).** Nguồn của phương pháp bootstrap, dùng ở 4.4.
+- **[28] McNemar, 1947, tr. 153–157.** Nguồn của kiểm định so hai tỷ lệ trên cùng mẫu, dùng ở 4.4.
+- **[29] Holm, 1979, tr. 65–70.** Nguồn của phép hiệu chỉnh nhiều so sánh, dùng ở 4.4.
+- **[30] Wilson, 1927, tr. 209–212.** Nguồn của khoảng tin cậy cho một tỷ lệ, dùng ở 4.4 và Bảng 4.12.
+
 ## 5. Tổng hợp phục vụ Chương 2
 
 | Nhóm | Nguồn nên dùng | Điều rút ra cho đề tài |

@@ -229,7 +229,7 @@ Cả ba giả thuyết đều không đạt, ở cả mức phát biểu của �
 
 **H3 không đạt.** P có FAR thấp hơn P−NN một tuyên bố (1/57 so với 2/57), nhưng chênh lệch này không có ý nghĩa (p = 1,0). F1 Lệch của P còn thấp hơn P−NN, dù KTC của hiệu chứa 0. Trên tập kiểm tra, việc bỏ neo nguồn không làm P tệ đi một cách đo được.
 
-Kết luận không đổi khi đổi cách hiểu ở một số nhãn chuẩn. Bước 37 chấm lại theo cách người đọc hiểu cho 7 tuyên bố có nhãn phụ thuộc cách hiểu, và theo hai mặc định thay thế của tệp cấu hình (zoom kỹ thuật số, chế độ nguồn điện thấp); mỗi phép đổi chỉ đổi từ 0 đến 5 nhãn. Ở mọi bản, P vẫn có FAR thấp nhất, Macro-F1 thấp nhất, và cả ba giả thuyết vẫn không đạt (`ket_qua/kiem_tra/bang/do_nhay_nguoi_doc.csv`). Phép đổi mạnh hơn, đổi mọi nhãn có ghi chú cách hiểu mặc định (144/216 nhãn) thành Chưa đủ thông tin, thì đảo thứ hạng: P có Macro-F1 cao nhất (0,288) và FAR 10,6%, còn B2 có FAR 65,0%. Phép đổi này là cận trên, không phải cách chấm của đề tài, nhưng cho thấy thứ hạng Macro-F1 phụ thuộc mạnh vào giả định cách hiểu thông thường.
+Kết luận không đổi khi đổi cách hiểu ở một số nhãn chuẩn. Đề tài chấm lại theo cách người đọc hiểu cho 7 tuyên bố có nhãn phụ thuộc cách hiểu, và theo hai mặc định thay thế của tệp cấu hình (zoom kỹ thuật số, chế độ nguồn điện thấp); mỗi phép đổi chỉ đổi từ 0 đến 5 nhãn. Ở mọi bản, P vẫn có FAR thấp nhất, Macro-F1 thấp nhất, và cả ba giả thuyết vẫn không đạt (`ket_qua/kiem_tra/bang/do_nhay_nguoi_doc.csv`). Phép đổi mạnh hơn, đổi mọi nhãn có ghi chú cách hiểu mặc định (144/216 nhãn) thành Chưa đủ thông tin, thì đảo thứ hạng: P có Macro-F1 cao nhất (0,288) và FAR 10,6%, còn B2 có FAR 65,0%. Phép đổi này là cận trên, không phải cách chấm của đề tài, nhưng cho thấy thứ hạng Macro-F1 phụ thuộc mạnh vào giả định cách hiểu thông thường.
 
 ### 4.6.3. Tập cặp tối thiểu
 
@@ -305,7 +305,7 @@ Truy hồi không phải nguồn lỗi đáng kể, nhưng trích xuất trên t
 
 *Nguồn: `ket_qua/kiem_tra/bang/chinh/recall_k.csv`, `tach_tu_dong.csv`; `ket_qua/kiem_tra/do_dung_trich_xuat/`. Độ đúng trích xuất chấm trên 30 tuyên bố chọn ngẫu nhiên phân tầng theo mẫu; phía tài liệu không chấm 2 tuyên bố có đoạn bằng chứng nằm ngoài top 5 (tính 2 tuyên bố này là bỏ sót thì P đạt 6/30).*
 
-Trích xuất phía tài liệu sai chủ yếu ở điều kiện. Theo từng trường, P đúng giá trị ở 25/28 phiếu tài liệu nhưng chỉ đúng phần điều kiện ở 6/28. Hai kiểu sai lặp lại nhiều nhất là bỏ sót điều kiện hãng ghi rõ (zoom kỹ thuật số, dung lượng điển hình, chống ồn bật hay tắt, bộ phận của tai nghe) và đưa tiêu đề hay nhãn dòng vào điều kiện ("Độ bền", "Thời gian phát lại Video (Giờ)"). Phía tuyên bố, 3/4 lỗi giá trị là tuyên bố sạc nhanh mà P lấy số phút sạc làm giá trị. Đáp án trích xuất của tập kiểm tra do Opus soạn nháp, người thực hiện dò lại đủ 30 tuyên bố và không sửa ô nào; giới hạn này ghi ở mục 4.10.
+Trích xuất phía tài liệu sai chủ yếu ở điều kiện. Theo từng trường, P đúng giá trị ở 25/28 phiếu tài liệu nhưng chỉ đúng phần điều kiện ở 6/28. Hai kiểu sai lặp lại nhiều nhất là bỏ sót điều kiện hãng ghi rõ (zoom kỹ thuật số, dung lượng điển hình, chống ồn bật hay tắt, bộ phận của tai nghe) và đưa tiêu đề hay nhãn dòng vào điều kiện ("Độ bền", "Thời gian phát lại Video (Giờ)"). Phía tuyên bố, 3/4 lỗi giá trị là tuyên bố sạc nhanh mà P lấy số phút sạc làm giá trị. Đáp án trích xuất của tập kiểm tra do Claude (Opus) soạn nháp, người thực hiện dò lại đủ 30 tuyên bố và không sửa ô nào; giới hạn này ghi ở mục 4.10.
 
 Tách tuyên bố tự động giữ được chất lượng của tập phát triển về Precision, còn Recall giảm 7,1 điểm. Đồng hồ có Recall thấp nhất (68,9%).
 
@@ -387,7 +387,7 @@ Lệch điều kiện chủ yếu là bỏ điều kiện. Trong 30 tuyên bố 
 | | P−ĐK | 35/51 | | | 0,493 |
 | | P−NN | 1/51 | | | 0,790 |
 
-*Nguồn: `ket_qua/kiem_tra/bang/chinh/bang_chinh.csv`, `cap_toi_thieu/bang_chinh.csv`; tập phát triển: `scripts/do_p_phat_trien.py` (nhật ký 16/12).*
+*Nguồn: `ket_qua/kiem_tra/bang/chinh/bang_chinh.csv`, `cap_toi_thieu/bang_chinh.csv`; tập phát triển: `scripts/do_p_phat_trien.py`.*
 
 Đối chiếu điều kiện chặn đúng kiểu lỗi mà nó được thiết kế để chặn. Không có bước này, P−ĐK chỉ so con số, nên con số đúng ở một điều kiện khác cũng được nhận là Đúng; vì thế F1 Lệch của P−ĐK bằng 0 trên tuyên bố thường. McNemar giữa P và P−ĐK cho b = 0, c = 26 trên tuyên bố thường và b = 0, c = 33 trên tập cặp tối thiểu: mọi tuyên bố P−ĐK từ chối đúng thì P cũng từ chối. Cái giá là Recall Đúng giảm từ 90,6% xuống 23,3%, vì P từ chối cả những tuyên bố có điều kiện mà P không hiểu được.
 
@@ -450,7 +450,7 @@ Với CopyPro, đặc điểm này có ý nghĩa thực tế. Khi P trả Đúng
 
 Câu trả lời cho CH2 là không: ở tập kiểm tra, P phát hiện Lệch điều kiện kém hơn B1 và B2 với mức chắc chắn thống kê. Nguyên nhân nằm ở chỗ P cần biết điều kiện là gì mới gán được Lệch. Ở tuyên bố thường, khi điều kiện của tài liệu không được hiểu, P trả Chưa đủ thông tin (25/30 tuyên bố Lệch). Ở tập cặp tối thiểu, các phép đổi điều kiện đưa vào cụm mới mà tệp cấu hình không có, nên P cũng trả Chưa đủ thông tin.
 
-Khi P đã gán Lệch trên tập cặp tối thiểu thì gần như luôn đúng (Precision Lệch 0,92). Điều này cho thấy cách đối chiếu điều kiện của P đúng về nguyên tắc; chỗ thiếu là độ bao phủ của tệp cấu hình. Trước khi chạy tập kiểm tra, đề tài đã đo độ bao phủ trên 3 trang sản phẩm chưa dùng để viết luật: tệp cấu hình nhận ra 46,4% số cụm điều kiện, dưới mức 80% mà kế hoạch đặt ra (Bước 16). Kết quả trên tập kiểm tra là hệ quả đã thấy trước của con số này.
+Khi P đã gán Lệch trên tập cặp tối thiểu thì gần như luôn đúng (Precision Lệch 0,92). Điều này cho thấy cách đối chiếu điều kiện của P đúng về nguyên tắc; chỗ thiếu là độ bao phủ của tệp cấu hình. Trước khi chạy tập kiểm tra, đề tài đã đo độ bao phủ trên 3 trang sản phẩm chưa dùng để viết luật: tệp cấu hình nhận ra 46,4% số cụm điều kiện, dưới mức 80% mà kế hoạch đặt ra. Kết quả trên tập kiểm tra là hệ quả đã thấy trước của con số này.
 
 Trên tuyên bố thường, F1 Lệch của P còn bị kéo xuống bởi 23 tuyên bố Đúng bị gán Lệch. Các tuyên bố này không phải 23 lỗi độc lập mà là năm lỗi về điều kiện, mỗi lỗi lặp lại trong nhiều bài của cùng một mẫu (mục 4.8). Đây cũng là lý do KTC được tính theo cụm bài: số tuyên bố lớn hơn số quan sát độc lập.
 
@@ -523,7 +523,7 @@ P chỉ hiểu các cụm điều kiện có trong tệp cấu hình, và tệp 
 Mục này không đưa lên Google Doc.
 
 - Mục 4.1–4.5 và 4.10 do Opus viết ngày 19/12/2026 (Bước 42), từ `data/THE_DU_LIEU.md`, `ket_qua/kiem_tra/bang/thong_ke_du_lieu.csv`, `ket_qua/do_tin_cay_nhan.md`, `ket_qua/khao_sat_cach_hieu.md`, `ket_qua/sua_nhan.md`, `ket_qua/khoa_cau_hinh.md`, kế hoạch T3.3, T6 và nhật ký. Số đoạn tài liệu (209 và 1.036) Opus đếm từ `data/nguon/*/doan.jsonl`. Câu "7/16 nhãn gốc được sửa, 6 trùng nhãn gán lại" ở 4.3.1 Opus đối chiếu bảng 16 câu của `do_tin_cay_nhan.md` với danh sách sửa ở `sua_nhan.md` và QT6 (`tb-00087`).
-- Năm tài liệu mới [26]–[30] (Landis và Koch, Efron và Tibshirani, McNemar, Holm, Wilson) chưa có ghi chú kèm số trang trong `luan_van/ghi_chu_tai_lieu.md`. Thang Landis và Koch nằm ở trang 165 theo trí nhớ của Opus, cần dò lại trước khi nộp (T13).
+- Năm tài liệu mới [26]–[30] (Landis và Koch, Efron và Tibshirani, McNemar, Holm, Wilson) đã có ghi chú ở mục 4b của `luan_van/ghi_chu_tai_lieu.md` (19/12). Thang Landis và Koch mới đối chiếu qua nguồn thứ cấp; trang 165 chưa dò được trên bản gốc.
 - Ở 4.10.5, đề tài chưa đếm riêng số cụm điều kiện nằm ngoài sáu loại; văn bản chỉ nói về độ bao phủ của tệp cấu hình.
 - B4 (phần mở rộng, Bước 43) ghi là "chưa chạy" ở cuối 4.5; nếu làm Bước 43 thì sửa câu này và thêm kết quả.
 - Bảng đã đánh số lại theo thứ tự xuất hiện (19/12): Bảng 4.7–4.11 cũ đổi thành 4.11, 4.7, 4.8, 4.9, 4.10. Các tệp khác (`ket_qua_buoc37.md`, nhật ký) vẫn dùng số cũ theo T6.9.

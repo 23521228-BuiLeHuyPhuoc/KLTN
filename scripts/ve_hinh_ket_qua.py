@@ -27,6 +27,9 @@ NHAN_CHUAN = ("DUNG", "SAI", "LECH", "CHUA_DU")
 NHAN_DU_DOAN = (*NHAN_CHUAN, "LOI")
 TEN_NHAN = {"DUNG": "Đúng", "SAI": "Sai", "LECH": "Lệch điều kiện", "CHUA_DU": "Chưa đủ thông tin", "LOI": "Lỗi"}
 HE_NHAM_LAN = ("P", "B2")
+# Mã trong CSV -> chữ trên hình, khớp cách gọi trong khóa luận
+TEN_HE = {"P-DK": "P−ĐK", "P-NN": "P−NN"}
+TEN_CHE_DO = {"ten": "Chỉ tên sản phẩm", "ten_thong_so": "Tên kèm thông số"}
 
 
 def doc_csv(duong):
@@ -58,7 +61,7 @@ def luu(fig, ra, ten):
 
 def ve_cot_he(dong, khoa, nhan_y, ten_tep, ra, co_ktc=True):
     """Cột của một chỉ số theo hệ (dong: hàng của bang_chinh.csv); thanh KTC khi đủ cận."""
-    ten = [d["he"] for d in dong]
+    ten = [TEN_HE.get(d["he"], d["he"]) for d in dong]
     gia_tri = [so(d[f"{khoa}_diem"]) or 0.0 for d in dong]
     fig, ax = plt.subplots(figsize=(max(4.5, 0.9 * len(ten) + 1.5), 3.8))
     sai_so = None
@@ -130,7 +133,7 @@ def ve_ty_le_che_do(dong, ra):
         if all(so(d[f"{khoa}_duoi"]) is not None for d in con):
             sai_so = [[g - so(d[f"{khoa}_duoi"]) for g, d in zip(y, con)], [so(d[f"{khoa}_tren"]) - g for g, d in zip(y, con)]]
         ax.bar([i + (j - 0.5) * rong for i in range(len(con))], y, rong, color=mau, label=ten, yerr=sai_so, capsize=3, ecolor="#333333")
-    ax.set_xticks(range(len(con)), [f"{d['che_do']}\n(n = {int(float(d['n']))})" for d in con])
+    ax.set_xticks(range(len(con)), [f"{TEN_CHE_DO.get(d['che_do'], d['che_do'])}\n(n = {int(float(d['n']))})" for d in con])
     ax.set_xlabel("Chế độ sinh quảng cáo")
     ax.set_ylabel("Tỷ lệ tuyên bố")
     ax.set_ylim(0, 1.0)

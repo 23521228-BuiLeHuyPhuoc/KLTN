@@ -115,6 +115,20 @@
 - Kế hoạch (T-03, T-24, T-34): ngưỡng sai số 1% cố định, không chọn lại ở Bước 33 (khớp dòng D3 của hướng dẫn); "Xong khi" của Bước 37 loại trừ độ đúng trích xuất trên tập kiểm tra; ô đánh dấu đầu tệp và thân bài đồng bộ theo Google Sheet. Hai chỗ Sheet và tệp kế hoạch còn khác, để người thực hiện quyết: Bước 17 (Sheet ghi Đang làm, tệp ghi xong) và việc 35.1 (Sheet ghi Xong, tệp chưa đánh dấu).
 - `luan_van/chuong_3.md` nay lệch mã ở mục 3.5.2–3.5.4 (neo nguồn, hiểu điều kiện, vùng dò), 3.6 (khoảng a-b, cửa sổ từ khẳng định), 3.8 và 3.8.1 (`LOI`, lan điều kiện, bảng nhiều cột, dạng sạc nhanh đồng hồ). Đã ghi vào Bước 28.
 
+## 19/12/2026 — Bước 42 (việc 42.4: bản Word của khóa luận, tự kiểm T13)
+
+- Người thực hiện bảo "Làm 42.4 luôn". Phiên trước dừng giữa chừng vì hết hạn mức 5 giờ, phiên sau làm tiếp. Không có mẫu Word sẵn của Khoa, nên dựng theo tệp quy định "Phụ lục 2: Hình thức trình bày khóa luận tốt nghiệp" của Khoa Mạng máy tính và Truyền thông.
+- `scripts/dung_khoa_luan_word.py` dựng Word từ các tệp markdown; `scripts/cap_nhat_word.ps1` gọi Word cập nhật mục lục và xuất PDF. Sửa chữ thì sửa markdown rồi dựng lại.
+- Độ dài: 124 trang; phần đánh số từ Tóm tắt tới hết Chương 6 là trang 1–100 (Khoa: 50–100 trang, không kể bìa, mục lục, tài liệu tham khảo). Bản dựng đầu là 102 trang; xuống 100 nhờ thu nhỏ hình và chia lại cột bảng, không cắt chữ.
+- Danh mục tài liệu theo quy định của Khoa: tách tiếng Việt (3) và tiếng Anh (27), xếp theo tên tác giả. Script đổi số trích dẫn trong bản Word; markdown giữ số cũ. Quy định này khác dòng T13 "số thứ tự theo lần xuất hiện đầu"; Claude chọn theo Khoa, người thực hiện có thể đổi lại bằng cờ `--thu-tu-cu`.
+- Thêm `luan_van/phu_luc.md` (bảng cách hiểu mặc định, câu lệnh trích xuất, ví dụ tệp cấu hình, danh sách kiểm thử), vì Chương 1 và 3 nhắc tới Phụ lục mà chưa có.
+- Sửa chữ: bỏ các chỗ nhắc "Bước 16, 34, 37, 40, 41" và "nhật ký" trong Chương 4, 5, vì người đọc không có kế hoạch. Câu về Docker ở 5.3 ghi lại cho đúng: ảnh chỉ chạy thử phần không cần LLM (17/11).
+- Hình 4.1, 4.2, 4.5: đổi nhãn mã nội bộ (`P-DK`, `ten_thong_so`) thành chữ dùng trong khóa luận.
+- Tự kiểm T13:
+  + Đạt: tên đề tài Việt và Anh trùng đề cương từng ký tự; 30/30 tài liệu được trích, không trích dẫn nào thiếu; mọi bảng, hình có số và được nhắc tới; hết ghi chú nháp trong Chương 1–6; chạy lại `danh_gia.sh`, mọi CSV không đổi số; tag `khoa-cau-hinh` (00:14 ngày 17/12) trước lần chạy đầu (08:59); repo có README, thẻ dữ liệu, `.env` không bị theo dõi.
+  + Chưa: lời cảm ơn; so tên đề tài với hệ thống đăng ký; kiểm tra trùng lặp; trang 165 của Landis và Koch; `scripts/chay_lai.sh` (Bước 45); lưu PDF và video ở hai nơi; README còn mô tả trạng thái tháng 10.
+- Test: 1.761/1.761 đạt. Google Sheet dòng 42.4 chưa tick vì tài khoản Claude của phiên này chưa nối Google Sheets.
+
 ## 19/12/2026 — Bước 42 (viết nốt Chương 4, viết Chương 5 và 6)
 
 - Người thực hiện bảo "Bắt đầu Bước 42". Opus tự viết cả ba phần, không giao agent, vì chương 4 dẫn số nhãn và độ tin cậy nhãn.
